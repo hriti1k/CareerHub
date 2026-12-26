@@ -18,7 +18,8 @@ import {
 } from 'lucide-react'
 import { Meta, Select, Link, Field, Intro, AI, Empty, Tabs, useApp } from './ui.jsx'
 import { feedback, briefAnswers, locales, download } from './core.mjs'
-import { plans, quizzes, interviews, ideas, stacks, scopes } from './study.js'
+import { plans, quizzes, interviews, stacks, scopes } from './study.js'
+import { projectIdeasFor } from './projectIdeas.mjs'
 export function Roadmap() {
   const { data, patch, go } = useApp(),
     track = Object.hasOwn(plans, data.track) ? data.track : 'Java developer'
@@ -333,7 +334,16 @@ export function Projects() {
   const [lang, setLang] = useState('Java'),
     [level, setLevel] = useState('Beginner'),
     [i, setI] = useState(0)
+  const ideas = projectIdeasFor(lang, level)
   const [name, problem, features, demo] = ideas[i]
+  function chooseStack(value) {
+    setLang(value)
+    setI(0)
+  }
+  function chooseLevel(value) {
+    setLevel(value)
+    setI(0)
+  }
   const spec = [
     name,
     problem,
@@ -347,12 +357,33 @@ export function Projects() {
     <>
       <Intro
         title="Project ideas"
-        sub="Choose your stack and difficulty to turn an idea into a project brief."
+        sub="Choose a technology and difficulty to see matching project briefs."
       />
       <div className="focus-area panel padded stack">
         <div className="actions">
-          <Select label="Technology" options={Object.keys(stacks)} value={lang} onChange={setLang} />
-          <Select label="Difficulty" options={Object.keys(scopes)} value={level} onChange={setLevel} />
+          <Select label="Technology" options={Object.keys(stacks)} value={lang} onChange={chooseStack} />
+          <Select
+            label="Difficulty"
+            options={Object.keys(scopes)}
+            value={level}
+            onChange={chooseLevel}
+          />
+        </div>
+        <div className="actions">
+          <Select
+            label="Project idea"
+            options={ideas.map(([title], index) => [String(index), title])}
+            value={String(i)}
+            onChange={(value) => setI(Number(value))}
+          />
+        </div>
+        <div className="actions">
+          <button className="btn secondary" onClick={() => setI((i - 1 + ideas.length) % ideas.length)}>
+            <ArrowLeft /> Previous
+          </button>
+          <span role="status">
+            Idea {i + 1} of {ideas.length}
+          </span>
           <button className="btn ml-auto" onClick={() => setI((i + 1) % ideas.length)}>
             Next idea <ArrowRight />
           </button>
@@ -427,8 +458,8 @@ export function Assistant() {
   function append(reply, local) {
     if (generation.current !== currentGeneration) return
     const item = { ...reply, q: input.trim(), id: ++serial.current }
-    setHistory(previous => [...previous, item].slice(-10))
-    setInput(draft => draft === input ? '' : draft)
+    setHistory((previous) => [...previous, item].slice(-10))
+    setInput((draft) => (draft === input ? '' : draft))
     if (local) focusEditor()
   }
   function ask() {
@@ -441,46 +472,131 @@ export function Assistant() {
     focusEditor()
   }
   const starters = [
-    'How do I prepare for a Java internship?', 'Improve my resume', 'Plan a mock interview',
-    'Find scholarships', 'Compare certificates', 'Suggest a project',
+    'How do I prepare for a Java internship?',
+    'Improve my resume',
+    'Plan a mock interview',
+    'Find scholarships',
+    'Compare certificates',
+    'Suggest a project',
   ]
-  const welcome = h('section', { className:'chat-welcome' },
-    h(Sparkles, { size:28 }),
+  const welcome = h(
+    'section',
+    { className: 'chat-welcome' },
+    h(Sparkles, { size: 28 }),
     h('h2', null, 'What would you like to work on?'),
-    h('div', { className:'actions' }, starters.map(question =>
-      h('button', { key:question, className:'pill', onClick:() => {
-        setInput(question)
-        focusEditor()
-      } }, question))))
-  const messages = history.map(item =>
-    h('article', { key:item.id, className:'chat-turn' },
-      h('p', { className:'chat-question keep' }, item.q),
-      h('div', { className:'chat-reply' },
-        h('span', { className:'eyebrow' }, item.provider || 'Local guide'),
-        h('p', { className:'keep' }, item.text),
-        item.link && h(Link, { to:item.link, className:'textlink' },
-          Meta[item.link][0], ' ', h(ArrowUpRight, { size:16 })))))
-  return h('section', { className:'career-chat', ref:shell, 'aria-label':'Career assistant' },
-    h('div', { className:'chat-top' },
+    h(
+      'div',
+      { className: 'actions' },
+      starters.map((question) =>
+        h(
+          'button',
+          {
+            key: question,
+            className: 'pill',
+            onClick: () => {
+              setInput(question)
+              focusEditor()
+            },
+          },
+          question,
+        ),
+      ),
+    ),
+  )
+  const messages = history.map((item) =>
+    h(
+      'article',
+      { key: item.id, className: 'chat-turn' },
+      h('p', { className: 'chat-question keep' }, item.q),
+      h(
+        'div',
+        { className: 'chat-reply' },
+        h('span', { className: 'eyebrow' }, item.provider || 'Local guide'),
+        h('p', { className: 'keep' }, item.text),
+        item.link &&
+          h(
+            Link,
+            { to: item.link, className: 'textlink' },
+            Meta[item.link][0],
+            ' ',
+            h(ArrowUpRight, { size: 16 }),
+          ),
+      ),
+    ),
+  )
+  return h(
+    'section',
+    { className: 'career-chat', ref: shell, 'aria-label': 'Career assistant' },
+    h(
+      'div',
+      { className: 'chat-top' },
       h('h1', null, 'Career assistant'),
-      history.length > 0 && h('button', { className:'textlink', onClick:clear, 'aria-label':'Clear chat' }, 'Clear'),
-      h(Select, { label:'Language', options:locales, value:data.locale, onChange:locale => patch({locale}) })),
-    h('div', { className:'chat-log', role:'log', 'aria-label':'Recent answers',
-      'aria-live':'polite', 'aria-relevant':'additions', tabIndex:0, ref:log },
-      history.length ? messages : welcome),
-    h('div', { className:'chat-compose panel' },
-      h('textarea', { ref:editor, 'aria-label':'Career question', rows:2, value:input, maxLength:2400,
-        placeholder:history.length ? 'Ask a follow-up question…' : 'Ask about placements, resumes, courses…',
-        onChange:event => setInput(event.target.value),
-        onKeyDown:event => {
-          if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing || event.keyCode === 229) return
+      history.length > 0 &&
+        h('button', { className: 'textlink', onClick: clear, 'aria-label': 'Clear chat' }, 'Clear'),
+      h(Select, {
+        label: 'Language',
+        options: locales,
+        value: data.locale,
+        onChange: (locale) => patch({ locale }),
+      }),
+    ),
+    h(
+      'div',
+      {
+        className: 'chat-log',
+        role: 'log',
+        'aria-label': 'Recent answers',
+        'aria-live': 'polite',
+        'aria-relevant': 'additions',
+        tabIndex: 0,
+        ref: log,
+      },
+      history.length ? messages : welcome,
+    ),
+    h(
+      'div',
+      { className: 'chat-compose panel' },
+      h('textarea', {
+        ref: editor,
+        'aria-label': 'Career question',
+        rows: 2,
+        value: input,
+        maxLength: 2400,
+        placeholder: history.length
+          ? 'Ask a follow-up question…'
+          : 'Ask about placements, resumes, courses…',
+        onChange: (event) => setInput(event.target.value),
+        onKeyDown: (event) => {
+          if (
+            event.key !== 'Enter' ||
+            event.shiftKey ||
+            event.nativeEvent.isComposing ||
+            event.keyCode === 229
+          )
+            return
           event.preventDefault()
           if (!event.repeat) ask()
-        }
+        },
       }),
-      h('div', { className:'chat-send' },
-        h('span', { className:'note' }, 'Enter for local tips · Shift + Enter for a new line'),
-        h('button', { className:'btn', disabled:!input.trim(), onClick:ask }, 'Get local tips ', h(ArrowUp)),
-        api.ai && h(AI, { key:currentGeneration, text:input, task:'career', label:'Ask cloud AI',
-          callback:v => append({ text:v.reply, provider:v.provider }, false) }))))
+      h(
+        'div',
+        { className: 'chat-send' },
+        h('span', { className: 'note' }, 'Enter for local tips · Shift + Enter for a new line'),
+        h(
+          'button',
+          { className: 'btn', disabled: !input.trim(), onClick: ask },
+          'Get local tips ',
+          h(ArrowUp),
+        ),
+        api.ai &&
+          h(AI, {
+            key: currentGeneration,
+            text: input,
+            task: 'career',
+            label: 'Ask cloud AI',
+            callback: (v) => append({ text: v.reply, provider: v.provider }, false),
+          }),
+      ),
+    ),
+  )
 }
