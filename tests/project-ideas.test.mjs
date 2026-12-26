@@ -8,7 +8,7 @@ test('all stack and level combinations have distinct, complete projects', () => 
   for (const stack of Object.keys(stacks)) {
     for (const level of Object.keys(scopes)) {
       const group = projectIdeasFor(stack, level)
-      assert.ok(group.length >= 43, `${stack} ${level}`)
+      assert.ok(group.length >= 84, `${stack} ${level}`)
       for (const row of group) {
         assert.equal(row.length, 4)
         assert.ok(row.every((part) => typeof part === 'string' && part.trim()))
@@ -17,15 +17,15 @@ test('all stack and level combinations have distinct, complete projects', () => 
       }
     }
   }
-  assert.equal(new Set(all.map(([title]) => title)).size, 522)
-  assert.equal(all.length, 522)
+  assert.equal(new Set(all.map(([title]) => title)).size, 1014)
+  assert.equal(all.length, 1014)
   assert.ok(ideas.every((idea) => all.includes(idea)))
   assert.equal(projectIdeasFor('Java', 'Beginner')[0][0], 'Campus book exchange')
 })
 
 test('search matches multiple words across titles and project details', () => {
   const base = projectIdeasFor('Java', 'Beginner')
-  assert.equal(projectIdeaCount, 522)
+  assert.equal(projectIdeaCount, 1014)
   assert.equal(
     searchProjectIdeas(base, '  REPAIR cafe  ')[0][0],
     'Repair café: repair intake (Java CLI)',
@@ -33,4 +33,29 @@ test('search matches multiple words across titles and project details', () => {
   assert.ok(searchProjectIdeas(base, 'JUnit empty').length >= 36)
   assert.equal(searchProjectIdeas(base, 'zzzz nonexistent').length, 0)
   assert.equal(searchProjectIdeas(base, '').length, base.length)
+})
+
+test('new applied briefs have distinct outcomes by level and match their stack', () => {
+  const examples = [
+    ['Beginner', 'Slot finder', '14:00'],
+    ['Intermediate', 'Waitlist allocator', 'one active offer'],
+    ['Advanced', 'Booking policy simulator', 'displaced'],
+  ]
+  for (const [level, title, check] of examples) {
+    const selected = [
+      ['Java', level === 'Intermediate' ? 'Spring Boot' : 'Java'],
+      ['JavaScript', level === 'Advanced' ? 'dashboard' : 'React'],
+      ['Python', level === 'Intermediate' ? 'FastAPI' : 'Python'],
+      [
+        'Data science',
+        level === 'Beginner' ? 'pandas' : level === 'Intermediate' ? 'Streamlit' : 'baseline',
+      ],
+    ]
+    for (const [stack, technology] of selected) {
+      const [brief] = searchProjectIdeas(projectIdeasFor(stack, level), `Study-room ${title}`)
+      assert.ok(brief, `${stack}: ${title}`)
+      assert.ok(brief.slice(0, 3).join(' ').includes(technology), `${stack}: expected ${technology}`)
+      assert.ok(brief[3].includes(check))
+    }
+  }
 })

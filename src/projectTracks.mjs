@@ -1,3 +1,5 @@
+import { appliedScenarios } from './appliedProjectScenarios.mjs'
+
 // Each scenario contains three different deliverables, one per skill level.
 const scenarios = [
   [
@@ -405,7 +407,7 @@ export function stackProjectTracks(stack, level) {
   const recipe = paths[stack]?.[index]
   if (!recipe) return []
   const [format, foundation, verification] = recipe
-  return scenarios.map(([domain, ...plans]) => {
+  const established = scenarios.map(([domain, ...plans]) => {
     const [title, goal] = plans.slice(index * 2, index * 2 + 2)
     return [
       `${domain}: ${title} (${format})`,
@@ -414,4 +416,14 @@ export function stackProjectTracks(stack, level) {
       `Demonstrate the ${title} with a normal case and a boundary case. Show the output and explain one tradeoff in how you handled the records.`,
     ]
   })
+  const applied = appliedScenarios.map(([domain, ...briefs]) => {
+    const [title, goal, check] = briefs[index]
+    return [
+      `${domain}: ${title} (${format})`,
+      `${goal}. Use fictional, synthetic or appropriately licensed public data.`,
+      [foundation, goal, verification].join('|'),
+      `${check}. Show the result using the ${format} deliverable.`,
+    ]
+  })
+  return [...established, ...applied]
 }
