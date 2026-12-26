@@ -1,4 +1,4 @@
-import { createElement as h, useLayoutEffect, useState, useRef, useEffect } from 'react'
+import { createElement as h, useLayoutEffect, useState, useRef, useEffect, useMemo } from 'react'
 import {
   Check,
   ArrowRight,
@@ -19,7 +19,12 @@ import {
 import { Meta, Select, Link, Field, Intro, AI, Empty, Tabs, useApp } from './ui.jsx'
 import { feedback, briefAnswers, locales, download } from './core.mjs'
 import { plans, quizzes, interviews, stacks, scopes } from './study.js'
-import { projectIdeaCount, projectIdeasFor, searchProjectIdeas } from './projectIdeas.mjs'
+import {
+  projectIdeaCount,
+  projectIdeasFor,
+  projectTrackLabels,
+  searchProjectIdeas,
+} from './projectIdeas.mjs'
 import { PlacementPlanner } from './PlacementPlanner.jsx'
 export function Roadmap() {
   const { data, patch, go } = useApp(),
@@ -342,9 +347,13 @@ export function Projects() {
   const [lang, setLang] = useState('Java'),
     [level, setLevel] = useState('Beginner'),
     [i, setI] = useState(0),
-    [query, setQuery] = useState('')
-  const group = projectIdeasFor(lang, level)
-  const ideas = searchProjectIdeas(group, query)
+    [query, setQuery] = useState(''),
+    [track, setTrack] = useState('')
+  const group = useMemo(() => projectIdeasFor(lang, level, track), [lang, level, track])
+  const ideas = useMemo(() => searchProjectIdeas(group, query), [group, query])
+  const pageSize = 30
+  const pageStart = Math.floor(i / pageSize) * pageSize
+  const pageEnd = Math.min(ideas.length, pageStart + pageSize)
   const [name, problem, features, demo] = ideas[i] ?? ['', '', '', '']
   function search(value) {
     setQuery(value)
@@ -356,6 +365,10 @@ export function Projects() {
   }
   function chooseLevel(value) {
     setLevel(value)
+    setI(0)
+  }
+  function chooseTrack(value) {
+    setTrack(value)
     setI(0)
   }
   const spec = [
@@ -371,7 +384,7 @@ export function Projects() {
     <>
       <Intro
         title="Project ideas"
-        sub={`Explore ${projectIdeaCount} project briefs. Pick a stack and difficulty, then search within that selection.`}
+        sub={`Explore ${projectIdeaCount.toLocaleString('en-IN')} project briefs and focused skill labs. Pick what you want to practice.`}
       />
       <div className="focus-area panel padded stack">
         <div className="actions">
@@ -383,6 +396,12 @@ export function Projects() {
             onChange={chooseLevel}
           />
         </div>
+        <Select
+          label="Skill track"
+          options={[['', 'All tracks'], 'Original briefs', ...projectTrackLabels]}
+          value={track}
+          onChange={chooseTrack}
+        />
         <Field
           type="search"
           label="Search project ideas"
@@ -403,7 +422,7 @@ export function Projects() {
         {!ideas.length ? (
           <div className="inset stack">
             <h2>No matching ideas</h2>
-            <p>Try a different search, technology or difficulty.</p>
+            <p>Try a different search, skill track, technology or difficulty.</p>
           </div>
         ) : (
           <>
@@ -411,11 +430,34 @@ export function Projects() {
               <Select
                 className="w-full"
                 label="Project idea"
-                options={ideas.map(([title], index) => [String(index), title])}
+                options={ideas
+                  .slice(pageStart, pageEnd)
+                  .map(([title], index) => [String(pageStart + index), title])}
                 value={String(i)}
                 onChange={(value) => setI(Number(value))}
               />
             </div>
+            {ideas.length > pageSize && (
+              <div className="actions">
+                <button
+                  className="btn secondary"
+                  disabled={!pageStart}
+                  onClick={() => setI(pageStart - pageSize)}
+                >
+                  Previous page
+                </button>
+                <span>
+                  Ideas {pageStart + 1}–{pageEnd} of {ideas.length}
+                </span>
+                <button
+                  className="btn secondary"
+                  disabled={pageEnd >= ideas.length}
+                  onClick={() => setI(pageEnd)}
+                >
+                  Next page
+                </button>
+              </div>
+            )}
             <div className="actions">
               <button
                 className="btn secondary"

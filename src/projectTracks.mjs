@@ -1,3 +1,4 @@
+import { skillTracks } from './projectSkillTracks.mjs'
 import { appliedScenarios } from './appliedProjectScenarios.mjs'
 
 // Each scenario contains three different deliverables, one per skill level.
@@ -426,4 +427,69 @@ export function stackProjectTracks(stack, level) {
     ]
   })
   return [...established, ...applied]
+}
+
+// Reuse domain briefs as case studies; every lab adds a different skill, task and demo.
+const domains = [
+  ...scenarios.map(([domain, ...plans]) => [
+    domain,
+    [0, 1, 2].map((i) => plans.slice(i * 2, i * 2 + 2)),
+  ]),
+  ...appliedScenarios,
+]
+
+const stem = {
+  Java: ['Java CLI', 'Spring Boot + JUnit', 'Java service + JUnit'],
+  JavaScript: ['JavaScript mini app', 'React + Node.js', 'React + Node.js'],
+  Python: ['Python CLI + pytest', 'Python + FastAPI', 'Python + pytest'],
+  'Data science': ['pandas notebook', 'pandas + Streamlit', 'Python evaluation notebook'],
+}
+
+const method = {
+  Java: [
+    'Build a Java command-line prototype with domain classes and a small local fixture',
+    'Implement the workflow in Spring Boot with separate domain logic and a JUnit integration test',
+    'Use a Java service or batch runner with explicit interfaces, repeatable JUnit fixtures and a runnable demo',
+  ],
+  JavaScript: [
+    'Create a keyboard-accessible interface in JavaScript using synthetic data in the browser',
+    'Build a React interface over a Node.js API with a small local data store and a visible failed state',
+    'Separate the React interface from processing in Node.js and record reproducible benchmark or test results',
+  ],
+  Python: [
+    'Create a Python CLI over a small CSV or JSON fixture and test input boundaries with pytest',
+    'Use Python, FastAPI and a local fixture store; add pytest coverage for the workflow',
+    'Separate Python processing stages, keep deterministic fixtures and record repeatable pytest output',
+  ],
+  'Data science': [
+    'Use a pandas notebook with an inspectable data table and a short explanation of assumptions',
+    'Build a pandas and Streamlit prototype, then demonstrate its outcome on a separately held-out fixture',
+    'Use a reproducible Python evaluation notebook with explicit baselines, fixed seeds and inspectable outputs',
+  ],
+}
+
+export const projectSkillDomainCount = domains.length
+
+export function stackSkillLabs(stack, level, selectedTrack) {
+  const index = levels.indexOf(level)
+  const technology = stem[stack]?.[index]
+  if (!technology) return []
+  const tracks = selectedTrack
+    ? [[selectedTrack, skillTracks[selectedTrack]]]
+    : Object.entries(skillTracks)
+  return tracks.flatMap(([track, progression]) => {
+    if (!progression) return []
+    const [title, objective, test] = progression[index]
+    return domains.map(([domain, cases]) => {
+      const [example, context] = cases[index]
+      return [
+        `${domain}: ${title} (${technology})`,
+        `${track} lab. Use “${example}” as the case study: ${context}. Build only the skill exercise below using synthetic or public sample data.`,
+        [`Create a small fixture for ${example.toLowerCase()}`, method[stack][index], objective].join(
+          '|',
+        ),
+        `${test}. Show the evidence using the ${domain.toLowerCase()} fixture.`,
+      ]
+    })
+  })
 }

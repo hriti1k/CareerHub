@@ -1,5 +1,7 @@
+import { projectTrackLabels } from './projectSkillTracks.mjs'
+export { projectTrackLabels } from './projectSkillTracks.mjs'
 import { ideas as originalIdeas, stacks, scopes } from './study.js'
-import { stackProjectTracks } from './projectTracks.mjs'
+import { projectSkillDomainCount, stackProjectTracks, stackSkillLabs } from './projectTracks.mjs'
 
 // Each brief contains a title, problem, ordered milestones and demo checkpoint.
 const newIdeas = {
@@ -548,15 +550,27 @@ const originalGroups = {
   'Data science': { Intermediate: [5] },
 }
 
-export function projectIdeasFor(stack, level) {
+function existingIdeasFor(stack, level) {
   const originals = (originalGroups[stack]?.[level] ?? []).map((index) => originalIdeas[index])
   return [...originals, ...(newIdeas[stack]?.[level] ?? []), ...stackProjectTracks(stack, level)]
+}
+
+export function projectIdeasFor(stack, level, track = '') {
+  if (track === 'Original briefs') return existingIdeasFor(stack, level)
+  if (track) return projectTrackLabels.includes(track) ? stackSkillLabs(stack, level, track) : []
+  return [...existingIdeasFor(stack, level), ...stackSkillLabs(stack, level)]
 }
 
 export const projectIdeaCount = Object.keys(stacks).reduce(
   (total, stack) =>
     total +
-    Object.keys(scopes).reduce((subtotal, level) => subtotal + projectIdeasFor(stack, level).length, 0),
+    Object.keys(scopes).reduce(
+      (subtotal, level) =>
+        subtotal +
+        existingIdeasFor(stack, level).length +
+        projectTrackLabels.length * projectSkillDomainCount,
+      0,
+    ),
   0,
 )
 
