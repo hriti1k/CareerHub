@@ -288,7 +288,7 @@ export async function refresh(read = fetchText, now = Date.now()) {
       headers: {
         'Content-Type': 'application/json',
         apikey: key,
-        Authorization: 'Bearer ' + key,
+        ...(key.startsWith('sb_secret_') ? {} : { Authorization: 'Bearer ' + key }),
         Prefer: 'resolution=merge-duplicates',
       },
       body: JSON.stringify({ id: 1, payload: catalog }),
