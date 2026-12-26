@@ -1,3 +1,4 @@
+import { expandedTracks } from './projectExpandedTracks.mjs'
 // Each row describes a separate deliverable, its build path, and a reproducible demo.
 // The three rows per skill progress from a local prototype to an evaluated system.
 export const skillTracks = {
@@ -205,6 +206,7 @@ export const skillTracks = {
       'Report the result on untouched fixtures and the assumption that most changes the preferred method',
     ],
   ],
+  ...expandedTracks,
 }
 
 export const projectTrackLabels = Object.keys(skillTracks)

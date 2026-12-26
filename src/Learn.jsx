@@ -21,6 +21,7 @@ import { feedback, briefAnswers, locales, download } from './core.mjs'
 import { plans, quizzes, interviews, stacks, scopes } from './study.js'
 import {
   projectIdeaCount,
+  projectScenarioLabels,
   projectIdeasFor,
   projectTrackLabels,
   searchProjectIdeas,
@@ -348,8 +349,12 @@ export function Projects() {
     [level, setLevel] = useState('Beginner'),
     [i, setI] = useState(0),
     [query, setQuery] = useState(''),
-    [track, setTrack] = useState('')
-  const group = useMemo(() => projectIdeasFor(lang, level, track), [lang, level, track])
+    [track, setTrack] = useState(''),
+    [scenario, setScenario] = useState('')
+  const group = useMemo(
+    () => projectIdeasFor(lang, level, track, scenario),
+    [lang, level, track, scenario],
+  )
   const ideas = useMemo(() => searchProjectIdeas(group, query), [group, query])
   const pageSize = 30
   const pageStart = Math.floor(i / pageSize) * pageSize
@@ -369,6 +374,7 @@ export function Projects() {
   }
   function chooseTrack(value) {
     setTrack(value)
+    if (value === 'Original briefs') setScenario('')
     setI(0)
   }
   const spec = [
@@ -402,6 +408,17 @@ export function Projects() {
           value={track}
           onChange={chooseTrack}
         />
+        {track !== 'Original briefs' && (
+          <Select
+            label="Lab scenario"
+            options={[['', 'All scenarios'], ...projectScenarioLabels]}
+            value={scenario}
+            onChange={(value) => {
+              setScenario(value)
+              setI(0)
+            }}
+          />
+        )}
         <Field
           type="search"
           label="Search project ideas"
@@ -422,7 +439,7 @@ export function Projects() {
         {!ideas.length ? (
           <div className="inset stack">
             <h2>No matching ideas</h2>
-            <p>Try a different search, skill track, technology or difficulty.</p>
+            <p>Try a different search, scenario, skill track, technology or difficulty.</p>
           </div>
         ) : (
           <>

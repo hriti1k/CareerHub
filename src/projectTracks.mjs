@@ -1,3 +1,4 @@
+import { expandedCases } from './projectExpandedCases.mjs'
 import { skillTracks } from './projectSkillTracks.mjs'
 import { appliedScenarios } from './appliedProjectScenarios.mjs'
 
@@ -436,6 +437,10 @@ const domains = [
     [0, 1, 2].map((i) => plans.slice(i * 2, i * 2 + 2)),
   ]),
   ...appliedScenarios,
+  ...expandedCases.map(([domain, ...contexts]) => [
+    domain,
+    contexts.map((context) => [domain, context]),
+  ]),
 ]
 
 const stem = {
@@ -468,19 +473,23 @@ const method = {
   ],
 }
 
+export const projectScenarioLabels = domains.map(([domain]) => domain).sort((a, b) => a.localeCompare(b))
 export const projectSkillDomainCount = domains.length
 
-export function stackSkillLabs(stack, level, selectedTrack) {
+export function stackSkillLabs(stack, level, selectedTrack, selectedScenario) {
   const index = levels.indexOf(level)
   const technology = stem[stack]?.[index]
   if (!technology) return []
   const tracks = selectedTrack
     ? [[selectedTrack, skillTracks[selectedTrack]]]
     : Object.entries(skillTracks)
+  const casesToUse = selectedScenario
+    ? domains.filter(([domain]) => domain === selectedScenario)
+    : domains
   return tracks.flatMap(([track, progression]) => {
     if (!progression) return []
     const [title, objective, test] = progression[index]
-    return domains.map(([domain, cases]) => {
+    return casesToUse.map(([domain, cases]) => {
       const [example, context] = cases[index]
       return [
         `${domain}: ${title} (${technology})`,

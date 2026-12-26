@@ -2,6 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {
   projectIdeaCount,
+  projectScenarioLabels,
   projectIdeasFor,
   projectTrackLabels,
   searchProjectIdeas,
@@ -13,7 +14,7 @@ test('all stack and level combinations have distinct, complete projects', () => 
   for (const stack of Object.keys(stacks)) {
     for (const level of Object.keys(scopes)) {
       const group = projectIdeasFor(stack, level)
-      assert.ok(group.length >= 1008, `${stack} ${level}`)
+      assert.ok(group.length >= 4259, `${stack} ${level}`)
       for (const row of group) {
         assert.equal(row.length, 4)
         assert.ok(row.every((part) => typeof part === 'string' && part.trim()))
@@ -22,15 +23,15 @@ test('all stack and level combinations have distinct, complete projects', () => 
       }
     }
   }
-  assert.equal(new Set(all.map(([title]) => title)).size, 12102)
-  assert.equal(all.length, 12102)
+  assert.equal(new Set(all.map(([title]) => title)).size, 51114)
+  assert.equal(all.length, 51114)
   assert.ok(ideas.every((idea) => all.includes(idea)))
   assert.equal(projectIdeasFor('Java', 'Beginner')[0][0], 'Campus book exchange')
 })
 
 test('search matches multiple words across titles and project details', () => {
   const base = projectIdeasFor('Java', 'Beginner')
-  assert.equal(projectIdeaCount, 12102)
+  assert.equal(projectIdeaCount, 51114)
   assert.equal(
     searchProjectIdeas(base, '  REPAIR cafe  ')[0][0],
     'Repair café: repair intake (Java CLI)',
@@ -66,13 +67,13 @@ test('new applied briefs have distinct outcomes by level and match their stack',
 })
 
 test('each skill track has a focused deliverable and concrete demo for each scenario', () => {
-  assert.equal(projectTrackLabels.length, 12)
+  assert.equal(projectTrackLabels.length, 25)
   assert.equal(projectIdeasFor('Java', 'Beginner', 'Original briefs').length >= 84, true)
   for (const stack of Object.keys(stacks)) {
     for (const level of Object.keys(scopes)) {
       for (const track of projectTrackLabels) {
         const results = projectIdeasFor(stack, level, track)
-        assert.equal(results.length, 77)
+        assert.equal(results.length, 167)
         assert.ok(results.every((row) => row[1].startsWith(track + ' lab.')))
       }
     }
@@ -84,4 +85,15 @@ test('each skill track has a focused deliverable and concrete demo for each scen
   assert.match(states[1][3], /exactly one changed record/)
   assert.match(states[2][3], /uninterrupted run/)
   assert.deepEqual(projectIdeasFor('Java', 'Beginner', 'unknown'), [])
+})
+
+test('scenario and skill filters combine without counting duplicates', () => {
+  assert.equal(new Set(projectScenarioLabels).size, 167)
+  const scoped = projectIdeasFor('Java', 'Beginner', 'API design', 'Campus dining')
+  assert.equal(scoped.length, 1)
+  assert.match(scoped[0][0], /Campus dining: Read-only API contract/)
+  assert.match(scoped[0][1], /sample ingredients/)
+  assert.match(scoped[0][3], /missing ID/)
+  assert.equal(projectIdeasFor('Python', 'Advanced', '', 'Language class placement').length, 25)
+  assert.deepEqual(projectIdeasFor('Java', 'Beginner', 'API design', 'unknown'), [])
 })

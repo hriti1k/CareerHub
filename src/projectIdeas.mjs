@@ -1,3 +1,4 @@
+export { projectScenarioLabels } from './projectTracks.mjs'
 import { projectTrackLabels } from './projectSkillTracks.mjs'
 export { projectTrackLabels } from './projectSkillTracks.mjs'
 import { ideas as originalIdeas, stacks, scopes } from './study.js'
@@ -555,9 +556,11 @@ function existingIdeasFor(stack, level) {
   return [...originals, ...(newIdeas[stack]?.[level] ?? []), ...stackProjectTracks(stack, level)]
 }
 
-export function projectIdeasFor(stack, level, track = '') {
+export function projectIdeasFor(stack, level, track = '', scenario = '') {
   if (track === 'Original briefs') return existingIdeasFor(stack, level)
-  if (track) return projectTrackLabels.includes(track) ? stackSkillLabs(stack, level, track) : []
+  if (track)
+    return projectTrackLabels.includes(track) ? stackSkillLabs(stack, level, track, scenario) : []
+  if (scenario) return stackSkillLabs(stack, level, '', scenario)
   return [...existingIdeasFor(stack, level), ...stackSkillLabs(stack, level)]
 }
 
@@ -584,11 +587,15 @@ function tokens(text) {
   )
 }
 
+const searchIndex = new WeakMap()
+
 export function searchProjectIdeas(ideas, query) {
   const terms = tokens(query)
   if (!terms.length) return ideas
-  return ideas.filter((idea) => {
-    const haystack = tokens(idea.join(' '))
-    return terms.every((term) => haystack.some((word) => word.startsWith(term)))
-  })
+  let index = searchIndex.get(ideas)
+  if (!index) {
+    index = ideas.map((idea) => tokens(idea.join(' ')))
+    searchIndex.set(ideas, index)
+  }
+  return ideas.filter((_, i) => terms.every((term) => index[i].some((word) => word.startsWith(term))))
 }
