@@ -1,3 +1,4 @@
+import { languageProjects } from './projectLanguageOptions.mjs'
 import { expandedCases } from './projectExpandedCases.mjs'
 import { skillTracks } from './projectSkillTracks.mjs'
 import { appliedScenarios } from './appliedProjectScenarios.mjs'
@@ -476,13 +477,20 @@ const method = {
 export const projectScenarioLabels = domains.map(([domain]) => domain).sort((a, b) => a.localeCompare(b))
 export const projectSkillDomainCount = domains.length
 
+export function skillTracksForStack(stack) {
+  return Object.keys(skillTracks).filter(
+    (track) => languageProjects[stack]?.tracks?.includes(track) ?? true,
+  )
+}
+
 export function stackSkillLabs(stack, level, selectedTrack, selectedScenario) {
   const index = levels.indexOf(level)
-  const technology = stem[stack]?.[index]
+  const profile = languageProjects[stack]
+  const technology = (profile?.tools ?? stem[stack])?.[index]
   if (!technology) return []
-  const tracks = selectedTrack
-    ? [[selectedTrack, skillTracks[selectedTrack]]]
-    : Object.entries(skillTracks)
+  const tracks = skillTracksForStack(stack)
+    .filter((track) => !selectedTrack || track === selectedTrack)
+    .map((track) => [track, skillTracks[track]])
   const casesToUse = selectedScenario
     ? domains.filter(([domain]) => domain === selectedScenario)
     : domains
@@ -494,9 +502,11 @@ export function stackSkillLabs(stack, level, selectedTrack, selectedScenario) {
       return [
         `${domain}: ${title} (${technology})`,
         `${track} lab. Use “${example}” as the case study: ${context}. Build only the skill exercise below using synthetic or public sample data.`,
-        [`Create a small fixture for ${example.toLowerCase()}`, method[stack][index], objective].join(
-          '|',
-        ),
+        [
+          `Create a small fixture for ${example.toLowerCase()}`,
+          (profile?.build ?? method[stack])[index],
+          objective,
+        ].join('|'),
         `${test}. Show the evidence using the ${domain.toLowerCase()} fixture.`,
       ]
     })

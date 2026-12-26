@@ -1,8 +1,15 @@
+import { languageProjects } from './projectLanguageOptions.mjs'
+export { skillTracksForStack } from './projectTracks.mjs'
 export { projectScenarioLabels } from './projectTracks.mjs'
 import { projectTrackLabels } from './projectSkillTracks.mjs'
 export { projectTrackLabels } from './projectSkillTracks.mjs'
 import { ideas as originalIdeas, stacks, scopes } from './study.js'
-import { projectSkillDomainCount, stackProjectTracks, stackSkillLabs } from './projectTracks.mjs'
+import {
+  projectSkillDomainCount,
+  skillTracksForStack,
+  stackProjectTracks,
+  stackSkillLabs,
+} from './projectTracks.mjs'
 
 // Each brief contains a title, problem, ordered milestones and demo checkpoint.
 const newIdeas = {
@@ -551,7 +558,16 @@ const originalGroups = {
   'Data science': { Intermediate: [5] },
 }
 
+export const projectTechnologies = {
+  ...stacks,
+  ...Object.fromEntries(Object.entries(languageProjects).map(([key, spec]) => [key, spec.label])),
+}
+
 function existingIdeasFor(stack, level) {
+  if (Object.hasOwn(languageProjects, stack)) {
+    const starter = languageProjects[stack].starters[Object.keys(scopes).indexOf(level)]
+    return starter ? [starter] : []
+  }
   const originals = (originalGroups[stack]?.[level] ?? []).map((index) => originalIdeas[index])
   return [...originals, ...(newIdeas[stack]?.[level] ?? []), ...stackProjectTracks(stack, level)]
 }
@@ -564,14 +580,14 @@ export function projectIdeasFor(stack, level, track = '', scenario = '') {
   return [...existingIdeasFor(stack, level), ...stackSkillLabs(stack, level)]
 }
 
-export const projectIdeaCount = Object.keys(stacks).reduce(
+export const projectIdeaCount = Object.keys(projectTechnologies).reduce(
   (total, stack) =>
     total +
     Object.keys(scopes).reduce(
       (subtotal, level) =>
         subtotal +
         existingIdeasFor(stack, level).length +
-        projectTrackLabels.length * projectSkillDomainCount,
+        skillTracksForStack(stack).length * projectSkillDomainCount,
       0,
     ),
   0,

@@ -72,7 +72,7 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | Application tracker | Record status, notes, source and follow-up date. Export CSV and import an ICS file into your calendar for reminders. |
 | Mock interview | HR, Java/backend, frontend and data practice. Use typed answers or supported speech services. Compare with the rubric. |
 | Hackathon finder | Browse official event and coding-contest directories, including NASA Space Apps, MLH, AtCoder and CodeChef. Check each organiser for registration dates, fees and eligibility. |
-| Project ideas | Browse 51,114 briefs across Java, JavaScript, Python and Data Science from Beginner to Advanced. The catalog keeps the original 1,014 briefs and adds 50,100 generated skill-lab briefs (167 scenarios × 25 skill tracks × 4 stacks × 3 levels). Each track specifies a distinct deliverable and demo per level; multiple briefs reuse the same scenario. Browse in pages or filter by stack, level, skill track, scenario and keywords. Export the brief or ask the optional AI to expand it. |
+| Project ideas | Browse 135,807 briefs across 12 technology options and three levels, with targeted paths for Java, JavaScript, Python, data science, C, C++, C#, TypeScript, Go, Kotlin, Rust, and SQL. Includes 1,038 starter and original briefs plus skill labs drawn from 167 scenarios and 25 skill tracks; available tracks depend on the technology. Filter by technology, level, track, scenario and keyword, then page through results or export a brief. |
 
 Use Ctrl+K (Cmd+K on macOS) for global search. Click a resource title to see details, bookmark, share or track it. A separate arrow opens the source directly. External providers may require their own accounts.
 

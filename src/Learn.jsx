@@ -18,12 +18,13 @@ import {
 } from 'lucide-react'
 import { Meta, Select, Link, Field, Intro, AI, Empty, Tabs, useApp } from './ui.jsx'
 import { feedback, briefAnswers, locales, download } from './core.mjs'
-import { plans, quizzes, interviews, stacks, scopes } from './study.js'
+import { plans, quizzes, interviews, scopes } from './study.js'
 import {
   projectIdeaCount,
   projectScenarioLabels,
   projectIdeasFor,
-  projectTrackLabels,
+  projectTechnologies,
+  skillTracksForStack,
   searchProjectIdeas,
 } from './projectIdeas.mjs'
 import { PlacementPlanner } from './PlacementPlanner.jsx'
@@ -351,6 +352,7 @@ export function Projects() {
     [query, setQuery] = useState(''),
     [track, setTrack] = useState(''),
     [scenario, setScenario] = useState('')
+  const availableTracks = skillTracksForStack(lang)
   const group = useMemo(
     () => projectIdeasFor(lang, level, track, scenario),
     [lang, level, track, scenario],
@@ -366,6 +368,7 @@ export function Projects() {
   }
   function chooseStack(value) {
     setLang(value)
+    if (track && track !== 'Original briefs' && !skillTracksForStack(value).includes(track)) setTrack('')
     setI(0)
   }
   function chooseLevel(value) {
@@ -380,7 +383,7 @@ export function Projects() {
   const spec = [
     name,
     problem,
-    lang + ' • ' + stacks[lang],
+    lang + ' • ' + projectTechnologies[lang],
     level,
     scopes[level],
     ...features.split('|'),
@@ -394,7 +397,12 @@ export function Projects() {
       />
       <div className="focus-area panel padded stack">
         <div className="actions">
-          <Select label="Technology" options={Object.keys(stacks)} value={lang} onChange={chooseStack} />
+          <Select
+            label="Technology"
+            options={Object.keys(projectTechnologies)}
+            value={lang}
+            onChange={chooseStack}
+          />
           <Select
             label="Difficulty"
             options={Object.keys(scopes)}
@@ -404,7 +412,7 @@ export function Projects() {
         </div>
         <Select
           label="Skill track"
-          options={[['', 'All tracks'], 'Original briefs', ...projectTrackLabels]}
+          options={[['', 'All tracks'], 'Original briefs', ...availableTracks]}
           value={track}
           onChange={chooseTrack}
         />
@@ -494,7 +502,7 @@ export function Projects() {
               <h2>{name}</h2>
               <p>{problem}</p>
               <strong>
-                {lang} · {stacks[lang]}
+                {lang} · {projectTechnologies[lang]}
               </strong>
               <p>{scopes[level]}</p>
             </div>

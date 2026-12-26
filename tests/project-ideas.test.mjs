@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {
   projectIdeaCount,
   projectScenarioLabels,
+  projectTechnologies,
+  skillTracksForStack,
   projectIdeasFor,
   projectTrackLabels,
   searchProjectIdeas,
@@ -11,10 +13,10 @@ import { ideas, stacks, scopes } from '../src/study.js'
 
 test('all stack and level combinations have distinct, complete projects', () => {
   const all = []
-  for (const stack of Object.keys(stacks)) {
+  for (const stack of Object.keys(projectTechnologies)) {
     for (const level of Object.keys(scopes)) {
       const group = projectIdeasFor(stack, level)
-      assert.ok(group.length >= 4259, `${stack} ${level}`)
+      assert.ok(group.length >= 2005, `${stack} ${level}`)
       for (const row of group) {
         assert.equal(row.length, 4)
         assert.ok(row.every((part) => typeof part === 'string' && part.trim()))
@@ -23,15 +25,15 @@ test('all stack and level combinations have distinct, complete projects', () => 
       }
     }
   }
-  assert.equal(new Set(all.map(([title]) => title)).size, 51114)
-  assert.equal(all.length, 51114)
+  assert.equal(new Set(all.map(([title]) => title)).size, 135807)
+  assert.equal(all.length, 135807)
   assert.ok(ideas.every((idea) => all.includes(idea)))
   assert.equal(projectIdeasFor('Java', 'Beginner')[0][0], 'Campus book exchange')
 })
 
 test('search matches multiple words across titles and project details', () => {
   const base = projectIdeasFor('Java', 'Beginner')
-  assert.equal(projectIdeaCount, 51114)
+  assert.equal(projectIdeaCount, 135807)
   assert.equal(
     searchProjectIdeas(base, '  REPAIR cafe  ')[0][0],
     'Repair café: repair intake (Java CLI)',
@@ -96,4 +98,29 @@ test('scenario and skill filters combine without counting duplicates', () => {
   assert.match(scoped[0][3], /missing ID/)
   assert.equal(projectIdeasFor('Python', 'Advanced', '', 'Language class placement').length, 25)
   assert.deepEqual(projectIdeasFor('Java', 'Beginner', 'API design', 'unknown'), [])
+})
+
+test('new languages have three starter briefs, real tooling and appropriate skill tracks', () => {
+  assert.equal(Object.keys(projectTechnologies).length, 12)
+  const tool = {
+    C: 'C17',
+    'C++': 'C++20',
+    'C#': '.NET',
+    TypeScript: 'TypeScript',
+    Go: 'Go',
+    Kotlin: 'Kotlin',
+    Rust: 'Rust',
+    SQL: 'SQLite',
+  }
+  for (const [language, technology] of Object.entries(tool)) {
+    for (const level of Object.keys(scopes)) {
+      assert.equal(projectIdeasFor(language, level, 'Original briefs').length, 1)
+      assert.equal(projectIdeasFor(language, level, 'Data modeling').length, 167)
+    }
+    const [lab] = projectIdeasFor(language, 'Beginner', 'Data modeling', 'Campus dining')
+    assert.ok(lab[2].includes(technology), language)
+  }
+  assert.ok(skillTracksForStack('Go').includes('API design'))
+  assert.ok(!skillTracksForStack('SQL').includes('API design'))
+  assert.deepEqual(projectIdeasFor('SQL', 'Intermediate', 'API design'), [])
 })
