@@ -1,4 +1,5 @@
-import { ideas as originalIdeas } from './study.js'
+import { ideas as originalIdeas, stacks, scopes } from './study.js'
+import { stackProjectTracks } from './projectTracks.mjs'
 
 // Each brief contains a title, problem, ordered milestones and demo checkpoint.
 const newIdeas = {
@@ -549,5 +550,31 @@ const originalGroups = {
 
 export function projectIdeasFor(stack, level) {
   const originals = (originalGroups[stack]?.[level] ?? []).map((index) => originalIdeas[index])
-  return [...originals, ...(newIdeas[stack]?.[level] ?? [])]
+  return [...originals, ...(newIdeas[stack]?.[level] ?? []), ...stackProjectTracks(stack, level)]
+}
+
+export const projectIdeaCount = Object.keys(stacks).reduce(
+  (total, stack) =>
+    total +
+    Object.keys(scopes).reduce((subtotal, level) => subtotal + projectIdeasFor(stack, level).length, 0),
+  0,
+)
+
+function tokens(text) {
+  return (
+    text
+      .toLowerCase()
+      .normalize('NFKD')
+      .replace(/\p{M}/gu, '')
+      .match(/[\p{L}\p{N}]+/gu) ?? []
+  )
+}
+
+export function searchProjectIdeas(ideas, query) {
+  const terms = tokens(query)
+  if (!terms.length) return ideas
+  return ideas.filter((idea) => {
+    const haystack = tokens(idea.join(' '))
+    return terms.every((term) => haystack.some((word) => word.startsWith(term)))
+  })
 }

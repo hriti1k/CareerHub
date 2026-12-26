@@ -72,7 +72,7 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | Application tracker | Record status, notes, source and follow-up date. Export CSV and import an ICS file into your calendar for reminders. |
 | Mock interview | HR, Java/backend, frontend and data practice. Use typed answers or supported speech services. Compare with the rubric. |
 | Hackathon finder | Browse event portals and upcoming Codeforces programming contests. The contest time is the scheduled start. |
-| Project ideas | Browse 90 briefs for Java, JavaScript, Python and Data Science from Beginner to Advanced. Export the brief or ask the optional AI to expand it. |
+| Project ideas | Browse 522 briefs across Java, JavaScript, Python and Data Science from Beginner to Advanced, including stack-specific tracks for 36 scenarios. Search within any stack and level. Export the brief or ask the optional AI to expand it. |
 
 Use Ctrl+K (Cmd+K on macOS) for global search. Click a resource title to see details, bookmark, share or track it. A separate arrow opens the source directly. External providers may require their own accounts.
 

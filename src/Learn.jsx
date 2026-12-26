@@ -19,7 +19,7 @@ import {
 import { Meta, Select, Link, Field, Intro, AI, Empty, Tabs, useApp } from './ui.jsx'
 import { feedback, briefAnswers, locales, download } from './core.mjs'
 import { plans, quizzes, interviews, stacks, scopes } from './study.js'
-import { projectIdeasFor } from './projectIdeas.mjs'
+import { projectIdeaCount, projectIdeasFor, searchProjectIdeas } from './projectIdeas.mjs'
 export function Roadmap() {
   const { data, patch, go } = useApp(),
     track = Object.hasOwn(plans, data.track) ? data.track : 'Java developer'
@@ -333,9 +333,15 @@ export function Interview() {
 export function Projects() {
   const [lang, setLang] = useState('Java'),
     [level, setLevel] = useState('Beginner'),
-    [i, setI] = useState(0)
-  const ideas = projectIdeasFor(lang, level)
-  const [name, problem, features, demo] = ideas[i]
+    [i, setI] = useState(0),
+    [query, setQuery] = useState('')
+  const group = projectIdeasFor(lang, level)
+  const ideas = searchProjectIdeas(group, query)
+  const [name, problem, features, demo] = ideas[i] ?? ['', '', '', '']
+  function search(value) {
+    setQuery(value)
+    setI(0)
+  }
   function chooseStack(value) {
     setLang(value)
     setI(0)
@@ -357,7 +363,7 @@ export function Projects() {
     <>
       <Intro
         title="Project ideas"
-        sub="Choose a technology and difficulty to see matching project briefs."
+        sub={`Explore ${projectIdeaCount} project briefs. Pick a stack and difficulty, then search within that selection.`}
       />
       <div className="focus-area panel padded stack">
         <div className="actions">
@@ -369,49 +375,79 @@ export function Projects() {
             onChange={chooseLevel}
           />
         </div>
-        <div className="actions">
-          <Select
-            label="Project idea"
-            options={ideas.map(([title], index) => [String(index), title])}
-            value={String(i)}
-            onChange={(value) => setI(Number(value))}
-          />
-        </div>
-        <div className="actions">
-          <button className="btn secondary" onClick={() => setI((i - 1 + ideas.length) % ideas.length)}>
-            <ArrowLeft /> Previous
-          </button>
-          <span role="status">
-            Idea {i + 1} of {ideas.length}
-          </span>
-          <button className="btn ml-auto" onClick={() => setI((i + 1) % ideas.length)}>
-            Next idea <ArrowRight />
-          </button>
-        </div>
-        <div className="inset stack">
-          <Lightbulb />
-          <h2>{name}</h2>
-          <p>{problem}</p>
-          <strong>
-            {lang} · {stacks[lang]}
-          </strong>
-          <p>{scopes[level]}</p>
-        </div>
-        <h3>Build in this order</h3>
-        <ol className="planlist">
-          {features.split('|').map((f) => (
-            <li key={f}>{f}</li>
-          ))}
-        </ol>
-        <h3>Demo checkpoint</h3>
-        <p>{demo}</p>
-        <div className="actions">
-          <button className="btn secondary" onClick={() => download(name + '.txt', spec)}>
-            <Download />
-            Download brief
-          </button>
-          <AI task="project" label="Expand with AI" text={spec} />
-        </div>
+        <Field
+          type="search"
+          label="Search project ideas"
+          placeholder="Search by title, topic or skill"
+          value={query}
+          onChange={search}
+        />
+        {query && (
+          <div className="actions">
+            <span role="status">
+              {ideas.length} of {group.length} matches
+            </span>
+            <button className="btn secondary" onClick={() => search('')}>
+              Clear search
+            </button>
+          </div>
+        )}
+        {!ideas.length ? (
+          <div className="inset stack">
+            <h2>No matching ideas</h2>
+            <p>Try a different search, technology or difficulty.</p>
+          </div>
+        ) : (
+          <>
+            <div className="actions">
+              <Select
+                className="w-full"
+                label="Project idea"
+                options={ideas.map(([title], index) => [String(index), title])}
+                value={String(i)}
+                onChange={(value) => setI(Number(value))}
+              />
+            </div>
+            <div className="actions">
+              <button
+                className="btn secondary"
+                onClick={() => setI((i - 1 + ideas.length) % ideas.length)}
+              >
+                <ArrowLeft /> Previous
+              </button>
+              <span role="status">
+                Idea {i + 1} of {ideas.length}
+              </span>
+              <button className="btn ml-auto" onClick={() => setI((i + 1) % ideas.length)}>
+                Next idea <ArrowRight />
+              </button>
+            </div>
+            <div className="inset stack">
+              <Lightbulb />
+              <h2>{name}</h2>
+              <p>{problem}</p>
+              <strong>
+                {lang} · {stacks[lang]}
+              </strong>
+              <p>{scopes[level]}</p>
+            </div>
+            <h3>Build in this order</h3>
+            <ol className="planlist">
+              {features.split('|').map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ol>
+            <h3>Demo checkpoint</h3>
+            <p>{demo}</p>
+            <div className="actions">
+              <button className="btn secondary" onClick={() => download(name + '.txt', spec)}>
+                <Download />
+                Download brief
+              </button>
+              <AI task="project" label="Expand with AI" text={spec} />
+            </div>
+          </>
+        )}
       </div>
     </>
   )
