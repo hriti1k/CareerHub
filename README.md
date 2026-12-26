@@ -1,20 +1,60 @@
 # CareerHub
 
-Student career workspace with 15 tools. Open `START-HERE.txt` for Windows instructions in Hinglish. This folder includes editable React source, the compiled interface, two server options, tests, sample configuration and an optional public-data database schema.
+**[Open the live demo](https://careerhub-azure.vercel.app/)** · [Resume builder](https://careerhub-azure.vercel.app/#/builder) · [ATS checker](https://careerhub-azure.vercel.app/#/ats) · [Local setup](#local-development-setup)
 
-## Run the packaged version
+CareerHub helps students find internships, tailor a resume to a job description and track applications. The live demo runs in your browser without a sign-up, installation or API key.
 
-Use Node.js 24 LTS, or a recent Node 22 release (22.13+). Extract the archive and open the folder that contains `package.json` in VS Code. No dependency installation is required to use the bundled build.
+## Try it in two minutes
+
+1. Open [Internships](https://careerhub-azure.vercel.app/#/internships), choose a listing and check the original posting for eligibility and deadlines.
+2. Select **Track** to record a follow-up date. You can download a calendar reminder from the [application tracker](https://careerhub-azure.vercel.app/#/applications).
+3. In **Resume builder**, enter a name and at least one section. Choose Modern or Classic, then select **Download PDF**. For Hindi and other scripts outside Western European text, use **Print / PDF → Save as PDF**.
+4. Choose **Check ATS match** or upload an existing resume. Paste a job description to compare skills and see missing keywords.
+
+### How to read the match score
+
+Try a resume with `Java, SQL, Git` and a job description asking for `Java, SQL, Git and Docker`. CareerHub finds three of four skills and flags Docker. The **75% skill overlap** contributes 70% of the overall score. Eight resume checks contribute the other 30%. If the job description contains no recognised skills, the app withholds the score.
+
+The score is a writing aid. Each employer uses its own screening criteria.
+
+## Features
+
+| Goal | Tools |
+| --- | --- |
+| Find opportunities | Search jobs, internships, scholarships and hackathons. Save listings and open the original source. |
+| Choose a course | Filter courses and certificates separately to distinguish free learning from free credentials. |
+| Prepare a resume | Preview two layouts, export a text-based PDF and review contact details, structure and measurable results. |
+| Practise interviews | Try mock interviews, daily questions, project ideas and career roadmaps. |
+| Get guidance | Ask the [Career assistant](https://careerhub-azure.vercel.app/#/assistant) in English, Hindi or Hinglish. Press Enter for local tips or Shift + Enter for a new line. |
+
+## Tech stack
+
+| Layer | Implementation |
+| --- | --- |
+| Interface | React, Tailwind CSS, Lucide icons and esbuild |
+| Document processing | PDF.js for PDF text, fflate for DOCX and a local PDF exporter |
+| Hosting | Vercel serves the static build from `dist/` |
+| Catalogue | Node.js refresh scripts, GitHub Actions and an optional Supabase PostgreSQL archive |
+| Optional servers | Node.js for local development or Java 21 with Spring Boot for a separate backend |
+
+**Where your data goes.** Saved drafts, bookmarks and applications stay in your browser profile. Use **Settings → Export backup** before moving to another browser or clearing site data. The Supabase archive stores public catalogue data only. The live demo offers local guidance. Cloud feedback requires a separately configured server and explicit consent.
+
+## Local development setup
+
+Use **Node.js 24 LTS** (minimum 22.13). The repository includes a prebuilt interface, so you can start it without installing packages.
 
 ```sh
+git clone https://github.com/hriti1k/CareerHub.git
+cd CareerHub
 node server/start.mjs
 ```
 
-Alternatively run `npm start`, press F5 with the bundled VS Code launch configuration, or double-click `START-WINDOWS.bat`. Open http://localhost:3000 in a current desktop browser. If the port is busy, use the URL printed in the terminal. Stop with Ctrl+C. The quick server only listens on this computer. Consistently use the same host, port and browser profile to see saved data.
+Open [localhost:3000](http://localhost:3000) on the same computer. If that port is busy, use the URL printed in the terminal. Stop the server with **Ctrl+C**. The [hosted demo](https://careerhub-azure.vercel.app/) runs independently of this terminal.
 
-Keep the whole folder together. Loading `dist/index.html` through a file URL or using Live Server bypasses the expected server. If a Windows terminal blocks npm.ps1, use `npm.cmd` or run the Node command above.
+On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start](START-HERE.txt). Open the project folder in VS Code and start the server before opening the site.
 
-## What works locally
+<details>
+<summary>All 15 tools and examples</summary>
 
 | Tool | Things to try |
 | --- | --- |
@@ -35,6 +75,8 @@ Keep the whole folder together. Loading `dist/index.html` through a file URL or 
 | Project ideas | Tailor six project briefs to a stack and level. Export the brief or ask the optional AI to expand it. |
 
 Use Ctrl+K (Cmd+K on macOS) for global search. Click a resource title to see details, bookmark, share or track it. A separate arrow opens the source directly. External providers may require their own accounts.
+
+</details>
 
 ## Editing and testing
 
@@ -67,7 +109,7 @@ npm run refresh
 npm run check:links
 ```
 
-The shipped snapshot was collected on 22 December 2026. It has 307 entries including course and certificate views of the same programmes. An entry can be a provider directory, training path, advertised role or contest. It is not a count of open jobs. The initial collection includes 186 job entries, 31 internship entries, 19 certificate resources, 53 course resources, 6 scholarship directories and 12 contest or hackathon resources. Counts will change.
+The dashboard reads `dist/catalog.json`. Check Settings for the snapshot timestamp and any provider errors.
 
 - The quick server checks the snapshot age at startup and hourly. After 6 hours, it refreshes supported public sources in the background while running. Set `AUTO_REFRESH=0` in a local `.env` file to disable background refresh. No service is installed. Closing the terminal stops the server and its timer.
 - Open dashboards read the local catalogue every two minutes. New means first seen here within seven days, not the provider publication date. Selected CS50 course links and known tracks are checked against official FAQ wording. A free certificate label requires matching evidence. Internship listings do not guarantee a stipend or zero fees. Always check the source. This is limited to supported providers and available feeds.
@@ -107,4 +149,4 @@ Open http://localhost:8080. The Maven build embeds the current `dist`. Rebuild t
 
 ## Deployment boundaries
 
-Use a private repository to keep the source private. Vercel can build the static frontend using `vercel.json`, `npm run build` and `dist`. This mode provides local tools. For cloud AI, serve the packaged Spring app on a Java host with `BIND_ADDRESS`, `PORT`, provider environment variables and `CAREERHUB_ORIGIN` set to the exact public HTTPS origin without a trailing slash. Terminate TLS and add a trusted edge rate limiter. Keep the Node quick server local. Review `SECURITY.md` and `TEST-REPORT.md` before deployment. No hosting account, external provider or paid service has been activated by this archive.
+Vercel can build the static frontend using `vercel.json`, `npm run build` and `dist`. This mode provides local tools. For cloud AI, serve the packaged Spring app on a Java host with `BIND_ADDRESS`, `PORT`, provider environment variables and `CAREERHUB_ORIGIN` set to the exact public HTTPS origin without a trailing slash. Terminate TLS and add a trusted edge rate limiter. Keep the Node quick server local. Review `SECURITY.md` and `TEST-REPORT.md` before deployment.
