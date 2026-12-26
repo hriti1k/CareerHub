@@ -63,7 +63,7 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | Job finder | Find early-career jobs and explore employer boards. Verify location and eligibility on the source. |
 | Resume analyser | Extract selectable text from PDF, DOCX or TXT, review text-readability checks and inspect recognised skills. |
 | ATS checker | Scan readable text against a complete job description and see missing skills, unsupported mentions and evidenced matches. |
-| Resume builder | Enter structured contact details, review optional line-by-line wording suggestions, preview Modern or Classic, and download a selectable A4 PDF or text. Use system printing for other scripts. |
+| Resume builder | Use five guided steps with helpers for education, projects, experience, certifications and optional spoken languages. Preview or review line edits, then download a selectable A4 PDF or text. Use system printing for other scripts. |
 | Career roadmap | Choose one of eight roles and follow its four-week placement plan. Save completed milestones locally and download the checklist. |
 | Placement prep | Answer 30 original questions with explanations, subject filters, saved progress and a daily question. |
 | Scholarship finder | Browse Indian government and private scheme directories by education level and sector. Latest requirements belong to the issuing body. |

@@ -1885,3 +1885,12 @@ main:has(> .inset) .career-chat { --chat-notice:54px; }
   .chat-top h1 {font-size:14px}
   .chat-compose {margin-top:2px}
 }
+
+/* The resume guide uses the same panels and controls as the rest of CareerHub. */
+.resume-steps { margin-bottom: 16px; }
+.resume-entry { padding: 12px 14px; }
+.resume-entry summary { cursor: pointer; font-weight: 600; }
+.resume-entry[open] > .stack { margin-top: 12px; }
+@media print {
+  .resume-steps { display: none !important; }
+}

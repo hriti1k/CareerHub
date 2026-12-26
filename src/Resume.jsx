@@ -7,10 +7,43 @@ import {
   lineSuggestions,
   applyLineSuggestion,
 } from './resume-draft.mjs'
-import React, { useState } from 'react'
-import { FileSearch, Printer, Trash2, Save, Download, ScanLine } from 'lucide-react'
-import { Intro, Field, Tabs, AI, useApp } from './ui.jsx'
+import { useRef, useState } from 'react'
+import { FileSearch, Printer, Trash2, Save, Download, ScanLine, ArrowRight } from 'lucide-react'
+import { Intro, Field, Select, Tabs, AI, useApp } from './ui.jsx'
 import { download } from './core.mjs'
+
+const steps = [
+  ['Contact', 'Your name and the best way to reach you. A city is enough; skip your full address.'],
+  [
+    'Profile & education',
+    'A short summary, education and skills help the reader place your work in context.',
+  ],
+  [
+    'Experience & projects',
+    'Start with a recent example. Describe what you did, how you did it and what changed.',
+  ],
+  ['Extras', 'Only add certifications and spoken languages you want employers to see.'],
+  ['Review & download', 'Check all details, apply useful edits and choose a format.'],
+]
+const hints = {
+  summary:
+    '2–3 lines: your current role or degree, strongest relevant skills and the work you want to do.',
+  education: 'B.Tech, Computer Science | Example College | Expected 2028',
+  skills: 'Programming: Java, JavaScript\nTools: Git, PostgreSQL',
+  projects: 'Project name | Tools used\n• Built a feature and verified it with tests.',
+  experience: 'Role | Organisation | Dates\n• What you did and what changed.',
+  certificates: 'Certificate title | Issuer | Year',
+  languages: 'Hindi: Native\nEnglish: Conversational',
+}
+const entryFields = {
+  education: ['Degree or course', 'Institute', 'Dates or expected graduation'],
+  experience: ['Role', 'Organisation', 'Dates', 'What you did and what changed'],
+  projects: ['Project name', 'Tech stack', 'What you built or tested'],
+  certificates: ['Certificate title', 'Issuer', 'Year'],
+  languages: ['Language', 'Proficiency'],
+}
+const fieldKeys = Object.keys(sections)
+
 function Sheet({ profile: r }) {
   return (
     <article className={'paper ' + (r.template === 'Classic' ? 'classic' : '')} id="print-area">
@@ -30,161 +63,357 @@ function Sheet({ profile: r }) {
     </article>
   )
 }
+
+function EntryAssist({ kind, add }) {
+  const [draft, setDraft] = useState([])
+  const fields = entryFields[kind]
+  const prose = ['experience', 'projects'].includes(kind)
+  const label = {
+    education: 'Add an education entry',
+    experience: 'Add an experience entry',
+    projects: 'Add a project entry',
+    certificates: 'Add a certificate entry',
+    languages: 'Add a language',
+  }[kind]
+  const update = (i, v) => setDraft((current) => Object.assign([...current], { [i]: v }))
+  const append = () => {
+    const entries = fields.map((_, i) => (draft[i] || '').replace(/[\r\n]+/g, ' ').trim())
+    if (!entries[0]) return
+    let block
+    if (kind === 'languages') block = entries.filter(Boolean).join(': ')
+    else if (prose) {
+      const bullet = entries.at(-1).replace(/^(?:[•*–-]\s*)+/, '')
+      block = entries.slice(0, -1).filter(Boolean).join(' | ') + (bullet ? '\n• ' + bullet : '')
+    } else block = entries.filter(Boolean).join(' | ')
+    if (add(kind, block)) setDraft([])
+  }
+  return (
+    <details className="inset resume-entry">
+      <summary>{label}</summary>
+      <div className="stack">
+        {fields.map((name, i) =>
+          kind === 'languages' && i === 1 ? (
+            <Select
+              key={name}
+              label="Language proficiency"
+              options={[
+                ['', 'Choose proficiency (optional)'],
+                'Basic',
+                'Conversational',
+                'Professional working proficiency',
+                'Fluent',
+                'Native',
+              ]}
+              value={draft[i] || ''}
+              onChange={(v) => update(i, v)}
+            />
+          ) : (
+            <Field
+              key={name}
+              label={name}
+              value={draft[i]}
+              onChange={(v) => update(i, v)}
+              maxLength={prose && i === fields.length - 1 ? 230 : 100}
+            />
+          ),
+        )}
+        <div className="actions">
+          <button type="button" className="btn secondary" disabled={!draft[0]?.trim()} onClick={append}>
+            {kind === 'languages' ? 'Add language to résumé' : 'Add entry to résumé'}
+          </button>
+        </div>
+      </div>
+    </details>
+  )
+}
+
 export function Builder() {
   const { profile: r, setProfile: set, patch, toast, setResume, go } = useApp()
+  const [step, setStep] = useState(0)
   const [lastEdit, setLastEdit] = useState(null)
+  const heading = useRef(null)
+  const preview = useRef(null)
   const formatted = formatResume(r)
   const suggestions = lineSuggestions(r)
-  const chooseSuggestion = (item, undo = false) => {
+  const setKey = (k) => (v) => set((d) => ({ ...d, [k]: v }))
+  const hasContent = fieldKeys.some((k) => formatted[k])
+  const ok = !!(formatted.name && hasContent)
+  const last = steps.length - 1
+  const filled = fieldKeys.filter((key) => formatted[key]).length
+  const navigate = (next) => {
+    if (next === step) return
+    setStep(next)
+    requestAnimationFrame(() => heading.current?.focus())
+  }
+  const append = (key, value) => {
+    const existing = (r[key] || '').trim()
+    const next = [existing, value]
+      .filter(Boolean)
+      .join(key === 'projects' || key === 'experience' ? '\n\n' : '\n')
+    if (next.length > (key === 'languages' ? 400 : 3000)) {
+      toast('This section is full. Shorten it before adding more.')
+      return false
+    }
+    setKey(key)(next)
+    toast('Entry added to your résumé')
+    return true
+  }
+  const edit = (item, undo = false) => {
     const next = applyLineSuggestion(r, item, undo)
     if (next === r) return
     set(next)
     setLastEdit(undo ? null : item)
     toast(undo ? 'Wording restored' : 'Suggestion applied')
   }
-  const setKey = (k) => (v) => set((d) => ({ ...d, [k]: v }))
-  const ok = r.name?.trim() && Object.keys(sections).some((k) => r[k]?.trim())
+  const renderField = (key) => (
+    <div className="stack" key={key}>
+      <Field
+        label={
+          ['certificates', 'languages'].includes(key) ? sections[key] + ' (optional)' : sections[key]
+        }
+        area
+        value={r[key]}
+        rows={['projects', 'experience'].includes(key) ? 5 : key === 'languages' ? 2 : 3}
+        onChange={setKey(key)}
+        maxLength={key === 'languages' ? 400 : 3000}
+        placeholder={hints[key]}
+      />
+      {entryFields[key] && <EntryAssist kind={key} add={append} />}
+      {key === 'summary' && (
+        <AI
+          task="summary"
+          label="Suggest a summary"
+          text={[r.education, r.skills, r.projects, r.experience].filter(Boolean).join('\n')}
+        />
+      )}
+    </div>
+  )
   const remove = () => {
     if (confirm('Clear this resume and remove its saved draft?')) {
       set(blank)
       patch({ draft: null })
+      setLastEdit(null)
+      navigate(0)
       toast('Draft cleared')
     }
+  }
+  const scan = (target) => {
+    setResume(asText(formatted))
+    go(target)
   }
   return (
     <>
       <Intro
         title="Resume builder"
-        sub="Add your name and at least one section to download a PDF. Save draft keeps a copy in this browser."
+        sub="Build your résumé in five steps. Your preview updates as you type."
       >
         <div className="actions">
           <button
             className="btn secondary"
-            disabled={!r.name}
+            disabled={!formatted.name && !hasContent}
             onClick={() => {
               patch({ draft: r })
               toast('Draft saved in this browser')
             }}
           >
-            <Save />
-            Save draft
+            <Save /> Save draft
           </button>
           <button
-            className="btn"
-            disabled={!ok}
-            onClick={() => saveResumePDF(formatted, sections, download, toast)}
+            className="btn secondary"
+            onClick={() => preview.current?.scrollIntoView({ block: 'start' })}
           >
-            <Download />
-            Download PDF
-          </button>
-          <button className="btn secondary" disabled={!ok} onClick={() => window.print()}>
-            <Printer />
-            Print / PDF
+            View preview
           </button>
         </div>
       </Intro>
+      <nav aria-label="Resume steps" className="actions resume-steps">
+        {steps.map(([label], index) => (
+          <button
+            type="button"
+            className={'btn' + (step === index ? '' : ' secondary')}
+            aria-current={step === index ? 'step' : undefined}
+            key={label}
+            onClick={() => navigate(index)}
+          >
+            {index + 1}. {label}
+          </button>
+        ))}
+      </nav>
       <div className="builder">
         <div className="panel padded stack">
-          <h2>Personal details</h2>
-          <Field
-            label="Full name"
-            value={r.name}
-            onChange={setKey('name')}
-            maxLength={80}
-            placeholder="Your name"
-          />
-          <div className="two">
-            <Field
-              label="Email"
-              type="email"
-              value={r.email}
-              onChange={setKey('email')}
-              maxLength={120}
-              placeholder="you@example.com"
-            />
-            <Field
-              label="Phone"
-              type="tel"
-              value={r.phone}
-              onChange={setKey('phone')}
-              maxLength={38}
-              placeholder="+91 00000 00000"
-            />
-            <Field
-              label="City / location"
-              value={r.location}
-              onChange={setKey('location')}
-              maxLength={80}
-              placeholder="Greater Noida, India"
-            />
+          <div className="stack">
+            <p className="note">
+              Step {step + 1} of {steps.length} · {filled} résumé sections filled
+            </p>
+            <h2 ref={heading} tabIndex={-1}>
+              {steps[step][0]}
+            </h2>
+            <p>{steps[step][1]}</p>
           </div>
-          {!!r.contact && (
-            <Field
-              label="Original contact line (from saved draft)"
-              value={r.contact}
-              onChange={setKey('contact')}
-              maxLength={180}
-            />
-          )}
-          <p className="note">
-            The three separate contact fields take priority over an original contact line. Leave them
-            blank to keep the original.
-          </p>
-          <Field
-            label="Portfolio and profile links (one per line)"
-            area
-            rows={2}
-            placeholder="https://github.com/yourname"
-            value={r.links}
-            onChange={setKey('links')}
-            maxLength={280}
-          />
-          {Object.entries(sections).map(([k, label]) => (
-            <React.Fragment key={k}>
+          {step === 0 && (
+            <>
               <Field
-                label={label}
-                area
-                value={r[k]}
-                rows={k === 'projects' ? 5 : 3}
-                onChange={setKey(k)}
-                maxLength={3000}
-                placeholder={
-                  {
-                    summary: 'Your focus and the role you are looking for',
-                    skills: 'Languages, frameworks, tools',
-                    education: 'Degree • College • Graduation year',
-                    projects: 'Project name | Tech stack\n• What you built, how and why it mattered',
-                    experience:
-                      'Role | Organisation | Dates\n• What you specifically did and the result',
-                    certificates: 'Certificate, issuer and year',
-                  }[k]
-                }
+                label="Full name"
+                value={r.name}
+                onChange={setKey('name')}
+                maxLength={80}
+                placeholder="Your name"
               />
-              {k === 'summary' && (
-                <AI
-                  task="summary"
-                  label="Suggest a summary"
-                  text={[r.education, r.skills, r.projects, r.experience].filter(Boolean).join('\n')}
+              <div className="two">
+                <Field
+                  label="Email"
+                  type="email"
+                  value={r.email}
+                  onChange={setKey('email')}
+                  maxLength={100}
+                  placeholder="you@example.com"
+                />
+                <Field
+                  label="Phone"
+                  type="tel"
+                  value={r.phone}
+                  onChange={setKey('phone')}
+                  maxLength={40}
+                  placeholder="+91 …"
+                />
+              </div>
+              <Field
+                label="City / location"
+                value={r.location}
+                onChange={setKey('location')}
+                maxLength={80}
+                placeholder="City, country"
+              />
+              {r.contact && ![r.email, r.phone, r.location].some((value) => value?.trim()) && (
+                <Field
+                  label="Original contact line (from saved draft)"
+                  value={r.contact}
+                  onChange={setKey('contact')}
+                  maxLength={180}
                 />
               )}
-            </React.Fragment>
-          ))}
+              <Field
+                label="Portfolio and profile links (one per line)"
+                area
+                value={r.links}
+                onChange={setKey('links')}
+                rows={3}
+                maxLength={280}
+                placeholder={'Portfolio URL\nGitHub URL\nLinkedIn URL'}
+              />
+            </>
+          )}
+          {step === 1 && ['summary', 'education', 'skills'].map(renderField)}
+          {step === 2 && ['experience', 'projects'].map(renderField)}
+          {step === 3 && ['certificates', 'languages'].map(renderField)}
+          {step === last && (
+            <>
+              <section className="inset stack" aria-label="Résumé completion checklist">
+                <h3>Before you download</h3>
+                <div className="actions">
+                  <span>{formatted.name ? '✓ Name added' : 'Add your name'}</span>
+                  <button className="textlink" onClick={() => navigate(0)}>
+                    Edit contact
+                  </button>
+                </div>
+                <div className="actions">
+                  <span>
+                    {formatted.contact ? '✓ Contact details added' : 'Add at least one contact method'}
+                  </span>
+                </div>
+                <div className="actions">
+                  <span>{hasContent ? '✓ Résumé has content' : 'Fill at least one section'}</span>
+                  <button className="textlink" onClick={() => navigate(1)}>
+                    Edit profile
+                  </button>
+                </div>
+              </section>
+              <section className="stack">
+                <h3>Line-by-line writing review</h3>
+                <p className="note">
+                  Suggestions stay local. Nothing is rewritten unless you apply an edit. Verify all
+                  names, dates and results yourself.
+                </p>
+                {lastEdit && (
+                  <button
+                    className="btn secondary"
+                    disabled={applyLineSuggestion(r, lastEdit, true) === r}
+                    onClick={() => edit(lastEdit, true)}
+                  >
+                    Undo last wording edit
+                  </button>
+                )}
+                {!suggestions.length && (
+                  <p className="note">No common wording problems found in your summary or bullets.</p>
+                )}
+                {suggestions.map((item, i) => (
+                  <article className="inset stack" key={item.section + ':' + item.index + ':' + i}>
+                    <strong>
+                      {sections[item.section]} · line {item.index + 1}
+                    </strong>
+                    <p>{item.before}</p>
+                    <p className="note">{item.note}</p>
+                    {item.after && (
+                      <>
+                        <p>{item.after}</p>
+                        <button className="btn secondary" onClick={() => edit(item)}>
+                          Apply line edit
+                        </button>
+                      </>
+                    )}
+                  </article>
+                ))}
+              </section>
+              <div className="actions">
+                <button
+                  className="btn"
+                  disabled={!ok}
+                  onClick={() => saveResumePDF(formatted, sections, download, toast)}
+                >
+                  <Download /> Download PDF
+                </button>
+                <button className="btn secondary" disabled={!ok} onClick={() => window.print()}>
+                  <Printer /> Print / PDF
+                </button>
+                <button
+                  className="btn secondary"
+                  disabled={!ok}
+                  onClick={() => download('resume.txt', asText(formatted))}
+                >
+                  <Download /> Download text
+                </button>
+              </div>
+              <p className="note">
+                Use Print / PDF and choose Save as PDF on A4 for Hindi and other scripts not supported by
+                direct download.
+              </p>
+              <div className="actions">
+                <button className="btn secondary" disabled={!ok} onClick={() => scan('review')}>
+                  <FileSearch /> Analyse resume
+                </button>
+                <button className="btn secondary" disabled={!ok} onClick={() => scan('ats')}>
+                  <ScanLine /> Check ATS match
+                </button>
+                <button className="btn secondary" onClick={remove}>
+                  <Trash2 /> Clear draft
+                </button>
+              </div>
+            </>
+          )}
           <div className="actions">
-            <button
-              className="btn secondary"
-              disabled={!ok}
-              onClick={() => download('resume.txt', asText(formatted))}
-            >
-              <Download />
-              Text copy
-            </button>
-            <button className="btn secondary" onClick={remove}>
-              <Trash2 />
-              Clear draft
-            </button>
+            {step > 0 && (
+              <button className="btn secondary" onClick={() => navigate(step - 1)}>
+                Back
+              </button>
+            )}
+            {step < last && (
+              <button className="btn" onClick={() => navigate(step + 1)}>
+                Next: {steps[step + 1][0]} <ArrowRight />
+              </button>
+            )}
           </div>
         </div>
-        <div className="preview">
+        <div className="preview" ref={preview}>
           <div className="between mb-4">
             <h2>Live preview</h2>
             <Tabs
@@ -194,77 +423,10 @@ export function Builder() {
             />
           </div>
           <Sheet profile={formatted} />
-          <section className="panel padded stack mt-4">
-            <h2>Line-by-line writing review</h2>
-            <p className="note">
-              Suggestions run locally and never change details unless you approve a line. Start project
-              or experience details with bullets to review them.
-            </p>
-            {lastEdit && (
-              <button
-                className="btn secondary"
-                disabled={applyLineSuggestion(r, lastEdit, true) === r}
-                onClick={() => chooseSuggestion(lastEdit, true)}
-              >
-                Undo last wording edit
-              </button>
-            )}
-            {suggestions.length === 0 && (
-              <p className="note">
-                No flagged wording in your summary or bullets. Check names, dates and facts yourself.
-              </p>
-            )}
-            {suggestions.map((item, i) => (
-              <article className="inset stack" key={item.section + ':' + item.index + ':' + i}>
-                <strong>
-                  {sections[item.section]} · line {item.index + 1}
-                </strong>
-                <p>{item.before}</p>
-                <p className="note">{item.note}</p>
-                {item.after && (
-                  <>
-                    <p>
-                      <strong>Suggested:</strong> {item.after}
-                    </p>
-                    <button className="btn secondary" onClick={() => chooseSuggestion(item)}>
-                      Apply line edit
-                    </button>
-                  </>
-                )}
-              </article>
-            ))}
-          </section>
-          <div className="actions mt-4">
-            <button
-              className="btn secondary"
-              disabled={!ok}
-              onClick={() => {
-                setResume(asText(formatted))
-                go('review')
-              }}
-            >
-              <FileSearch />
-              Analyse resume
-            </button>
-            <button
-              className="btn secondary"
-              disabled={!ok}
-              onClick={() => {
-                setResume(asText(formatted))
-                go('ats')
-              }}
-            >
-              <ScanLine />
-              Check ATS match
-            </button>
-          </div>
-          <p className="note mt-4">
-            Direct download supports English and Western European text. For Hindi or other scripts, use
-            Print / PDF and choose Save as PDF on A4.
-          </p>
         </div>
       </div>
     </>
   )
 }
+
 export { blank }

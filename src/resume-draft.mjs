@@ -5,6 +5,7 @@ export const resumeSections = {
   experience: 'Experience',
   projects: 'Projects',
   certificates: 'Certifications',
+  languages: 'Languages',
 }
 
 export const blankResume = {
@@ -20,6 +21,7 @@ export const blankResume = {
   projects: '',
   experience: '',
   certificates: '',
+  languages: '',
   template: 'Modern',
 }
 
@@ -82,13 +84,22 @@ export function lineSuggestions(profile) {
       const body = bullet?.[2] ?? before
       if (!body.trim() || /https?:\/\/|@|[|]/i.test(body)) return
       const after = body
-        .replace(/\b[a-zA-Z]+\b/g, (word) => {
-          // Capitalized words may be names; only repair known lowercase mistakes.
-          return word === word.toLowerCase()
-            ? Object.hasOwn(corrections, word)
-              ? corrections[word]
-              : word
-            : word
+        .replace(/\b[a-zA-Z]+\b/g, (word, offset) => {
+          const lower = word.toLowerCase()
+          if (!Object.hasOwn(corrections, lower)) return word
+          if (word === lower) return corrections[lower]
+          // At the start of a bullet, only fix known misspelled action verbs.
+          if (
+            bullet &&
+            offset === 0 &&
+            /^(?:delevoped|developped|implmented|intergrated|maintaned|optimzied|collabrated|coordianted|acheived|achived)$/.test(
+              lower,
+            ) &&
+            /^[A-Z][a-z]+$/.test(word)
+          ) {
+            return corrections[lower][0].toUpperCase() + corrections[lower].slice(1)
+          }
+          return word
         })
         .replace(/ {2,}/g, ' ')
         .replace(/[ \t]+([,.;])/g, '$1')
