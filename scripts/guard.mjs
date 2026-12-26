@@ -1,0 +1,70 @@
+// Local release guard for this repository. No site is contacted.
+import fs from 'node:fs'
+import { headers, policy } from '../server/service.mjs'
+import { safeURL } from '../src/core.mjs'
+import assert from 'node:assert/strict'
+const allowed = [
+  'app.css',
+  'app.js',
+  'app.js.LEGAL.txt',
+  'doc-reader.js',
+  'doc-reader.js.LEGAL.txt',
+  'catalog.json',
+  'index.html',
+  'inter.woff2',
+  'manrope.woff2',
+  'mark.svg',
+  'orbit.webp',
+  'pdf.worker.min.mjs',
+  'standard_fonts',
+  'THIRD-PARTY.txt',
+]
+for (const path of fs.readdirSync('dist'))
+  assert(allowed.includes(path), 'Unapproved build output: ' + path)
+const rules = [
+  /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+  /AIza[0-9A-Za-z_-]{35}/,
+  /sk-or-v1-[a-fA-F0-9]{48,}/,
+  /gh[pousr]_[0-9A-Za-z]{36,}/,
+  /sb_secret_[A-Za-z0-9_-]{16,}/,
+]
+const check = (dir) => {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const name = dir + '/' + ent.name
+    if (ent.isDirectory()) {
+      if (!['node_modules', 'target', '.git'].includes(ent.name)) check(name)
+      continue
+    }
+    if (!/\.(?:m?js|jsx|java|json|html|css|ya?ml|properties|sql|xml|txt|md)$/.test(name)) continue
+    if (name.endsWith('.map')) throw Error('Unexpected source map')
+    const source = fs.readFileSync(name, 'utf8')
+    for (const re of rules)
+      assert(!re.test(source), 'Possible secret in ' + name + ' ; review privately.')
+    if (name.startsWith('dist/'))
+      assert(
+        !/GEMINI_API_KEY|OPENROUTER_API_KEY|SUPABASE_SERVICE_ROLE_KEY|sourceMappingURL=/.test(source),
+        'Private build reference: ' + name,
+      )
+  }
+}
+for (const dir of ['src', 'public', 'data', 'server', 'scripts', 'dist', 'backend/src', '.github'])
+  check(dir)
+assert(
+  policy.includes("frame-ancestors 'none'") &&
+    policy.includes("object-src 'none'") &&
+    !policy.includes('unsafe-eval'),
+)
+assert(headers['X-Content-Type-Options'] === 'nosniff')
+const lock = JSON.parse(fs.readFileSync('package-lock.json'))
+for (const [pkg, version] of Object.entries(lock.packages[''].devDependencies)) {
+  assert(/^\d+\.\d+\.\d+$/.test(version), 'Unpinned version: ' + pkg)
+  assert.equal(version, lock.packages['node_modules/' + pkg].version)
+}
+const stored = JSON.parse(fs.readFileSync('data/catalog.json'))
+assert.deepEqual(stored, JSON.parse(fs.readFileSync('dist/catalog.json')))
+for (const entry of stored.items) assert(safeURL(entry.url))
+assert(!fs.existsSync('public/.env'))
+console.log(
+  'Release checks passed: asset list, secret patterns, headers, lockfile, HTTPS destinations and catalogue parity.',
+)
+console.log('Run npm audit for published dependency advisories and npm outdated for available versions.')

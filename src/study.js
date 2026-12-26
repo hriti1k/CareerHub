@@ -1,0 +1,330 @@
+export const plans = {
+  'Java developer': [
+    'Java • Write a command-line grade book with classes, exceptions and JUnit tests.',
+    'DSA • Practise lists, hash maps and binary search. Explain the runtime of each solution.',
+    'SQL • Model students and courses. Return enrolments using a join.',
+    'Spring Boot • Expose a validated CRUD API and persist records in PostgreSQL.',
+    'Testing • Cover error cases, publish sample requests and rehearse a project walkthrough.',
+  ],
+  'Full stack developer': [
+    'HTML • Create a responsive, accessible form with helpful error messages.',
+    'JavaScript • Use promises and fetch to show loading, failure and retry states.',
+    'React • Build a filterable interface with reusable components.',
+    'SQL • Design a schema and connect your UI to a small REST API.',
+    'Git • Deploy a working app, run a keyboard test and document the setup.',
+  ],
+  'Python developer': [
+    'Python • Practise functions, lists, dictionaries and files.',
+    'Testing • Build a CLI with input validation and automated tests.',
+    'SQL • Implement a small expense ledger with joins and totals.',
+    'Django • Turn the ledger into a web application with forms.',
+    'Git • Document setup, add CI and rehearse a demo.',
+  ],
+  'Data analyst': [
+    'Excel • Clean a dataset and produce a pivot table.',
+    'SQL • Practise joins, aggregations and window functions.',
+    'Python • Use pandas to check missing data and explore trends.',
+    'Power BI • Build a dashboard that answers three questions.',
+    'Data • Present a decision memo with assumptions and limitations.',
+  ],
+  'Machine learning engineer': [
+    'Python • Explore a public dataset with pandas and NumPy.',
+    'SQL • Build reproducible features and document missing values.',
+    'Machine learning • Separate training and test data before fitting a baseline.',
+    'AI • Compare metrics, examine errors and check for leakage.',
+    'Python • Package a model with a reproducible inference example and model card.',
+  ],
+  'Cloud engineer': [
+    'Linux • Practise permissions, processes, logs and basic networking in a lab.',
+    'Cloud • Diagram compute, storage and identity permissions.',
+    'Docker • Containerise a local API with a health endpoint.',
+    'GitHub • Add a test and build pipeline with secrets kept outside the source.',
+    'Azure • Plan a deployment with spending limits, monitoring and a rollback.',
+  ],
+  'UI/UX designer': [
+    'UX • Interview two students about a campus task and capture pain points.',
+    'Design • Sketch the user journey and three alternative wireframes.',
+    'UX • Prototype mobile and desktop layouts with readable contrast.',
+    'Testing • Run a usability session and note where people hesitate.',
+    'Portfolio • Write a case study covering the problem, iterations and outcome.',
+  ],
+  'Cybersecurity analyst': [
+    'Networking • Diagram a normal DNS lookup and HTTPS connection.',
+    'Linux • Explore permissions in a local training environment.',
+    'Security • Define least-privilege roles and a backup policy.',
+    'Cloud • Classify sample audit events and write an incident summary.',
+    'Security • Build a privacy-aware log dashboard with synthetic records.',
+  ],
+}
+export const quizzes = [
+  [
+    'DSA',
+    'Which structure supports first-in, first-out processing?',
+    ['Stack', 'Queue', 'Heap', 'Set'],
+    1,
+    'A queue removes the earliest enqueued item first.',
+  ],
+  [
+    'DSA',
+    'What is the worst-case time for binary search on a sorted array?',
+    ['O(1)', 'O(n)', 'O(log n)', 'O(n²)'],
+    2,
+    'Every comparison halves the remaining interval.',
+  ],
+  [
+    'DSA',
+    'Which sorting algorithm has a worst-case O(n log n) runtime?',
+    ['Merge sort', 'Insertion sort', 'Bubble sort', 'Standard quicksort'],
+    0,
+    'Merge sort has log n levels, each doing linear work.',
+  ],
+  [
+    'DSA',
+    'Which method finds a shortest path in an unweighted graph?',
+    ['DFS', 'Heap sort', 'Binary search', 'BFS'],
+    3,
+    'Breadth-first search visits vertices in order of increasing distance.',
+  ],
+  [
+    'DSA',
+    'What makes a 0/1 knapsack different from a fractional one?',
+    [
+      'All values are equal',
+      'Each item is taken whole or skipped',
+      'It needs no capacity',
+      'Its solution is always greedy',
+    ],
+    1,
+    '0/1 choices forbid taking a fraction of an item.',
+  ],
+  [
+    'Java',
+    'Which keyword prevents a Java class from being subclassed?',
+    ['static', 'private', 'final', 'volatile'],
+    2,
+    'A final class cannot be extended.',
+  ],
+  [
+    'Java',
+    'Which collection holds unique elements?',
+    ['HashSet', 'ArrayList', 'LinkedList', 'ArrayDeque'],
+    0,
+    'A HashSet uses equality and hash codes to avoid duplicates.',
+  ],
+  [
+    'Java',
+    'What normally compares String contents in Java?',
+    ['==', 'equals()', 'instanceof', 'getClass()'],
+    1,
+    'String.equals compares characters, while == compares object references.',
+  ],
+  [
+    'Java',
+    'Which Java component runs bytecode?',
+    ['Javadoc', 'JAR', 'Maven', 'JVM'],
+    3,
+    'The JVM executes compiled classes.',
+  ],
+  [
+    'SQL',
+    'Which clause filters groups after aggregation?',
+    ['ORDER BY', 'HAVING', 'WHERE', 'LIMIT'],
+    1,
+    'HAVING runs after grouping. WHERE filters input rows.',
+  ],
+  [
+    'SQL',
+    'Which join keeps all rows from the left table?',
+    ['INNER JOIN', 'CROSS JOIN', 'LEFT JOIN', 'SELF JOIN'],
+    2,
+    'Unmatched rows receive NULL on the right.',
+  ],
+  [
+    'SQL',
+    'Which constraint combines uniqueness and non-nullability for a row identifier?',
+    ['PRIMARY KEY', 'DEFAULT', 'CHECK', 'FOREIGN KEY'],
+    0,
+    'A primary key uniquely identifies each row and cannot be NULL.',
+  ],
+  [
+    'Aptitude',
+    'A price rises by 20% and then falls by 20%. What is the net change?',
+    ['No change', '4% decrease', '4% increase', '2% decrease'],
+    1,
+    '100 becomes 120 and then 96.',
+  ],
+  [
+    'Aptitude',
+    'A train travels 150 km in 2.5 hours. Find its average speed.',
+    ['55 km/h', '65 km/h', '60 km/h', '75 km/h'],
+    2,
+    'Divide 150 km by 2.5 hours to get 60 km/h.',
+  ],
+  [
+    'Aptitude',
+    'A can finish a task in 6 days and B in 3 days. Together they need…',
+    ['2 days', '3 days', '4 days', '1 day'],
+    0,
+    'Their daily rate is 1/6 + 1/3 = 1/2.',
+  ],
+  [
+    'Reasoning',
+    'Find the next number: 3, 7, 15, 31, …',
+    ['47', '48', '62', '63'],
+    3,
+    'Multiply by two and add one at each step.',
+  ],
+  [
+    'Reasoning',
+    'All developers are learners. No learner is inactive. What must follow?',
+    ['Every learner codes', 'No developer is inactive', 'Some developers are inactive', 'None of these'],
+    1,
+    'Developers form a subset of learners.',
+  ],
+  [
+    'Web',
+    'Which HTTP response usually indicates successful resource creation?',
+    ['301', '403', '201', '503'],
+    2,
+    '201 Created indicates that one or more new resources were created.',
+  ],
+  [
+    'Web',
+    'Which CSS property controls space inside an element’s border?',
+    ['padding', 'margin', 'outline', 'gap'],
+    0,
+    'Padding is inside the border. Margin is outside it.',
+  ],
+  [
+    'Web',
+    'Which HTML element associates text with a form control?',
+    ['div', 'label', 'legend', 'span'],
+    1,
+    'Use a label with a matching for attribute or wrap the input.',
+  ],
+]
+export const interviews = {
+  HR: [
+    [
+      'Tell me about a project you are proud of.',
+      ['problem', 'built', 'team', 'impact'],
+      'Name the user, explain your own contribution and finish with a result you can demonstrate.',
+    ],
+    [
+      'Describe a disagreement with a teammate. How did you handle it?',
+      ['listened', 'team', 'agreed', 'result'],
+      'Use a situation, task, action and result. Explain how you decided together.',
+    ],
+    [
+      'Why are you interested in this role?',
+      ['role', 'learn', 'product', 'skill'],
+      'Connect one specific responsibility to a skill and a project from your past.',
+    ],
+    [
+      'Tell me about a time you missed a deadline.',
+      ['plan', 'deadline', 'changed', 'learned'],
+      'Own the mistake, explain communication and describe how you changed the process.',
+    ],
+  ],
+  'Java & backend': [
+    [
+      'When would you choose a HashMap over a list?',
+      ['key', 'lookup', 'hash', 'order'],
+      'Explain key-based lookup, typical complexity and an ordering trade-off.',
+    ],
+    [
+      'How would you design a Spring Boot endpoint to save a job?',
+      ['post', 'validation', 'service', 'database'],
+      'Describe input validation, the service layer, duplicate handling and an HTTP response.',
+    ],
+    [
+      'Explain how transactions help when updating two tables.',
+      ['commit', 'rollback', 'atomic', 'failure'],
+      'Walk through a failure after one change and how rollback preserves consistency.',
+    ],
+  ],
+  Frontend: [
+    [
+      'What can cause a React component to render again?',
+      ['state', 'props', 'parent', 'context'],
+      'Separate rendering from DOM changes and describe a concrete state update.',
+    ],
+    [
+      'How do you make a form accessible?',
+      ['keyboard', 'label', 'focus', 'error'],
+      'Describe labels, focus order, validation feedback and keyboard testing.',
+    ],
+    [
+      'How would you debug a slow list view?',
+      ['measure', 'profile', 'virtual', 'pagination'],
+      'Measure first, isolate the bottleneck and compare before and after.',
+    ],
+  ],
+  'Data & ML': [
+    [
+      'Why split data into training and test sets?',
+      ['leak', 'unseen', 'general', 'validation'],
+      'Explain how an untouched test set estimates performance on new data.',
+    ],
+    [
+      'When can accuracy be misleading?',
+      ['imbalance', 'class', 'precision', 'recall'],
+      'Give an imbalanced dataset example and choose a metric matching the cost of errors.',
+    ],
+    [
+      'How do you handle missing values?',
+      ['missing', 'imput', 'median', 'training'],
+      'Check why values are missing and fit imputation only on training data.',
+    ],
+  ],
+}
+export const ideas = [
+  [
+    'Campus book exchange',
+    'Students need a simple way to find used textbooks before buying new copies.',
+    'Book listing|Search by course|Reserve and release',
+    'Insert two competing reservations and show how one succeeds.',
+  ],
+  [
+    'Accessible timetable',
+    'A class needs a timetable that flags overlaps and supports screen readers.',
+    'Course input|Conflict detection|Weekly calendar',
+    'Show an overlap caught automatically and export one week.',
+  ],
+  [
+    'Study group matcher',
+    'Students want a revision partner with compatible topics and availability.',
+    'Availability form|Topic matching|Explainable match score',
+    'Show why two anonymised profiles matched.',
+  ],
+  [
+    'Placement progress journal',
+    'Students need to spot topics where repeated practice is not improving results.',
+    'Quiz history|Topic breakdown|Weekly study plan',
+    'Compare two weeks using sample attempts.',
+  ],
+  [
+    'Campus issue desk',
+    'Students need a transparent way to follow up on maintenance requests.',
+    'Issue form|Status timeline|Category dashboard',
+    'Demonstrate reopening a resolved request.',
+  ],
+  [
+    'Transit delay explorer',
+    'Commuters want to compare typical delays on different routes.',
+    'CSV import|Median journey time|Route comparison',
+    'Explain missing records and show one route comparison.',
+  ],
+]
+export const stacks = {
+  Java: 'Spring Boot, JUnit and PostgreSQL',
+  JavaScript: 'React, Node.js and SQLite',
+  Python: 'FastAPI, pytest and SQLite',
+  'Data science': 'Python, pandas, scikit-learn and Streamlit',
+}
+export const scopes = {
+  Beginner: 'Start with local sample records and one complete user journey.',
+  Intermediate: 'Add persistent storage, input validation, search and integration tests.',
+  Advanced:
+    'Add permission checks, background jobs, accessibility tests, monitoring and a deployment pipeline.',
+}

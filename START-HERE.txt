@@ -1,0 +1,43 @@
+CAREERHUB    |    VS CODE QUICK START
+
+1. ZIP ko Extract All karo. ZIP ke andar se app mat chalao.
+2. VS Code > File > Open Folder se CareerHub folder kholo.
+   Folder ke andar package.json aur START-WINDOWS.bat dikhne chahiye.
+3. Terminal > New Terminal kholo. Ye command chalao.
+
+   node server/start.mjs
+
+   Windows par npm.cmd start bhi chalega. PowerShell ki policy badalne ki zaroorat nahi.
+   Agar VS Code use nahi karna hai, START-WINDOWS.bat double-click karo.
+4. Browser mein http://localhost:3000 kholo.
+   Agar 3000 busy hai to terminal mein jo URL aaye wahi kholo.
+   Server chalte waqt terminal khula rehna chahiye. Band karne ke liye Ctrl+C.
+
+Node.js 24 LTS recommended hai. node -v se version dekho.
+Agar command nahi milti hai, https://nodejs.org/ se LTS install karke VS Code restart karo.
+
+Pehle run mein npm install, Maven, login aur API key ki zaroorat nahi hai.
+Ye local build hai. dist/index.html ko direct kholne par modules load nahi honge.
+
+TRY KARO
+- View all 15 se saare tools dekho. Ctrl+K se search karo.
+- Certificates > Any fee > Free certificate se free credentials dekho.
+- Resume builder mein details bharo, Download PDF dabao. Hindi ke liye Print / PDF > Save as PDF use karo.
+- ATS checker > Upload existing resume (PDF/DOCX/TXT, up to 3 MB) > Job description paste karo. Match /100 automatic hai.
+- Kisi job ko open karke Track dabao. Follow-up date set karke Calendar file download karo.
+- Settings mein backup export ya restore kar sakte ho. Backup ko private rakho.
+
+AI key ke bina built-in tips, local resume checks aur interview practice chalti hai.
+Optional cloud AI, source editing, refresh, Spring Boot aur setup ke liye README.md padho.
+
+AUTOMATIC UPDATES
+Internet aur Node server chalu rakho. Startup aur har ghante app catalogue ki age dekhta hai.
+6 ghante purane catalogue par supported sources refresh hote hain. Open tab 2 minute mein
+latest local list padhta hai. New badge 7 din tak dikhta hai. Settings mein source issues dekho.
+Free certificate ke liye Certificates > Any fee > Free certificate chuno.
+Internship ki fee aur stipend employer page par check karo.
+
+CAREER ASSISTANT
+Neeche question type karo. Enter ya Get local tips se local answer milega.
+Shift + Enter se nayi line banti hai. Purane messages chat ke andar scroll karo.
+Clear se current conversation aur draft clear ho jayenge.
