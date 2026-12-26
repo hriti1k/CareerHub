@@ -77,11 +77,13 @@ test('Estimates require recognised JD terms and distinguish Java from JS', () =>
   assert.equal(r.overlap, 75)
   assert.deepEqual(r.missing, ['SQL'])
 })
-test('An evidence-rich sample covers checklist and skill requirements', () => {
+test('A short skill list is not sufficient evidence for a job description score', () => {
   const s =
     'test@example.org 9000000000\nEducation\nExperience\nSkills: Java SQL\n- Built 50 tests and implemented code. ' +
     'word '.repeat(150)
-  assert.equal(analyse(s, 'Java SQL').score, 100)
+  const score = analyse(s, 'Java SQL')
+  assert.equal(score.score, null)
+  assert.match(score.jdIssue, /full job description/)
 })
 test('Certificate fees and jobs age out independently', () => {
   const r = { rule: 'cs50', fee: 'Free certificate', at: 10 }
@@ -138,7 +140,7 @@ test('Calendar line breaks stay in event descriptions', () => {
   assert.ok(c.includes('One\\nTwo'))
 })
 test('Study exercises have explanations and valid answer keys', () => {
-  assert.equal(quizzes.length, 20)
+  assert.equal(quizzes.length, 30)
   for (const [topic, q, opts, index, why] of quizzes) assert.ok(topic && q && opts[index] && why)
   assert.ok(Object.keys(plans).length === 8)
   assert.equal(Object.keys(interviews).length, 4)

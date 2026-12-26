@@ -9,13 +9,13 @@ CareerHub helps students find internships, tailor a resume to a job description 
 1. Open [Internships](https://careerhub-azure.vercel.app/#/internships), choose a listing and check the original posting for eligibility and deadlines.
 2. Select **Track** to record a follow-up date. You can download a calendar reminder from the [application tracker](https://careerhub-azure.vercel.app/#/applications).
 3. In **Resume builder**, enter a name and at least one section. Choose Modern or Classic, then select **Download PDF**. For Hindi and other scripts outside Western European text, use **Print / PDF → Save as PDF**.
-4. Choose **Check ATS match** or upload an existing resume. Paste a job description to compare skills and see missing keywords.
+4. Choose **Check ATS match** or upload an existing resume. Verify the extracted text, paste the full job description and select **Scan resume**. Changes invalidate the previous result.
 
 ### How to read the match score
 
-Try a resume with `Java, SQL, Git` and a job description asking for `Java, SQL, Git and Docker`. CareerHub finds three of four skills and flags Docker. The **75% skill overlap** contributes 70% of the overall score. Eight resume checks contribute the other 30%. If the job description contains no recognised skills, the app withholds the score.
+The estimate considers recognised job skills (up to 50 points), skills linked to specific action lines (up to 30), and resume structure (up to 15). Five points are left unscored because a local text tool cannot assess all employer criteria. A keyword list alone is not evidence of experience. A short, unreadable resume or an incomplete job description can produce feedback without a score.
 
-The score is a writing aid. Each employer uses its own screening criteria.
+The score is a local writing aid, not the employer’s ATS score, a verification of claims or a hiring prediction.
 
 ## Features
 
@@ -61,17 +61,17 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | Certificate finder | Separate free credentials, free learning, paid exams and unconfirmed fees. Filter by provider, level or assessment. |
 | Internship finder | Filter by location, region, work mode or provider and open the original posting. |
 | Job finder | Find early-career jobs and explore employer boards. Verify location and eligibility on the source. |
-| Resume analyser | Extract selectable text from PDF, DOCX or TXT, review eight checks and inspect recognised skills. |
-| ATS checker | Paste one job description for an explainable overlap estimate with missing skill suggestions. |
-| Resume builder | Edit a single-column resume, choose Modern or Classic, save a local draft, download a selectable A4 PDF directly, export text or use system printing for other scripts. |
-| Career roadmap | Select one of eight role-based checklists. Follow resources, mark completed milestones and download the plan. |
-| Placement prep | Answer 20 original questions with explanations, subject filters, saved progress and a daily question. |
+| Resume analyser | Extract selectable text from PDF, DOCX or TXT, review text-readability checks and inspect recognised skills. |
+| ATS checker | Scan readable text against a complete job description and see missing skills, unsupported mentions and evidenced matches. |
+| Resume builder | Enter structured contact details, review optional line-by-line wording suggestions, preview Modern or Classic, and download a selectable A4 PDF or text. Use system printing for other scripts. |
+| Career roadmap | Choose one of eight roles and follow its four-week placement plan. Save completed milestones locally and download the checklist. |
+| Placement prep | Answer 30 original questions with explanations, subject filters, saved progress and a daily question. |
 | Scholarship finder | Browse Indian government and private scheme directories by education level and sector. Latest requirements belong to the issuing body. |
 | Course finder | Browse learning resources and selected Microsoft Learn paths. Some optional labs or exams can cost money. |
 | Career assistant | Ask for topic-based local tips in English, Hindi or Hinglish. The newest reply appears above the composer. Enter sends a local question, Shift + Enter adds a line. Only the last 10 turns are kept while on this screen. Optional cloud mode handles broader questions. |
 | Application tracker | Record status, notes, source and follow-up date. Export CSV and import an ICS file into your calendar for reminders. |
 | Mock interview | HR, Java/backend, frontend and data practice. Use typed answers or supported speech services. Compare with the rubric. |
-| Hackathon finder | Browse event portals and upcoming Codeforces programming contests. The contest time is the scheduled start. |
+| Hackathon finder | Browse official event and coding-contest directories, including NASA Space Apps, MLH, AtCoder and CodeChef. Check each organiser for registration dates, fees and eligibility. |
 | Project ideas | Browse 522 briefs across Java, JavaScript, Python and Data Science from Beginner to Advanced, including stack-specific tracks for 36 scenarios. Search within any stack and level. Export the brief or ask the optional AI to expand it. |
 
 Use Ctrl+K (Cmd+K on macOS) for global search. Click a resource title to see details, bookmark, share or track it. A separate arrow opens the source directly. External providers may require their own accounts.
@@ -128,7 +128,7 @@ Cloud AI starts disabled. The assistant uses local rules until you configure a s
 - Gemini uses `GEMINI_API_KEY` and `GEMINI_MODEL`. Set an available text generation model for your account. The example model can become unavailable.
 - OpenRouter uses `OPENROUTER_API_KEY` and `openrouter/free`. Configure one provider or both. When both are configured a failed Gemini request can fall back to OpenRouter. Availability, model routing, retention, free quotas and billing are controlled by providers. Leave keys blank for offline guidance and no cloud inference calls.
 - Cloud actions show a confirmation and preview. Only send material you can share with the configured providers. The server accepts up to 8,000 characters per request. Responses are displayed as plain text. Check any claim independently.
-- Local resume analysis and estimated ATS matching are heuristics. The estimate is 70% recognised skill overlap and 30% checklist coverage. It is withheld if no target skills are recognised. Text extraction cannot judge visual design. No scanner result predicts hiring decisions. The mock-interview rubric checks four writing cues, not factual accuracy.
+- Local resume analysis and role matching are heuristics. They do not certify ATS compatibility, judge visual design, verify credentials or contact an employer. The estimate is withheld if the text or job description is insufficient. No scanner result predicts hiring decisions. The mock-interview rubric checks four writing cues, not factual accuracy.
 
 ## Resume and data privacy
 

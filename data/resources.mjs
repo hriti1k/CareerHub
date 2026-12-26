@@ -394,4 +394,102 @@ for (const [kind, org, id, title, url, tags, about] of [
   ],
 ])
   add(kind, id, org, title, url, about, tags)
+// Placement-oriented assessments. Eligibility and attempt policies stay with the issuer.
+for (const [id, title, level, tags, about] of [
+  [
+    'sql_intermediate',
+    'SQL (Intermediate)',
+    'Intermediate',
+    'SQL|Database|Placement',
+    'Practice joins, subqueries and grouped reports before opening the assessment. Check the current test and retake rules.',
+  ],
+  [
+    'sql_advanced',
+    'SQL (Advanced)',
+    'Advanced',
+    'SQL|Database|Analytics|Placement',
+    'Prepare with window functions, query planning and data modeling. Confirm the supported database and current exam rules on the issuer page.',
+  ],
+  [
+    'rest_api_intermediate',
+    'REST API (Intermediate)',
+    'Intermediate',
+    'Java|Backend|REST API|Placement',
+    'Practice consuming APIs, filtering responses and handling pagination. Check attempt limits before starting.',
+  ],
+  [
+    'javascript_intermediate',
+    'JavaScript (Intermediate)',
+    'Intermediate',
+    'JavaScript|Web development|Placement',
+    'Review scope, asynchronous JavaScript and data transformations before starting the timed assessment.',
+  ],
+  [
+    'react_basic',
+    'React (Basic)',
+    'Beginner',
+    'React|JavaScript|Frontend|Placement',
+    'Build a small form with state, validation and navigation, then read the assessment rules before you begin.',
+  ],
+  [
+    'problem_solving_intermediate',
+    'Problem Solving (Intermediate)',
+    'Intermediate',
+    'DSA|Algorithms|Java|Placement',
+    'Practise arrays, maps and common algorithm patterns. Check the allowed languages and retake terms.',
+  ],
+]) {
+  cert(
+    'hr-' + id,
+    'HackerRank',
+    title,
+    'https://www.hackerrank.com/skills-verification/' + id,
+    about,
+    tags,
+    {
+      level,
+      exam: 'Test',
+      portal: false,
+    },
+  )
+}
+
+// Organizer directories, not claims of open registration or guaranteed participation.
+for (const [id, org, title, url, about, tags] of [
+  [
+    'mlh-directory',
+    'Major League Hacking',
+    'MLH student hackathons',
+    'https://www.mlh.com/',
+    'Use the organizer’s event calendar. Check student eligibility, region, format and team rules for the individual event.',
+    'Hackathon|Student|Portfolio|Global',
+  ],
+  [
+    'nasa-space-apps-directory',
+    'NASA Space Apps',
+    'NASA Space Apps Challenge',
+    'https://www.spaceappschallenge.org/about/',
+    'Build with public space or Earth data. Follow the official site for the next edition, local events and submission rules.',
+    'Hackathon|Data science|Open data|Team project',
+  ],
+  [
+    'atcoder-directory',
+    'AtCoder',
+    'AtCoder programming contests',
+    'https://atcoder.jp/contests/?lang=en',
+    'Find beginner, regular and advanced programming contests. Confirm the contest start time, permitted languages and rules on the official listing.',
+    'Coding contest|DSA|Java|Python|Placement',
+  ],
+  [
+    'codechef-directory',
+    'CodeChef',
+    'CodeChef coding contests',
+    'https://www.codechef.com/contests',
+    'Check the organizer’s schedule, division and start time. Use a past contest for practice if you cannot join live.',
+    'Coding contest|DSA|Java|Python|Placement',
+  ],
+]) {
+  add('hackathons', id, org, title, url, about, tags)
+}
+
 export default all

@@ -20,6 +20,7 @@ import { Meta, Select, Link, Field, Intro, AI, Empty, Tabs, useApp } from './ui.
 import { feedback, briefAnswers, locales, download } from './core.mjs'
 import { plans, quizzes, interviews, stacks, scopes } from './study.js'
 import { projectIdeaCount, projectIdeasFor, searchProjectIdeas } from './projectIdeas.mjs'
+import { PlacementPlanner } from './PlacementPlanner.jsx'
 export function Roadmap() {
   const { data, patch, go } = useApp(),
     track = Object.hasOwn(plans, data.track) ? data.track : 'Java developer'
@@ -39,7 +40,7 @@ export function Roadmap() {
     <>
       <Intro
         title="Career roadmap"
-        sub="Choose a target role and tick off the milestones you can demonstrate."
+        sub="Choose a target role, follow a four-week placement plan and tick off milestones you can demonstrate."
       >
         <button className="btn secondary" onClick={save}>
           <Download />
@@ -60,6 +61,8 @@ export function Roadmap() {
         </div>
         <progress max={steps.length} value={count} aria-label="Roadmap progress" />
       </div>
+      <PlacementPlanner track={track} />
+      <h2>Role milestones</h2>
       <div className="steps">
         {steps.map((s, i) => {
           const [name, goal] = s.split(' • ')
@@ -195,9 +198,14 @@ export function Practice() {
             )}
           </div>
         </section>
-        <Link to="interview" className="textlink mt-5">
-          Practise a spoken interview <ArrowRight size={16} />
-        </Link>
+        <div className="actions mt-5">
+          <Link to="interview" className="textlink">
+            Practise a spoken interview <ArrowRight size={16} />
+          </Link>
+          <Link to="roadmap" className="textlink">
+            Open your placement plan <ArrowRight size={16} />
+          </Link>
+        </div>
       </div>
     </>
   )

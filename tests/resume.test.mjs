@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { makeResumePDF, saveResumePDF } from '../src/resume-pdf.js'
 import { analyse } from '../src/core.mjs'
 
-const profile = { name: 'Asha Singh', contact: 'asha@example.com • Bengaluru', skills: 'Java, Spring Boot, SQL', projects: '• Built 15 REST APIs with automated tests.\n• Reduced latency by 20%.' }
+const profile = { name: 'Asha Singh', contact: 'asha@example.com • Bengaluru', skills: 'Java, Spring Boot, SQL', projects: '• Built 15 REST APIs in Java with automated tests for a student registration service.\n• Reduced latency by 20% after adding SQL indexes and testing the most frequent queries.' }
 const sections = { skills: 'Skills', projects: 'Projects' }
 
 test('Download produces selectable A4 pages with accurate object offsets', () => {
@@ -37,12 +37,17 @@ test('Built-in reader round-trips both PDF themes and computes job-specific scor
     const text=await readResume(file)
     assert.match(text,/Asha Singh/)
     assert.match(text,/20%/)
-    const report=analyse(text,'Java, Spring Boot, SQL and Docker')
+    const report=analyse(text,'The internship includes maintaining Java and Spring Boot services, writing SQL queries and using Docker in development.')
     assert.equal(report.overlap,75)
     assert.deepEqual(report.missing,['Docker'])
-    assert.equal(report.score,Math.round(0.7*75+0.3*report.coverage))
+    assert.ok(report.score > 0 && report.score < 95)
+    assert.deepEqual(report.evidenced,['Java','SQL'])
     assert.equal(analyse(text,'').score,null)
   }
   assert.equal(await readResume(new File(['Java SQL'],'cv.txt')),'Java SQL')
+  const utf16 = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from('Java SQL', 'utf16le')])
+  assert.equal(await readResume(new File([utf16], 'utf16.txt')), 'Java SQL')
+  await assert.rejects(readResume(new File([new Uint8Array([0xfe, 0xee])], 'broken.txt')), /encoded/)
+
   await assert.rejects(readResume(new File(['wrong'],'cv.pdf')))
 })

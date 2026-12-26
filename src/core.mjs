@@ -149,7 +149,7 @@ export function download(name, body, type = 'text/plain') {
   setTimeout(() => URL.revokeObjectURL(u), 2000)
 }
 export const skills =
-  'Java|Spring Boot|SQL|MySQL|PostgreSQL|JavaScript|TypeScript|React|Node.js|Angular|Python|Pandas|NumPy|TensorFlow|C|C#|C++|HTML|CSS|REST|API|Docker|Git|GitHub|AWS|Azure|Kubernetes|Figma|GitLab|Linux|Agile|Redis|MongoDB|Communication|Excel|Power BI|DSA|Data structures|Algorithms|Problem solving|Machine learning|Leadership|Testing|CI/CD|Django|Tableau|Spark|Vue|GCP|Go|PHP|Jira|OOP|Unit testing|Next.js|Swift|Kotlin|Sales|Marketing'.split(
+  'Java|Spring Boot|SQL|MySQL|PostgreSQL|JavaScript|TypeScript|React|Node.js|Angular|Python|Pandas|NumPy|TensorFlow|C|C#|C++|HTML|CSS|REST|API|Docker|Git|GitHub|AWS|Azure|Kubernetes|Figma|GitLab|Linux|Agile|Redis|MongoDB|Communication|Excel|Power BI|DSA|Data structures|Algorithms|Problem solving|Machine learning|Leadership|Testing|CI/CD|Django|Tableau|Spark|Vue|GCP|Go|PHP|Jira|OOP|Unit testing|Swift|Kotlin|Sales|Marketing|React Native|Express.js|FastAPI|GraphQL|HTML5|Tailwind CSS|Next.js|Svelte|Jest|Playwright|Selenium|JUnit|GitHub Actions|Terraform|Ansible|Data analysis|Data visualization|ETL|Apache Kafka|Airflow|scikit-learn|PyTorch|Statistics|Regression|Accounting|Bookkeeping|Tally|Financial modeling|Financial reporting|Budgeting|Auditing|Payroll|Accounts payable|Accounts receivable|Customer service|Customer support|Technical support|CRM|Salesforce|Lead generation|Market research|SEO|Content writing|Digital marketing|Google Analytics|Recruitment|Talent acquisition|Human resources|Procurement|Inventory management|Supply chain|Project management|Stakeholder management|Business analysis|Data entry|Microsoft Office|Copywriting|Graphic design|Adobe Photoshop|Adobe Illustrator'.split(
     '|',
   )
 const normal = (text) =>
@@ -159,68 +159,157 @@ const normal = (text) =>
     .replace(/node\.?js/g, 'nodejs')
     .replace(/react\.?js/g, 'react')
     .replace(/next\.?js/g, 'nextjs')
+    .replace(/express\.?js/g, 'expressjs')
+    .replace(/\bgolang\b/g, 'go')
     .replace(/\bapis\b/g, 'api')
     .replace(/\brestful\b/g, 'rest')
     .replace(/[^a-z0-9+#]+/g, ' ')
     .trim() +
   ' '
 const has = (text, w) => normal(text).includes(normal(w))
-const findSkills = (t) => skills.filter((w) => has(t, w))
-const verbs =
-  /\b(built|designed|created|improved|reduced|developed|implemented|managed|delivered|led|launched|shipped|increased|automated|tested|integrated|wrote|debugged)\b/gi
+const findSkills = (t) => {
+  const value = normal(t)
+  return skills.filter((w) => {
+    const key = normal(w)
+    if (!value.includes(key)) return false
+    if (
+      w === 'Go' &&
+      !/\bgolang\b|\bgo (?:development|programming|language|engineer|developer)\b|(?:^|[,:;])\s*go\s*(?:[,:;]|$)|\b(?:in|with|using) Go\b/m.test(
+        t,
+      )
+    )
+      return false
+    const moreSpecific = skills.filter((other) => other !== w && normal(other).includes(key))
+    if (!moreSpecific.length) return true
+    const withoutPhrases = moreSpecific.reduce(
+      (text, other) => text.replaceAll(normal(other), ' '),
+      value,
+    )
+    return withoutPhrases.includes(key)
+  })
+}
+const action =
+  /\b(built|designed|created|improved|reduced|developed|implemented|managed|delivered|led|launched|shipped|increased|automated|tested|integrated|wrote|debugged|analysed|analyzed|deployed|documented|maintained|refactored|validated|configured|optimized|optimised|measured)\b/i
+const bullet = /^\s*(?:[-•*▪◦‣]|\d+[.)])\s+/
+const metric =
+  /\b\d+(?:[.,]\d+)?\s*(?:%|ms\b|seconds?\b|minutes?\b|hours?\b|users?\b|students?\b|requests?\b|records?\b|tests?\b|teams?\b|customers?\b|endpoints?\b|downloads?\b|pages?\b)/i
+const headings = {
+  education: /^(education|academic (?:background|qualifications)|qualifications)\s*(?::|$)/i,
+  skills: /^(?:(?:technical|core|relevant) )?(skills|technologies|tech stack|toolkit)\s*(?::|$)/i,
+  work: /^(?:(?:professional|relevant|work|selected|academic|personal) )?(experience|projects?|internships?|employment|work history)\s*(?::|$)/i,
+}
+const countWords = (text) => (text.match(/[\p{L}\p{N}][\p{L}\p{N}+#'-]*/gu) || []).length
+
+export function inspectResume(text) {
+  const value = String(text ?? '').trim()
+  const words = countWords(value)
+  const lines = value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+  const unreadable = (value.match(/[\uFFFD\u0000-\u0008\u000B\u000C\u000E-\u001F]/gu) || []).length
+  const letters = (value.match(/\p{L}/gu) || []).length
+  const singleLetters = (value.match(/(?:^|\s)\p{L}(?=\s|$)/gu) || []).length
+  let error = ''
+  if (!value) error = 'Upload a resume or paste its text before scanning.'
+  else if (unreadable > 3 || (words >= 20 && singleLetters / words > 0.55))
+    error = 'The extracted text looks garbled. Re-export with selectable text or paste a clean copy.'
+  else if (words < 30 || letters < 100)
+    error =
+      'There is too little readable text to score. Paste the complete resume or upload a text-based copy.'
+  return { words, lines, error }
+}
+
 export function analyse(input, jd = '') {
-  const t = input.trim(),
-    found = findSkills(t),
-    target = findSkills(jd),
-    matched = target.filter((w) => found.includes(w)),
-    missing = target.filter((w) => !found.includes(w)),
-    words = t ? t.split(/\s+/).length : 0
+  const t = String(input ?? '').trim()
+  const description = String(jd ?? '').trim()
+  const { words, lines, error } = inspectResume(t)
+  const found = findSkills(t)
+  const target = findSkills(description)
+  const matched = target.filter((w) => found.includes(w))
+  const missing = target.filter((w) => !found.includes(w))
+  const evidenceLines = lines.filter((line) => {
+    const body = line.replace(bullet, '')
+    return (
+      countWords(body) >= 6 && action.test(body) && !/\b(?:no|not|never|learning|beginner)\b/i.test(body)
+    )
+  })
+  const evidenced = matched.filter((skill) => evidenceLines.some((line) => has(line, skill)))
+  const mentioned = matched.filter((skill) => !evidenced.includes(skill))
+  const paragraphs = lines.filter((line) => countWords(line) > 55)
+  const counts = new Map()
+  for (const line of lines) {
+    if (countWords(line) >= 4) {
+      const key = normal(line)
+      counts.set(key, (counts.get(key) || 0) + 1)
+    }
+  }
+  const repeatedLines = [...counts.values()].reduce((sum, count) => sum + count - 1, 0)
+  const workHeading = lines.some((line) => headings.work.test(line))
+  const eduHeading = lines.some((line) => headings.education.test(line))
+  const skillsHeading = lines.some((line) => headings.skills.test(line))
   const checklist = [
     [
       'Contact details',
-      /\S+@\S+\.\S+/.test(t) && /\d(?:[ \d+().-]{7,})\d/.test(t),
-      'Include an email address and a phone number in the main text.',
+      /[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(t) && /\d(?:[ \d()+.-]{7,})\d/.test(t),
+      'Keep an email and phone number in selectable text near your name.',
     ],
     [
-      'Education',
-      /\b(education|academic[s]?|university|college|degree)\b/i.test(t),
-      'Add your degree, institution and expected graduation year under Education.',
+      'Education heading',
+      eduHeading,
+      'Label an Education section with your degree, institution and graduation date.',
     ],
     [
-      'Skills section',
-      /\b(skills|technologies|technical stack|toolkit)\b/i.test(t),
-      'Use a clear Skills heading and group tools by type.',
+      'Skills heading',
+      skillsHeading,
+      'Use a standard Skills heading. Group tools you can discuss in an interview.',
     ],
     [
-      'Project or work history',
-      /\b(projects?|experience|internships?|employment)\b/i.test(t),
-      'Add a project or internship and explain what you delivered.',
+      'Experience or project evidence',
+      workHeading && evidenceLines.length >= 2,
+      'Under Projects or Experience, add two distinct bullets showing what you built, did or delivered.',
     ],
     [
-      'Action verbs',
-      (t.match(verbs) || []).length >= 2,
-      'Begin bullets with a specific action like “Built” or “Reduced”.',
+      'Quantified outcome',
+      evidenceLines.some((line) => metric.test(line)),
+      'If you have a real measurement, add it to the relevant action bullet with context. Do not invent numbers.',
     ],
     [
-      'Measurable evidence',
-      /\b\d+(\.\d+)?\s*(%|ms\b|seconds?|minutes?|hours?|users?|students?|requests?|records?|tests?|teams?|customers?|projects?|endpoints?|downloads?|pages?)/i.test(
-        t,
-      ),
-      'Add a real measurement, such as time saved or tests run. Never invent a figure.',
+      'Readable bullets',
+      lines.filter((line) => bullet.test(line) && countWords(line) >= 5).length >= 2 &&
+        paragraphs.length === 0,
+      'Use at least two concise bullets rather than one long paragraph.',
     ],
     [
-      'Readable bullet points',
-      /^\s*(?:[-•*▪]|\d+\.)\s*\S+/m.test(t),
-      'Break long paragraphs into short, selectable bullet points.',
+      'Useful length',
+      words >= 100 && words <= 850,
+      'Check that the text is complete and concise. Length is a guideline, not an employer rule.',
     ],
     [
-      'Length check',
-      words >= 150 && words <= 750,
-      'Review the length. A concise student resume typically needs 150–750 words.',
+      'Clean extraction',
+      !error && lines.length >= 5 && repeatedLines < 2,
+      'Check the extracted line order, remove repeated text and use a single-column export if needed.',
     ],
   ]
-  const coverage = Math.round((checklist.filter(([, v]) => v).length / checklist.length) * 100)
+  const coverage = Math.round((checklist.filter(([, pass]) => pass).length / checklist.length) * 100)
   const overlap = target.length ? Math.round((100 * matched.length) / target.length) : null
+  const evidence = target.length ? Math.round((100 * evidenced.length) / target.length) : null
+  const jdIssue = !description
+    ? 'Paste the job description to calculate a role match.'
+    : countWords(description) < 12
+      ? 'Paste the full job description with responsibilities and requirements, not just a skill list.'
+      : !target.length
+        ? 'No skills in the current vocabulary were found. Compare the job requirements manually.'
+        : ''
+  // Reserve five points for unknown employer screening criteria; a local text check never certifies a perfect resume.
+  const components =
+    overlap === null
+      ? null
+      : {
+          keywords: Math.round(overlap * 0.5),
+          evidence: Math.round(evidence * 0.3),
+          structure: Math.round(coverage * 0.15),
+        }
   return {
     words,
     found,
@@ -230,7 +319,17 @@ export function analyse(input, jd = '') {
     checklist,
     coverage,
     overlap,
-    score: overlap === null ? null : Math.round(0.7 * overlap + 0.3 * coverage),
+    evidence,
+    evidenced,
+    mentioned,
+    components,
+    error,
+    jdIssue,
+    repeatedLines,
+    score:
+      error || jdIssue || !components
+        ? null
+        : components.keywords + components.evidence + components.structure,
   }
 }
 export function feedback(answer, keys) {
