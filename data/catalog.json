@@ -1,9 +1,910 @@
 {
-  "updated": 1798311298451,
+  "updated": 1798321559904,
   "issues": [
     "CS50 directory unavailable"
   ],
   "items": [
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-angular_basic",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "Angular (Basic)",
+      "url": "https://www.hackerrank.com/skills-verification/angular_basic",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Beginner",
+      "exam": "Test",
+      "tags": [
+        "Assessment",
+        "JavaScript"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-angular_intermediate",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "Angular (Intermediate)",
+      "url": "https://www.hackerrank.com/skills-verification/angular_intermediate",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Intermediate",
+      "exam": "Test",
+      "tags": [
+        "Assessment",
+        "JavaScript"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-c_sharp_basic",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "C# (Basic)",
+      "url": "https://www.hackerrank.com/skills-verification/c_sharp_basic",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Beginner",
+      "exam": "Test",
+      "tags": [
+        "Assessment"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-css",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "CSS (Basic)",
+      "url": "https://www.hackerrank.com/skills-verification/css",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Beginner",
+      "exam": "Test",
+      "tags": [
+        "Assessment",
+        "Web development"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-golang_intermediate",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "Go (Intermediate)",
+      "url": "https://www.hackerrank.com/skills-verification/golang_intermediate",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Intermediate",
+      "exam": "Test",
+      "tags": [
+        "Assessment"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-golang_basic",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "Go (Basic)",
+      "url": "https://www.hackerrank.com/skills-verification/golang_basic",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Beginner",
+      "exam": "Test",
+      "tags": [
+        "Assessment"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-nodejs_basic",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "Node (Basic)",
+      "url": "https://www.hackerrank.com/skills-verification/nodejs_basic",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Beginner",
+      "exam": "Test",
+      "tags": [
+        "Assessment",
+        "JavaScript"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-nodejs_intermediate",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "Node.js (Intermediate)",
+      "url": "https://www.hackerrank.com/skills-verification/nodejs_intermediate",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Intermediate",
+      "exam": "Test",
+      "tags": [
+        "Assessment",
+        "JavaScript"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-r_intermediate",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "R (Intermediate)",
+      "url": "https://www.hackerrank.com/skills-verification/r_intermediate",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Intermediate",
+      "exam": "Test",
+      "tags": [
+        "Assessment"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "hr-r_basic",
+      "source": "hackerrank",
+      "org": "HackerRank",
+      "title": "R (Basic)",
+      "url": "https://www.hackerrank.com/skills-verification/r_basic",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "about": "A listed HackerRank skill assessment. Check the issuer’s current requirements, attempt rules and any fee before starting.",
+      "level": "Beginner",
+      "exam": "Test",
+      "tags": [
+        "Assessment"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-127",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Agile Explorer",
+      "url": "https://ibm.biz/BdGGNq",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 7 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-7019",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "AI Fundamentals: Foundations for Understanding AI",
+      "url": "https://ibm.biz/BdbBS4",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 9 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-7022",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "AI Fundamentals: Language and Vision in AI",
+      "url": "https://ibm.biz/Bdb8w6",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 9 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6529",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "AI Literacy",
+      "url": "https://ibm.biz/BdeReN",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6720",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "AI-Enabled Applications for Customer Service",
+      "url": "https://skillsbuild.org/digital-credentials",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 8 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-2629",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Artificial Intelligence Fundamentals",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-7913EE1DB030",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 10+ hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-805",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Be an Entrepreneur",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-531AD0928A0D",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 35 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-5995",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Career Management Essentials",
+      "url": "https://ibm.biz/BdGdsZ",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 12 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-3863",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Cloud Computing Fundamentals",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-2EC3A305F2C3",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 10 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-7024",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Craft Precise Prompts for AI Models",
+      "url": "https://ibm.biz/BdbkLm",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-5996",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Customer Engagement Fundamentals",
+      "url": "https://ibm.biz/BdawHH",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 15 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-799",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Cybersecurity Fundamentals",
+      "url": "https://ibm.biz/Bdv38G",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 7.5 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Cybersecurity"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6989",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Data Analysis and Insights",
+      "url": "https://ibm.biz/Bdbst9",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 18 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Data science"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-2630",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Data Fundamentals",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-BC0FAEE8E439",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 7 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Data science"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-7178",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Data Literacy",
+      "url": "https://ibm.biz/BdprBP",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 3 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Data science"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6990",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Data Visualization and Solution Design",
+      "url": "https://ibm.biz/Bdbst9",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 15 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Data science"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6130",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Digital Literacy",
+      "url": "https://ibm.biz/Bdaynp",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4.5 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-5771",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Digital Mindset",
+      "url": "https://ibm.biz/BdKpxU",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4.5 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-806",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Entrepreneurship Business Essentials",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-AF172C480B89",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 17 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6525",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Enterprise Design Thinking Practitioner",
+      "url": "https://ibm.biz/Bder2B",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 3 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-808",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Entrepreneurship Marketing Essentials",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-BFB9EE6140A8",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 18 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-795",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Explorations into Mindfulness",
+      "url": "https://skills.yourlearning.ibm.com/activity/ALM-COURSE_4067535",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 3 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-1664",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Explore Emerging Tech",
+      "url": "https://ibm.biz/BdGkad",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 7+ hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-3528",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Fundamentals of Sustainability and Technology",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-BE0E24A0BA5C",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 10+ hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6983",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Generative AI Essentials: Using LLMs to Work with Data",
+      "url": "https://ibm.biz/BdbsTG",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI",
+        "Data science"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6722",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Getting Started with Generative AI",
+      "url": "https://ibm.biz/Bde7Me",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 3 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-3046",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Information Technology Fundamentals",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-3E2A749669E2",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 11 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6561",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Lifelong Professional Skills",
+      "url": "https://ibm.biz/BdeFye",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 9 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6984",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Make Agentic AI Work for You",
+      "url": "https://ibm.biz/BdbsTC",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6988",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Problem Framing and Data Analysis Planning",
+      "url": "https://ibm.biz/Bdbst9",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 14 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Data science"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-802",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Project Management Fundamentals",
+      "url": "https://ibm.biz/BdnEYC",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 7 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6009",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Quantum Enigmas",
+      "url": "https://ibm.biz/BdGeCX",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 8 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-6982",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Retrieval-Augmented Generation for Enhanced AI Outputs",
+      "url": "https://ibm.biz/Bdb8TG",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 4 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-7179",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Team Essentials for Designing AI Solutions",
+      "url": "https://ibm.biz/BdpXGU",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 3 hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "AI"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-4632",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "User Experience Design Fundamentals",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-3749C72117E2",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 12 hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-3301",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Web Development Fundamentals",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-8749C02A78EC",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 12+ hours. Check the official badge requirements before starting.",
+      "level": "Beginner",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Web development"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "ibm-skillsbuild-3527",
+      "source": "ibm-skillsbuild",
+      "org": "IBM SkillsBuild",
+      "title": "Web Development with Python",
+      "url": "https://skills.yourlearning.ibm.com/activity/PLAN-9BC1575F55B8",
+      "evidence": "https://skillsbuild.org/digital-credentials",
+      "about": "IBM digital credential listed for all learners. Listed duration: 53+ hours. Check the official badge requirements before starting.",
+      "exam": "Digital badge",
+      "tags": [
+        "Digital credential",
+        "Python",
+        "Web development"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "infosys-swayam-css3",
+      "source": "infosys-swayam",
+      "org": "Infosys Springboard",
+      "title": "CSS3",
+      "url": "https://swayamplus.education.gov.in/courses/css3",
+      "evidence": "https://swayamplus.education.gov.in/courses/css3",
+      "about": "This public SWAYAM Plus course names Infosys Springboard as the certificate provider. Confirm enrolment, assessment and certificate terms on the course page.",
+      "exam": "Coursework",
+      "tags": [
+        "SWAYAM Plus",
+        "Web development"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "infosys-swayam-html5",
+      "source": "infosys-swayam",
+      "org": "Infosys Springboard",
+      "title": "HTML5",
+      "url": "https://swayamplus.education.gov.in/courses/html5",
+      "evidence": "https://swayamplus.education.gov.in/courses/html5",
+      "about": "This public SWAYAM Plus course names Infosys Springboard as the certificate provider. Confirm enrolment, assessment and certificate terms on the course page.",
+      "exam": "Coursework",
+      "tags": [
+        "SWAYAM Plus",
+        "Web development"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
+    {
+      "kind": "certificates",
+      "portal": false,
+      "id": "infosys-swayam-javascript",
+      "source": "infosys-swayam",
+      "org": "Infosys Springboard",
+      "title": "JavaScript",
+      "url": "https://swayamplus.education.gov.in/courses/javascript",
+      "evidence": "https://swayamplus.education.gov.in/courses/javascript",
+      "about": "This public SWAYAM Plus course names Infosys Springboard as the certificate provider. Confirm enrolment, assessment and certificate terms on the course page.",
+      "exam": "Coursework",
+      "tags": [
+        "SWAYAM Plus",
+        "JavaScript"
+      ],
+      "at": 1798321559904,
+      "firstSeen": 1798321559904
+    },
     {
       "kind": "courses",
       "id": "ms-learn.wwl.az-400-implement-ci-azure-pipelines-github-actions",
@@ -4472,7 +5373,9 @@
       "about": "A timed skills assessment. Review test instructions, supported languages and the retake policy before starting.",
       "tags": [
         "Programming",
-        "OOP"
+        "OOP",
+        "Assessment",
+        "Java"
       ],
       "portal": false,
       "level": "Beginner",
@@ -4480,7 +5383,10 @@
       "link": {
         "at": 1797939422072,
         "state": "reached"
-      }
+      },
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -4491,7 +5397,9 @@
       "about": "A timed skills assessment. Review test instructions, supported languages and the retake policy before starting.",
       "tags": [
         "Database",
-        "Query"
+        "Query",
+        "Assessment",
+        "SQL"
       ],
       "portal": false,
       "level": "Beginner",
@@ -4499,7 +5407,10 @@
       "link": {
         "at": 1797939422072,
         "state": "reached"
-      }
+      },
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -4509,7 +5420,9 @@
       "url": "https://www.hackerrank.com/skills-verification/python_basic",
       "about": "A timed skills assessment. Review test instructions, supported languages and the retake policy before starting.",
       "tags": [
-        "Programming"
+        "Programming",
+        "Assessment",
+        "Python"
       ],
       "portal": false,
       "level": "Beginner",
@@ -4517,7 +5430,10 @@
       "link": {
         "at": 1797939422072,
         "state": "reached"
-      }
+      },
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -4528,7 +5444,8 @@
       "about": "A timed skills assessment. Review test instructions, supported languages and the retake policy before starting.",
       "tags": [
         "DSA",
-        "Algorithms"
+        "Algorithms",
+        "Assessment"
       ],
       "portal": false,
       "level": "Beginner",
@@ -4536,7 +5453,10 @@
       "link": {
         "at": 1797939422072,
         "state": "reached"
-      }
+      },
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -4546,7 +5466,9 @@
       "url": "https://www.hackerrank.com/skills-verification/javascript_basic",
       "about": "A timed skills assessment. Review test instructions, supported languages and the retake policy before starting.",
       "tags": [
-        "Web development"
+        "Web development",
+        "Assessment",
+        "JavaScript"
       ],
       "portal": false,
       "level": "Beginner",
@@ -4554,7 +5476,10 @@
       "link": {
         "at": 1797939422072,
         "state": "reached"
-      }
+      },
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -6046,11 +6971,15 @@
       "tags": [
         "SQL",
         "Database",
-        "Placement"
+        "Placement",
+        "Assessment"
       ],
       "portal": false,
       "level": "Intermediate",
-      "exam": "Test"
+      "exam": "Test",
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -6063,11 +6992,15 @@
         "SQL",
         "Database",
         "Analytics",
-        "Placement"
+        "Placement",
+        "Assessment"
       ],
       "portal": false,
       "level": "Advanced",
-      "exam": "Test"
+      "exam": "Test",
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -6080,11 +7013,15 @@
         "Java",
         "Backend",
         "REST API",
-        "Placement"
+        "Placement",
+        "Assessment"
       ],
       "portal": false,
       "level": "Intermediate",
-      "exam": "Test"
+      "exam": "Test",
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -6096,11 +7033,15 @@
       "tags": [
         "JavaScript",
         "Web development",
-        "Placement"
+        "Placement",
+        "Assessment"
       ],
       "portal": false,
       "level": "Intermediate",
-      "exam": "Test"
+      "exam": "Test",
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -6113,11 +7054,15 @@
         "React",
         "JavaScript",
         "Frontend",
-        "Placement"
+        "Placement",
+        "Assessment"
       ],
       "portal": false,
       "level": "Beginner",
-      "exam": "Test"
+      "exam": "Test",
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "certificates",
@@ -6130,11 +7075,15 @@
         "DSA",
         "Algorithms",
         "Java",
-        "Placement"
+        "Placement",
+        "Assessment"
       ],
       "portal": false,
       "level": "Intermediate",
-      "exam": "Test"
+      "exam": "Test",
+      "source": "hackerrank",
+      "evidence": "https://www.hackerrank.com/skills-verification",
+      "at": 1798321559904
     },
     {
       "kind": "hackathons",

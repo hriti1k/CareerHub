@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import {courseRoots, verifiedCourse, markArrivals} from './discover.mjs'
 import resources from '../data/resources.mjs'
+import { certificateSources, loadCertificateSource } from './certificate-sources.mjs'
 export const day = 86400000
 const boards = {
   razorpay: ['Razorpay', 'razorpaysoftwareprivatelimited'],
@@ -186,6 +187,51 @@ export function parseFeed(k, v, at) {
       }))
   throw Error('Unknown provider')
 }
+async function fetchCertificateRows(key, read, previous, now) {
+  const recent = previous.filter((row) =>
+    row.source === key && row.kind === 'certificates' && Number.isFinite(row.at) && now - row.at < 7 * day
+  )
+  try {
+    const { rows, partial, failedIds } = await loadCertificateSource(key, read, now)
+    return {
+      rows: [...rows, ...recent.filter((row) => failedIds.includes(row.id))],
+      issue: partial ? key + ' certificate details partially unavailable' : null,
+    }
+  } catch {
+    return { rows: recent, issue: key + ' certificate catalogue unavailable' }
+  }
+}
+function mergeCertificateRows(items, rows) {
+  for (const row of rows) {
+    const index = items.findIndex((item) => item.id === row.id)
+    if (index < 0) items.push(row)
+    else {
+      const curated = items[index]
+      items[index] = {
+        ...curated,
+        ...row,
+        title: curated.title || row.title,
+        about: curated.about || row.about,
+        tags: [...new Set([...(curated.tags || []), ...row.tags])],
+      }
+    }
+  }
+}
+
+// Seed or recheck the three new sources without redating other feeds.
+export async function refreshCertificatesOnly(previous, read = fetchText, now = Date.now()) {
+  const keys = Object.keys(certificateSources)
+  const items = previous.items.filter((r) => !keys.includes(r.source)).map((r) => ({ ...r }))
+  const issues = (previous.issues || []).filter((msg) => !keys.some((key) => msg.startsWith(key + ' certificate')))
+  for (const result of await Promise.all(keys.map((key) => fetchCertificateRows(key, read, previous.items, now)))) {
+    mergeCertificateRows(items, result.rows)
+    if (result.issue) issues.push(result.issue)
+  }
+  markArrivals(items, previous.items, now)
+  items.sort((a, b) => (b.firstSeen || 0) - (a.firstSeen || 0))
+  return { ...previous, updated: now, issues: issues.sort(), items }
+}
+
 export async function refresh(read = fetchText, now = Date.now()) {
   const path = 'data/catalog.json'
   const old = await fs
@@ -214,6 +260,12 @@ export async function refresh(read = fetchText, now = Date.now()) {
       items.push(...old.items.filter((r) => r.source === key && now - r.at < 7 * day))
     }
   })
+  for (const key of Object.keys(certificateSources))
+    jobs.push(async () => {
+      const result = await fetchCertificateRows(key, read, old.items, now)
+      mergeCertificateRows(items, result.rows)
+      if (result.issue) issues.push(result.issue)
+    })
   jobs.push(async () => {
     let index=''
     try { index=await read('https://cs50.harvard.edu/','harvard-index') }

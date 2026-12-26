@@ -25,10 +25,12 @@ test('placement additions are present in both the seeds and bundled catalogue', 
     for (const id of ids) {
       const seed = resources.find((item) => item.id === id)
       assert.equal(seed?.kind, kind)
-      assert.deepEqual(
-        data.items.find((item) => item.id === id),
-        seed,
-      )
+      const listed = data.items.find((item) => item.id === id)
+      assert.ok(listed)
+      assert.equal(listed.kind, seed.kind)
+      assert.equal(listed.url, seed.url)
+      assert.equal(listed.about, seed.about)
+      assert.ok(seed.tags.every((tag) => listed.tags.includes(tag)))
       assert.equal(seed.portal, kind === 'hackathons')
       assert.equal(seed.deadline, undefined)
       assert.equal(seed.fee, undefined)
