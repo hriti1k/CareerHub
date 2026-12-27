@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { createRoot } from 'react-dom/client'
 import {
   Menu,
@@ -41,8 +41,10 @@ const groups = [
   ['Prepare', prep],
 ]
 function App() {
-  const [data, setData] = useState(load),
-    [storage, storageOK] = useState(true),
+  const theme = useSyncExternalStore(window.careerTheme.subscribe, window.careerTheme.get)
+  const [workspace, setData] = useState(load)
+  const data = useMemo(() => ({ ...workspace, theme }), [workspace, theme])
+  const [storage, storageOK] = useState(true),
     [profile, setProfile] = useState(data.draft || blank),
     [resume, setResume] = useState(''),
     [jd, setJd] = useState('')
@@ -61,10 +63,12 @@ function App() {
     page = Object.hasOwn(Meta, path) ? path : 'home',
     params = new URLSearchParams(query)
   const patch = (obj) => {
+    if (obj.theme !== undefined) window.careerTheme.set(obj.theme)
     if (obj.draft !== undefined) setProfile(obj.draft || blank)
     setData((prev) => ({ ...prev, ...obj }))
   }
   const reset = () => {
+    window.careerTheme.set(emptyData().theme)
     setData(emptyData())
     setProfile(blank)
     setResume('')
@@ -90,14 +94,14 @@ function App() {
     patch({ recent: [r.id, ...data.recent.filter((id) => id !== r.id)].slice(0, 20) })
   }
   useEffect(() => {
-    document.documentElement.dataset.theme = data.theme
+    // A theme change in a different tab must not write a stale workspace.
     try {
-      localStorage.setItem(key, JSON.stringify(data))
+      localStorage.setItem(key, JSON.stringify({ ...workspace, theme: window.careerTheme.get() }))
       storageOK(true)
     } catch {
       storageOK(false)
     }
-  }, [data])
+  }, [workspace])
   useEffect(() => {
     const loadCatalog = () =>
       fetch('/catalog.json', { cache: 'no-store' })

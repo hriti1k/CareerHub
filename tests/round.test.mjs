@@ -29,6 +29,8 @@ test('Run, edit, switch, submit, timed quiz, typed interview and device cleanup'
    const count=stdin.split(/\s/).slice(1).filter(x=>+x>1).length
    return {ok:true,json:async()=>({status:{id:3},stdout:String(source_code==='valid'&&!failExtra?count:99)})}
   }})
+ ctx.document.documentElement={dataset:{}}
+ vm.runInContext(fs.readFileSync('public/theme.js','utf8'),ctx)
  vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*\n/,''),ctx)
  const a=vm.runInContext('actions',ctx)
  a.go(5);a.open(0)
@@ -83,6 +85,8 @@ function interviewHarness(){
     reply:JSON.parse(opts.body).task==='interview'?'Good example. What changes under load?':'Consider the size of your input.',
     provider:'Test'
   })})})
+ ctx.document.documentElement={dataset:{}}
+ vm.runInContext(fs.readFileSync('public/theme.js','utf8'),ctx)
  vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*\n/,''),ctx)
  const a=vm.runInContext('actions',ctx)
  return {ctx,a,el,get session(){return vm.runInContext('session',ctx)},
@@ -189,4 +193,48 @@ test('Round One uses only free OpenRouter models and never falls back to Gemini'
    else process.env[key]=original[key]
   }
  }
+})
+
+test('Both pages share the stored theme across reload, back navigation and tab changes',()=>{
+ const key='careerhub:theme:1', workspace='careerhub:workspace:1'
+ const memory=new Map()
+ const open=()=>{
+  const events={}
+  const context=vm.createContext({
+   localStorage:{getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)},
+   document:{documentElement:{dataset:{}}},
+   window:{addEventListener:(name,fn)=>events[name]=fn}
+  })
+  vm.runInContext(fs.readFileSync('public/theme.js','utf8'),context)
+  return {events,theme:context.window.careerTheme,root:context.document.documentElement.dataset}
+ }
+ assert.equal(open().theme.get(),'dark')
+ const saved=JSON.stringify({theme:'light',saved:['example']})
+ memory.set(workspace,saved)
+ const hub=open(),round=open()
+ assert.equal(round.root.theme,'light')
+ let updates=0
+ const unsubscribe=round.theme.subscribe(()=>updates++)
+ hub.theme.set('dark')
+ round.events.storage({key})
+ assert.equal(round.root.theme,'dark')
+ assert.equal(updates,1)
+ unsubscribe()
+ round.theme.set('light')
+ hub.events.pageshow({persisted:true})
+ assert.equal(hub.root.theme,'light')
+ assert.equal(open().theme.get(),'light')
+ assert.equal(memory.get(workspace),saved)
+ assert.equal(updates,1)
+})
+test('Theme changes leave an active interview and its answer intact',()=>{
+ const h=interviewHarness()
+ h.a.go(2);h.a.room();h.a.type()
+ const current=h.session
+ h.el('#response').value='Draft response'
+ h.a.theme()
+ assert.equal(h.ctx.document.documentElement.dataset.theme,'light')
+ assert.equal(h.session,current)
+ assert.equal(h.el('#response').value,'Draft response')
+ assert.equal(h.session.index,0)
 })

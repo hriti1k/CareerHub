@@ -4,14 +4,14 @@ const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technic
 const icons=['⌂','◇','◉','⌘','▤','#','◷','▥']
 const descriptions=['Speak with a virtual interviewer.','Solve timed exercises and run tests.','Check your knowledge with explanations.','Practice coding problems by topic.','Review attempts and feedback.','Track your practice results.']
 let state=JSON.parse(localStorage.roundOne||'{"name":"there","role":0,"goal":4,"log":[]}'),role=state.role,view=0,session,stream,recognizer,timer,epoch=0
+delete state.dark
 function save(){localStorage.roundOne=JSON.stringify(state)}
 function button(label,action,cls=''){return `<button class="${cls}" data-do="${action}">${label}</button>`}
 function select(id,title,options,index=0){return `<label>${title}<select id="${id}">${options.map((x,i)=>`<option ${i===index?'selected':''}>${x}</option>`).join('')}</select></label>`}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function chrome(){
-document.body.classList.toggle('dark',!!state.dark)
 $('aside').innerHTML=`<b><span class="logo">R¹</span>RoundOne</b><br><a href="/">← CareerHub</a><strong>Workspace</strong><nav>${names.map((n,i)=>button(`<span class="icon">${icons[i]}</span>${n}`,'go '+i,view===i?'selected':'')).join('')}</nav>`
-$('header').innerHTML=`<b>${names[view]}</b><div>${button(state.dark?'☀ Light':'☾ Dark','theme')} ${button(esc(state.name==='there'?'Profile':state.name),'go 1')}</div>`
+$('header').innerHTML=`<b>${names[view]}</b><div>${button(window.careerTheme.get()==='dark'?'☀ Light':'☾ Dark','theme')} ${button(esc(state.name==='there'?'Profile':state.name),'go 1')}</div>`
 }
 function stop(){
 if(session)session.closed=true
@@ -33,7 +33,7 @@ if(session&&!confirm('Leave this session? Unsaved work will be lost.'))return
 stop();session=null;view=i;chrome();scrollTo(0,0)
 let count=state.log.filter(x=>Date.now()-x.date<604800000).length
 page.innerHTML=`<strong>RoundOne workspace</strong><h1>${names[i]}</h1>`
-if(!i)page.innerHTML=`<section class="hero"><div><strong>Your interview cockpit</strong><h1>Practice with purpose,<br>${esc(state.name)}.</h1><p>Target · ${roles[state.role]}</p>${button('Start Mock Interview →','go 2','primary')} ${button('Change role','go 1')}</div><div class="ring"><b>${count} / ${state.goal}</b><small>7-day goal</small></div></section><strong>Quick launch</strong><div class="grid">${descriptions.map((d,j)=>`<section><div class="row spread"><small>0${j+1}</small><span class="icon">${icons[j+2]}</span></div><h2>${names[j+2]}</h2><p>${d}</p>${button('Open →','go '+(j+2),'primary')}</section>`).join('')}</div><section><div class="row spread"><b>Recent activity</b>${button('View history','go 6')}</div>${historyRows(state.log.slice(0,3))}</section>`
+if(!i)page.innerHTML=`<section class="hero"><div class="planet" aria-hidden="true"></div><div class="intro"><strong>Your interview cockpit</strong><h1>Practice with purpose,<br>${esc(state.name)}.</h1><p>Target · ${roles[state.role]}</p>${button('Start Mock Interview →','go 2','primary')} ${button('Change role','go 1')}</div><div class="ring"><b>${count} / ${state.goal}</b><small>7-day goal</small></div></section><strong>Quick launch</strong><div class="grid">${descriptions.map((d,j)=>`<section><div class="row spread"><small>0${j+1}</small><span class="icon">${icons[j+2]}</span></div><h2>${names[j+2]}</h2><p>${d}</p>${button('Open →','go '+(j+2),'primary')}</section>`).join('')}</div><section><div class="row spread"><b>Recent activity</b>${button('View history','go 6')}</div>${historyRows(state.log.slice(0,3))}</section>`
 if(i===1)page.innerHTML+=`<section><label>Name<input id="name" maxlength="35"></label>${select('target','Target role',roles,state.role)}<label>Weekly goal<input id="goal" type="number" min="1" max="100" value="${state.goal}"></label>${button('Save profile','save','primary')}<small>Profile and results stay in this browser.</small></section>`
 if(i===1)$('#name').value=state.name==='there'?'':state.name
 if(i>=2&&i<=4){
@@ -432,7 +432,7 @@ function skip(){
   advance('Skipped')
 }
 const actions={
-go,theme(){state.dark=!state.dark;save();chrome()},
+go,theme(){window.careerTheme.set(window.careerTheme.get()==='dark'?'light':'dark')},
 save(){if(!$('#goal').reportValidity())return;state.name=$('#name').value.trim()||'there';state.goal=+$('#goal').value||4;role=state.role=$('#target').selectedIndex;save();go(0)},
 role(i){role=i;document.querySelectorAll('.role').forEach((b,j)=>b.classList.toggle('selected',j===i))},
 find(){query=$('#query').value.trim();offset=0;catalog()},
@@ -470,4 +470,5 @@ if(!b||b.disabled)return
 let [key,val]=b.dataset.do.split(' ')
 actions[key](Number(val))
 })
+window.careerTheme.subscribe(chrome)
 go(0)
