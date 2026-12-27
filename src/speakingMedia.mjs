@@ -1,15 +1,44 @@
 export function stopTracks(stream) {
   stream?.getTracks().forEach((t) => t.stop())
 }
-export function preferredVoice(voices, lang) {
+
+const quality = /\b(natural|enhanced|premium|studio|high quality)\b/i
+const preferredName = /female|zira|samantha|veena|heera|ava|serena|jenny|aria|susan|tessa/i
+const languageTag = (value) =>
+  String(value || '')
+    .toLowerCase()
+    .replaceAll('_', '-')
+
+export function preferredVoice(voices, lang, choice = '') {
+  const requested = languageTag(lang)
+  const base = requested.split('-')[0]
   const local = voices.filter(
-    (v) => v.localService && v.lang?.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()),
+    (v) => v.localService === true && languageTag(v.lang).split('-')[0] === base,
   )
-  return (
-    local.find((v) =>
-      /female|zira|samantha|veena|heera|ava|serena|jenny|aria|susan|tessa/i.test(v.name),
-    ) ||
-    local.find((v) => v.lang === lang) ||
-    local[0]
-  )
+  if (choice) {
+    const explicit = local.find((v) => v.voiceURI === choice)
+    if (explicit) return explicit
+  }
+  const exact = local.filter((v) => languageTag(v.lang) === requested)
+  const enhanced = (list) => list.find((v) => quality.test(v.name))
+  const familiar = (list) => list.find((v) => preferredName.test(v.name))
+  return enhanced(exact) || enhanced(local) || familiar(exact) || exact[0] || familiar(local) || local[0]
+}
+
+export function speechPlan(input, voices, { lang = 'en-IN', choice = '', speed = 'clear' } = {}) {
+  const parts = Array.isArray(input) ? input : [{ text: input, lang }]
+  const plan = []
+  for (const part of parts) {
+    const text = typeof part?.text === 'string' ? part.text.trim().replace(/\s+/g, ' ') : ''
+    if (!text) continue
+    const locale = part.lang || lang
+    const english = languageTag(locale).split('-')[0] === 'en'
+    const voice =
+      preferredVoice(voices, locale, english ? choice : '') || preferredVoice(voices, 'en-IN', choice)
+    if (!voice) return []
+    const rate = speed === 'slow' ? 0.74 : speed === 'normal' ? 0.94 : 0.85
+    const pause = part.model ? 310 : 230
+    plan.push({ text, voice, rate: part.model ? rate - 0.05 : rate, pause })
+  }
+  return plan
 }

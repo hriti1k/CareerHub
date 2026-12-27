@@ -285,31 +285,37 @@ export function localReview(answer, topic, language = 'en') {
   }
 }
 
-// Say what the transcript check found, without implying a pronunciation or comprehension grade.
-export function spokenReview(result, language = 'en', max = 2) {
+// Keep the English example in an English voice even when the explanation is Hinglish.
+export function spokenReviewSegments(result, language = 'en', max = 2) {
   const hi = language === 'hi'
+  const lang = hi ? 'hi-IN' : 'en-IN'
   const corrections = Array.isArray(result?.corrections) ? result.corrections.slice(0, max) : []
   if (!corrections.length) {
     return [
-      hi
-        ? 'Is transcript mein koi saaf grammar ki galti nahi mili.'
-        : 'I found no clear grammar error in that transcript.',
-      result?.tip,
-    ]
-      .filter(Boolean)
-      .join(' ')
+      {
+        text: hi
+          ? 'Is transcript mein koi saaf grammar ki galti nahi mili.'
+          : 'I found no clear grammar error in that transcript.',
+        lang,
+      },
+      { text: result?.tip, lang },
+    ].filter((part) => part.text)
   }
-  const intro = hi ? 'Ek correction suno.' : 'Here is a correction.'
+  const punctuation = (text) => text.trim().replace(/[.!?]+$/, '') + '.'
   return [
-    intro,
-    ...corrections.map((c) =>
-      [
-        (hi ? 'Tumne bola: ' : 'You said: ') + c.original.replace(/[.!?]+$/, '') + '.',
-        (hi ? 'Aise bolo: ' : 'Try saying: ') + c.better.replace(/[.!?]+$/, '') + '.',
-        c.why,
-      ]
-        .filter(Boolean)
-        .join(' '),
-    ),
-  ].join(' ')
+    { text: hi ? 'Ek correction suno.' : 'Here is a correction.', lang },
+    ...corrections.flatMap((c) => [
+      { text: hi ? 'Tumne bola:' : 'You said:', lang },
+      { text: punctuation(c.original), lang: 'en-IN', model: true },
+      { text: hi ? 'Aise bolo:' : 'Try saying:', lang },
+      { text: punctuation(c.better), lang: 'en-IN', model: true },
+      { text: c.why, lang },
+    ]),
+  ].filter((part) => part.text)
+}
+
+export function spokenReview(result, language = 'en', max = 2) {
+  return spokenReviewSegments(result, language, max)
+    .map((part) => part.text)
+    .join(' ')
 }

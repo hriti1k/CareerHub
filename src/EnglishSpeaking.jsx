@@ -11,9 +11,9 @@ import {
   Volume2,
 } from 'lucide-react'
 import { Field, Intro, Select } from './ui.jsx'
-import { localReview, spokenReview, topics } from './speakingCoach.mjs'
+import { localReview, spokenReviewSegments, topics } from './speakingCoach.mjs'
 import { SpeakingGames } from './SpeakingGames.jsx'
-import { preferredVoice, stopTracks } from './speakingMedia.mjs'
+import { speechPlan, stopTracks } from './speakingMedia.mjs'
 
 import { SPEAKING_RETRY_KEY as RETRY_KEY } from './workspaceStorage.mjs'
 const limit = 3
@@ -58,7 +58,7 @@ export function EnglishSpeaking() {
   const [dictationConsent, setDictationConsent] = useState(false)
   const [showDictationConsent, setShowDictationConsent] = useState(false)
   const [mic, setMic] = useState('')
-  const [voiceSpeed, setVoiceSpeed] = useState('natural')
+  const [voiceSpeed, setVoiceSpeed] = useState('clear')
   const [notice, setNotice] = useState('')
   const [cloudAvailable, setCloudAvailable] = useState(false)
   const [cloudConsent, setCloudConsent] = useState(false)
@@ -135,7 +135,9 @@ export function EnglishSpeaking() {
       .catch(() => {})
     const synth = window.speechSynthesis
     const update = () =>
-      setVoices(synth?.getVoices().filter((v) => v.localService && /^en/i.test(v.lang)) || [])
+      setVoices(
+        synth?.getVoices().filter((v) => v.localService === true && /^en(?:[-_]|$)/i.test(v.lang)) || [],
+      )
     update()
     synth?.addEventListener('voiceschanged', update)
     const onStorage = (event) => {
@@ -169,32 +171,26 @@ export function EnglishSpeaking() {
     }
   }, [camera])
   const speak = (text, lang = 'en-IN', onComplete) => {
-    if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       setNotice('Voice playback is unavailable in this browser. You can still read Asha’s replies.')
       onComplete?.(false)
       return
     }
     stopVoice()
-    const available = window.speechSynthesis.getVoices()
-    const fallback = preferredVoice(available, lang)
-    const v =
-      (lang.startsWith('en') && available.find((x) => x.localService && x.voiceURI === voiceChoice)) ||
-      fallback ||
-      preferredVoice(available, 'en-IN')
-    if (!v) {
-      setNotice(
-        'No on-device speech voice found. Add a voice in your device settings or read the prompt below.',
-      )
+    const plan = speechPlan(text, window.speechSynthesis.getVoices(), {
+      lang,
+      choice: voiceChoice,
+      speed: voiceSpeed,
+    })
+    if (!plan.length) {
+      setNotice('No on-device voice is available for this reply. You can read the text below.')
       onComplete?.(false)
       return
     }
-    const utterance = new SpeechSynthesisUtterance(text)
     const id = ++speakingId.current
-    utterance.lang = v.lang
-    utterance.voice = v
-    utterance.rate = voiceSpeed === 'slow' ? 0.72 : 0.91
-    const done = (ok) => {
-      if (!alive.current || speakingId.current !== id) return
+    const current = () => alive.current && speakingId.current === id
+    const complete = (ok) => {
+      if (!current()) return
       ++speakingId.current
       clearTimeout(speakingTimeout.current)
       setTalking(false)
@@ -204,17 +200,35 @@ export function EnglishSpeaking() {
       }
       onComplete?.(ok)
     }
-    utterance.onstart = () => {
-      if (alive.current && speakingId.current === id) setTalking(true)
+    const play = (index) => {
+      if (!current()) return
+      const segment = plan[index]
+      const utterance = new SpeechSynthesisUtterance(segment.text)
+      utterance.lang = segment.voice.lang
+      utterance.voice = segment.voice
+      utterance.rate = segment.rate
+      let ended = false
+      utterance.onstart = () => {
+        if (current()) setTalking(true)
+      }
+      utterance.onend = () => {
+        if (!current() || ended) return
+        ended = true
+        clearTimeout(speakingTimeout.current)
+        if (index + 1 === plan.length) complete(true)
+        else speakingTimeout.current = setTimeout(() => play(index + 1), segment.pause)
+      }
+      utterance.onerror = () => {
+        if (!ended) complete(false)
+      }
+      speakingTimeout.current = setTimeout(() => complete(false), 30000)
+      try {
+        window.speechSynthesis.speak(utterance)
+      } catch {
+        complete(false)
+      }
     }
-    utterance.onend = () => done(true)
-    utterance.onerror = () => done(false)
-    speakingTimeout.current = setTimeout(() => done(false), 30000)
-    try {
-      window.speechSynthesis.speak(utterance)
-    } catch {
-      done(false)
-    }
+    play(0)
   }
   async function toggleCamera() {
     if (camera) {
@@ -374,7 +388,8 @@ export function EnglishSpeaking() {
     }
   }
   const question = target ? 'Say: ' + target : prompt || opening[startIndex % opening.length]
-  const correctionSpeech = (result) => spokenReview(result, language)
+  const feedbackLocale = language === 'hi' ? 'hi-IN' : 'en-IN'
+  const correctionSpeech = (result, max) => spokenReviewSegments(result, language, max)
   function afterVoiceTurn(run, ok, next) {
     if (handsRun.current !== run) return
     if (!ok) {
@@ -486,7 +501,7 @@ export function EnglishSpeaking() {
     if (run) {
       const next = nextPrompt(turn.followup)
       setHandsPhase('feedback')
-      speak(spokenReview(turn, language, 1), language === 'hi' ? 'hi-IN' : 'en-IN', (ok) =>
+      speak(correctionSpeech(turn, 1), feedbackLocale, (ok) =>
         afterVoiceTurn(run, ok, () => {
           setPrompt(next)
           askAloud(next, run)
@@ -508,10 +523,17 @@ export function EnglishSpeaking() {
     }
     if (voiceOn)
       speak(
-        [correctionSpeech(turn), 'Now try saying it again, or move to the next question.']
-          .filter(Boolean)
-          .join(' '),
-        language === 'hi' ? 'hi-IN' : 'en-IN',
+        [
+          ...correctionSpeech(turn),
+          {
+            text:
+              language === 'hi'
+                ? 'Ab phir se bolo, ya agla sawaal kholo.'
+                : 'Now try saying it again, or move to the next question.',
+            lang: feedbackLocale,
+          },
+        ],
+        feedbackLocale,
       )
   }
   function advance() {
@@ -690,8 +712,8 @@ export function EnglishSpeaking() {
             <details className="speaking-settings">
               <summary>Voice and privacy</summary>
               <p className="note">
-                Video is preview-only and never uploaded. Browser voices vary by device. The app prefers
-                an on-device female voice when it recognizes one.
+                Video is never uploaded. Asha prefers a clearer on-device voice when available. English
+                examples use an English voice, even with Hinglish explanations.
               </p>
               {voices.length > 0 && (
                 <Select
@@ -705,11 +727,21 @@ export function EnglishSpeaking() {
                 label="Playback speed"
                 value={voiceSpeed}
                 options={[
-                  ['natural', 'Normal playback'],
-                  ['slow', 'Slow playback'],
+                  ['clear', 'Clear playback (default)'],
+                  ['slow', 'Slower playback'],
+                  ['normal', 'Normal playback'],
                 ]}
                 onChange={setVoiceSpeed}
               />
+              <button
+                className="btn secondary"
+                disabled={handsActive || busy || !!mic}
+                onClick={() =>
+                  speak('Hello. I built a Java app. Let’s practise one sentence at a time.')
+                }
+              >
+                <Volume2 size={16} /> Preview voice
+              </button>
               <p className="note">
                 Basic grammar feedback runs in this browser. Dictation is optional and may use your
                 browser’s speech service. CareerHub does not upload or save your voice or camera.
@@ -972,7 +1004,7 @@ export function EnglishSpeaking() {
                 <button
                   className="btn secondary"
                   disabled={handsActive || busy || !!mic}
-                  onClick={() => speak(correctionSpeech(latest), language === 'hi' ? 'hi-IN' : 'en-IN')}
+                  onClick={() => speak(correctionSpeech(latest), feedbackLocale)}
                 >
                   <Volume2 size={16} />
                   Read feedback
@@ -989,7 +1021,11 @@ export function EnglishSpeaking() {
                   </span>
                   <p>{c.why}</p>
                   <div className="speaking-actions">
-                    <button className="btn secondary" disabled={!!mic} onClick={() => speak(c.better)}>
+                    <button
+                      className="btn secondary"
+                      disabled={handsActive || busy || !!mic}
+                      onClick={() => speak([{ text: c.better, lang: 'en-IN', model: true }])}
+                    >
                       Listen
                     </button>
                     <button className="btn secondary" onClick={() => saveRetry(c.better)}>
