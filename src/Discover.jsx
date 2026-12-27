@@ -443,6 +443,10 @@ export function Home() {
           </div>
           <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
         </Link>
+        <Link className="panel padded flex items-center justify-between gap-4 mt-3" to="speaking">
+          <div className="min-w-0"><strong>{Meta.speaking[0]}</strong><p className="note mt-1">{Meta.speaking[2]}</p></div>
+          <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
+        </Link>
       </section>
       <section className="block-section">
         <div className="between sec-head">

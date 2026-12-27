@@ -151,3 +151,19 @@ Open http://localhost:8080. The Maven build embeds the current `dist`. Rebuild t
 ## Deployment boundaries
 
 Vercel can build the static frontend using `vercel.json`, `npm run build` and `dist`. This mode provides local tools. For cloud AI, serve the packaged Spring app on a Java host with `BIND_ADDRESS`, `PORT`, provider environment variables and `CAREERHUB_ORIGIN` set to the exact public HTTPS origin without a trailing slash. Terminate TLS and add a trusted edge rate limiter. Keep the Node quick server local. Review `SECURITY.md` and `TEST-REPORT.md` before deployment.
+
+### English Speaking Practice
+
+Open **English Speaking Practice** from the dashboard or All Career Tools.
+Use Learning mode for feedback after a turn or Interview mode for a three-turn recap.
+The optional camera is a local preview only. Read prompts without a microphone,
+or opt into browser dictation (which may use the browser's speech service).
+Asha's voice uses on-device voices when available. Text practice, the word and
+sentence games, and the browser-local retry list do not need an API key.
+
+If the existing server-side `OPENROUTER_API_KEY` is configured, users can opt
+in to AI reviews of submitted text or short microphone clips. Pronunciation
+feedback requires an actual submitted audio clip, is tentative, and is not an
+accent or proficiency score. The audio route only selects a free audio model
+and does not store clips in CareerHub. If the provider is unavailable, text
+practice still works. Round One and Interview Practice are unchanged.

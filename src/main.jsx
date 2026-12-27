@@ -27,6 +27,7 @@ import { Review } from './ResumeReview.jsx'
 import { Roadmap, Projects, Assistant } from './Learn.jsx'
 import { Practice } from './PlacementPractice.jsx'
 import { Interview } from './Interview.jsx'
+import { EnglishSpeaking } from './EnglishSpeaking.jsx'
 import { plans } from './study.js'
 const key = 'careerhub:workspace:1'
 function load() {
@@ -204,6 +205,7 @@ function App() {
     roadmap: <Roadmap />,
     quiz: <Practice />,
     interview: <Interview />,
+    speaking: <EnglishSpeaking />,
     projects: <Projects />,
     assistant: <Assistant />,
   }

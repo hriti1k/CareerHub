@@ -46,6 +46,7 @@ export const Meta = {
   ats: ['ATS checker', ScanLine, 'Match a job description.'],
   roadmap: ['Career roadmap', Route, 'Plan your learning path.'],
   interview: ['Interview Practice', Mic, 'Type or dictate answers without a camera.'],
+  speaking: ['English Speaking Practice', Mic, 'Talk with Asha, review spoken answers and play word games.'],
   roundOne: ['Round One', Code2, 'Coding Rounds, Quizzes & Mock Interviews', '/round-one.html'],
   review: ['Resume analyser', FileSearch, 'Improve your resume.'],
   quiz: ['Placement prep', BookMarked, 'Test your knowledge.'],
@@ -55,7 +56,7 @@ export const Meta = {
   explore: ['Explore', Search],
   settings: ['Settings', Settings2],
 }
-export const prep = ['builder', 'ats', 'roadmap', 'interview', 'roundOne', 'review', 'quiz', 'projects']
+export const prep = ['builder', 'ats', 'roadmap', 'interview', 'speaking', 'roundOne', 'review', 'quiz', 'projects']
 export const toolKeys = [...prep, ...kinds, 'applications', 'assistant']
 export const Ctx = createContext()
 export const useApp = () => useContext(Ctx)
