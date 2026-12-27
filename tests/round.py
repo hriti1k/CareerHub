@@ -45,12 +45,21 @@ with sync_playwright() as p:
  click('go 2')
  click('room')
  click('devices')
- t.wait_for_selector('video')
- t.evaluate('window.tracks=document.querySelector("video").srcObject.getTracks()')
- for _ in range(5):
+ t.wait_for_selector('#preview')
+ t.evaluate('window.tracks=document.querySelector("#preview").srcObject.getTracks()')
+ click('suggest')
+ assert 'Practice note' in t.inner_text('#guidance')
+ click('camera')
+ assert t.evaluate('tracks.every(t=>t.readyState==="ended")')
+ click('camera')
+ t.wait_for_selector('#preview')
+ t.evaluate('window.tracks=document.querySelector("#preview").srcObject.getTracks()')
+ for i in range(10):
+  assert t.inner_text('#counter') == f'Question {i+1:02d} / 10'
   t.fill('#response','An example')
   click('send')
  assert t.evaluate('tracks.every(t=>t.readyState==="ended")')
+ t.get_by_text('10 / 10 answered').wait_for()
  click('go 6')
  assert t.locator('details').count()==3
  assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')

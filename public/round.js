@@ -14,10 +14,17 @@ $('aside').innerHTML=`<b><span class="logo">R¹</span>RoundOne</b><br><a href="/
 $('header').innerHTML=`<b>${names[view]}</b><div>${button(state.dark?'☀ Light':'☾ Dark','theme')} ${button(esc(state.name==='there'?'Profile':state.name),'go 1')}</div>`
 }
 function stop(){
-epoch++;clearInterval(timer);window.speechSynthesis?.cancel();pause()
+if(session)session.closed=true
+clearInterval(timer);silence()
 stream?.getTracks().forEach(t=>t.stop());stream=null
 }
 window.addEventListener('pagehide',stop)
+window.addEventListener('pageshow',e=>{
+  if(e.persisted&&session?.closed){
+    session=null
+    go(view)
+  }
+})
 function historyRows(list){
 return list.map(x=>`<details><summary>${new Date(x.date).toLocaleDateString()} · ${names[x.type]} · ${roles[x.role]} · ${x.score}/${x.total} ${x.type===2?'answered':''}</summary><pre>${esc(x.details)}</pre></details>`).join('')||'No completed sessions yet.'
 }
@@ -31,7 +38,7 @@ if(i===1)page.innerHTML+=`<section><label>Name<input id="name" maxlength="35"></
 if(i===1)$('#name').value=state.name==='there'?'':state.name
 if(i>=2&&i<=4){
 page.innerHTML+=`<p>Choose your role to get started.</p><div class="grid">${roles.map((r,j)=>button(r+'<small>'+skills[j]+'</small>','role '+j,'role '+(role===j?'selected':''))).join('')}</div><section>`+({
-2:`<div class="grid">${select('lang','Interview language',['English','Hindi'])}${select('level','Difficulty',['Beginner','Intermediate','Advanced'],1)}</div><label><input type="checkbox" id="voice" checked> Prefer enhanced device voice when available</label><label><input type="checkbox" id="hands"> Hands-free answers · auto-submit after speech ends</label><label><input type="checkbox" id="ai"> AI coaching and follow-ups · send question and answer text to the configured AI provider (OpenRouter or Gemini)</label><p>5 questions with Asha, a virtual interviewer with a static portrait. Camera preview stays local. Browser dictation may send audio to its speech service. You can also type.</p>${button('Enter interview room →','room','primary')}`,
+2:`<div class="grid">${select('lang','Interview language',['English','Hindi'])}${select('level','Difficulty',['Beginner','Intermediate','Advanced'],1)}</div><label><input type="checkbox" id="voice" checked> Prefer enhanced device voice when available</label><label><input type="checkbox" id="hands"> Hands-free answers · auto-submit after speech ends</label><label><input type="checkbox" id="ai"> Free AI coaching and follow-ups · share questions and answers with OpenRouter</label><p>${interviewLength} questions with Asha, a virtual interviewer with simulated motion. Camera preview stays local. Browser dictation may send audio to its speech service. You can also type.</p>${button('Enter interview room →','room','primary')}`,
 3:`<div class="grid">${select('minutes','Duration',[40,50])}${select('count','Questions',[5,10,15],1)}</div><p>Minutes per round. Revealing a solution forfeits the point.</p>${button('Start timed round →','start','primary')}`,
 4:`<h2>Eight-question quiz</h2><p>15 minutes · automatic marking and explanations</p>${button('Start quiz →','start','primary')}`
 })[i]+'</section>'
@@ -145,83 +152,284 @@ next()
 } catch{out.textContent='Judge0 unavailable or rate limited. Retry later. No points awarded.'}
 finally{controls.forEach(b=>b.disabled=b.dataset.do==='submit'&&!s.passed)}
 }
-function pause(){
-if(recognizer){recognizer.onend=null;recognizer.abort();recognizer=null}
-if($('#mic'))$('#mic').textContent='Paused · type or resume dictation.'
-}
-async function room(){
-let lang=$('#lang').value,level=$('#level').selectedIndex,hindi=lang==='Hindi'
-let questions=shuffle(concepts[role]).slice(0,5).map(([topic])=>hindi?
-[`${topic} क्या है? एक उदाहरण दीजिए।`,`आप ${topic} का उपयोग कब करेंगे? उदाहरण के साथ समझाइए।`,`${topic} के उपयोग में क्या सीमाएँ हैं और आप इन्हें कैसे संभालेंगे?`][level]:
-[`What is ${topic}? Give an example.`,`When would you use ${topic}? Walk me through a practical example.`,`What trade-offs and failure cases would you consider when working with ${topic}?`][level])
-begin(questions)
-let s=session
-Object.assign(s,{lang,locale:hindi?'hi-IN':'en-IN',auto:$('#hands').checked,cloud:$('#ai').checked,enhanced:$('#voice').checked})
-page.innerHTML=`<section><h2>Check your camera and microphone</h2><p>Allow camera and microphone in your browser to see your preview and speak.</p>${button('Allow camera & microphone','devices','primary')} ${button('Continue with typing','type')}</section>`
+const interviewLength = 10
+function room(){
+  const lang=$('#lang').value, level=$('#level').selectedIndex, hindi=lang==='Hindi'
+  const cards=shuffle(concepts[role]).slice(0,interviewLength)
+  const questions=cards.map(([topic])=>hindi?
+    [`${topic} क्या है? एक उदाहरण दीजिए।`,`आप ${topic} का उपयोग कब करेंगे? उदाहरण के साथ समझाइए।`,`${topic} के उपयोग में क्या सीमाएँ हैं और आप इन्हें कैसे संभालेंगे?`][level]:
+    [`What is ${topic}? Give an example.`,`When would you use ${topic}? Walk me through a practical example.`,`What trade-offs and failure cases would you consider when working with ${topic}?`][level])
+  begin(questions)
+  Object.assign(session,{
+    cards,lang,level:$('#level').value,locale:hindi?'hi-IN':'en-IN',
+    auto:$('#hands').checked,cloud:$('#ai').checked,enhanced:$('#voice').checked,
+    coach:$('#ai').checked?'AI requested':'Local coaching', exchanges:[]
+  })
+  page.innerHTML=`<section><h2>Check your camera and microphone</h2>
+    <p>Only you see your camera preview. Voice input uses your browser’s speech service.
+    You can turn the camera on or off separately during the interview.</p>
+    <div class="row">${button('Allow camera & microphone','devices','primary')}
+    ${button('Continue with typing','type')}</div><small id="permission" role="status"></small></section>`
+  scrollTo(0,0)
 }
 async function devices(){
-let s=session,id=++epoch
-try{
-let media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true})
-if(id!==epoch||session!==s)return media.getTracks().forEach(t=>t.stop())
-stream=media;ask()
-}catch{if(id===epoch)page.innerHTML=`<section>Access unavailable. Check site permissions and HTTPS.<br>${button('Retry','devices')} ${button('Continue with typing','type')}</section>`}
+  const s=session,id=++epoch
+  $('#permission').textContent='Waiting for device access…'
+  try{
+    const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:true})
+    if(id!==epoch||s!==session||s.closed)return media.getTracks().forEach(t=>t.stop())
+    // Dictation opens its own audio input. Never keep an idle mic recording.
+    media.getAudioTracks().forEach(t=>t.stop())
+    stream=media
+  }catch{
+    if(id===epoch)$('#permission').textContent='Access unavailable. Check HTTPS and permissions, retry, or continue with typing.'
+    return
+  }
+  enterRoom()
 }
-function ask(){
-let s=session
-s.busy=false
-page.innerHTML=heading()+`<section><div class="grid"><div><img src="asha.webp" alt="Asha, virtual interviewer seated in an office"><b>Asha · Virtual interviewer</b></div>${stream?'<div><video muted autoplay playsinline></video><small>You · local preview</small></div>':''}</div><p>${esc(s.feedback||'')}</p><h2>${esc(s.items[s.index])}</h2><div class="row">${button('Replay','speak')} ${stream?button('Dictate','listen')+' '+button('Pause','pause')+' '+button('Turn off devices','off'):''}</div><small id="mic" role="status"></small><label>Your answer<textarea id="response" rows="4" maxlength="3000"></textarea></label>${button(s.index===4?'Complete interview':'Send answer →','send','primary')}</section>`
-if(stream)$('video').srcObject=stream
-speak()
+function cameraView(message='Camera off · optional'){
+  $('#preview').srcObject=stream
+  $('#preview').hidden=!stream
+  $('#placeholder').hidden=!!stream
+  $('#placeholder').textContent=message
+  $('[data-do="camera"]').textContent=stream?'Camera off':'Camera on'
+  if(stream){
+    const media=stream
+    media.getVideoTracks().forEach(track=>track.onended=()=>{
+      if(media===stream){stream=null;cameraView('Camera disconnected')}
+    })
+  }
+}
+async function camera(){
+  const s=session
+  if(stream){
+    stream.getTracks().forEach(t=>t.stop())
+    stream=null
+    return cameraView()
+  }
+  const control=$('[data-do="camera"]')
+  control.disabled=true
+  cameraView('Waiting for permission…')
+  try{
+    const media=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}})
+    if(s!==session||s.closed)return media.getTracks().forEach(t=>t.stop())
+    stream=media
+    cameraView()
+  }catch{
+    if(s===session&&!s.closed)cameraView('Camera unavailable · check permissions')
+  }finally{control.disabled=false}
+}
+function enterRoom(){
+  const s=session
+  page.innerHTML=`<div class="studio">
+    <section class="row spread strip"><b>${roles[role]} / ${s.level} / ${s.lang}</b><strong>● Session active</strong></section>
+    <div class="booth">
+      <figure><img id="asha" src="asha.webp" alt="Asha, your virtual interviewer in an office">
+        <b>Virtual interviewer</b><figcaption>Asha · Simulated motion · No live lip-sync</figcaption>
+      </figure>
+      <section class="status">
+        <strong>Session status</strong><small id="provider"></small>
+        <h2 id="counter"></h2><div id="steps" aria-hidden="true"></div>
+        <div class="row spread"><b id="turn" role="status"></b>
+          <span id="wave" aria-hidden="true">${'<i></i>'.repeat(18)}</span></div>
+        <h3 id="prompt" aria-live="polite"></h3>${button('Repeat question','speak')}
+        <strong>Your camera</strong>
+        <div class="preview"><video id="preview" muted autoplay playsinline hidden></video><span id="placeholder"></span></div>
+      </section>
+    </div>
+    <section class="row strip">
+      ${button('Camera on','camera')} ${button('Start auto','auto')}
+      <small id="mode"></small>${button('End interview','finish','end')}
+    </section>
+    <section><details id="manual" open>
+      <summary>Manual controls &amp; transcript</summary>
+      <div class="row">${button('Speak answer','listen')} ${button('Finish answer','endSpeech')} ${button('Skip question','skip')}</div>
+      <label>Your answer or question for the interviewer
+        <textarea id="response" rows="4" maxlength="3000" placeholder="Speak or type your answer…"></textarea>
+      </label>
+      <div class="row">${button('Submit answer','send','primary')} ${button('Ask interviewer','clarify')} ${button('Get AI suggestion','suggest')}</div>
+      <label><input type="checkbox" id="consent" ${s.cloud?'checked':''}> Enable AI feedback, suggestions and follow-ups. Share questions and entered text with OpenRouter (free models only).</label>
+      <small>With AI off, guidance uses local practice notes. Your transcript is stored in this browser.</small>
+      <p id="guidance" role="status"></p><pre id="transcript"></pre>
+    </details></section>
+  </div>`
+  $('#consent').onchange=e=>{
+    s.cloud=e.target.checked
+    s.coach=s.cloud?'AI requested':'Local coaching'
+    $('#provider').textContent=s.coach
+  }
+  cameraView()
+  showQuestion()
+}
+function showQuestion(){
+  const s=session
+  $('#provider').textContent=s.coach
+  $('#counter').textContent=`Question ${String(s.index+1).padStart(2,'0')} / ${s.items.length}`
+  $('#steps').innerHTML=s.items.map((_,i)=>`<i class="${i<=s.index?'filled':''}"></i>`).join('')
+  $('#prompt').textContent=s.items[s.index]
+  $('#response').value=''
+  $('#transcript').textContent=s.details.join('\n\n')
+  $('#transcript').scrollTop=$('#transcript').scrollHeight
+  $('#guidance').textContent=s.feedback||''
+  $('[data-do="send"]').textContent=s.index===s.items.length-1?'Complete interview':'Submit answer'
+  updateMode()
+  scrollTo(0,0)
+  speak()
+}
+function updateMode(){
+  $('[data-do="auto"]').textContent=session.auto?'Pause auto':'Start auto'
+  $('#mode').textContent=session.auto?'Hands-free · submits when speech ends':'Manual · review before submitting'
+}
+function setTurn(text,phase='idle'){
+  $('#turn').textContent=text
+  $('#wave').dataset.phase=phase
+  $('[data-do="endSpeech"]').disabled=phase!=='listen'
+  const move=phase==='speak'&&!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+  $('#asha').src=move?'asha-speaking.webp':'asha.webp'
+}
+function pause(){
+  if(recognizer){
+    const old=recognizer
+    recognizer=null
+    old.onend=old.onresult=old.onerror=null
+    old.abort()
+  }
+}
+function silence(){
+  epoch++
+  pause()
+  window.speechSynthesis?.cancel()
 }
 function speak(){
-pause()
-let s=session,id=++epoch
-if(!window.speechSynthesis)return
-speechSynthesis.cancel()
-let u=new SpeechSynthesisUtterance(s.items[s.index])
-u.lang=s.locale
-let voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(s.locale.slice(0,2)))
-let preferred=voices.filter(v=>/female|zira|heera|samantha|neerja|aditi|veena|hazel|karen/i.test(v.name))
-u.voice=(s.enhanced?preferred.find(v=>/natural|premium|enhanced/i.test(v.name)):null)||preferred[0]||voices.find(v=>v.lang===s.locale)||voices[0]||null
-$('#mic').textContent='Speaking…'
-u.onend=()=>{if(id===epoch){$('#mic').textContent='Your turn.';if(stream&&s.auto)listen()}}
-u.onerror=()=>{if(id===epoch)$('#mic').textContent='Voice unavailable. Read the question above.'}
-speechSynthesis.speak(u)
+  silence()
+  const s=session,id=epoch
+  if(!window.speechSynthesis)return setTurn('Read the question below')
+  const u=new SpeechSynthesisUtterance(s.items[s.index])
+  u.lang=s.locale
+  const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(s.locale.slice(0,2)))
+  const preferred=voices.filter(v=>/female|zira|heera|samantha|neerja|aditi|veena|hazel|karen/i.test(v.name))
+  u.voice=(s.enhanced?preferred.find(v=>/natural|premium|enhanced/i.test(v.name)):null)||preferred[0]||voices.find(v=>v.lang===s.locale)||voices[0]||null
+  setTurn('Preparing question…')
+  u.onstart=()=>{if(id===epoch)setTurn('Asha is speaking','speak')}
+  u.onend=()=>{
+    if(id!==epoch)return
+    setTurn('Your turn')
+    if(s.auto)listen()
+  }
+  u.onerror=()=>{if(id===epoch)setTurn('Voice unavailable · read below')}
+  speechSynthesis.speak(u)
+}
+function manualMode(message){
+  session.auto=false
+  updateMode()
+  $('#manual').open=true
+  setTurn(message)
 }
 function listen(){
-epoch++;window.speechSynthesis?.cancel();pause()
-let R=window.SpeechRecognition||window.webkitSpeechRecognition
-if(!R||!stream){$('#mic').textContent='Dictation unavailable. Please type.';return}
-let r=recognizer=new R(),heard=false
-r.lang=session.locale
-r.onresult=e=>{if(recognizer===r){$('#response').value+=' '+e.results[0][0].transcript;heard=true}}
-r.onend=()=>{if(recognizer!==r)return;recognizer=null;$('#mic').textContent='Dictation stopped. Review or type your answer.';if(heard&&session.auto)send()}
-r.onerror=()=>{pause();$('#mic').textContent='Speech unavailable. Retry or type.'}
-$('#mic').textContent='Listening…'
-try{r.start()}catch{r.onerror()}
+  silence()
+  const R=window.SpeechRecognition||window.webkitSpeechRecognition
+  if(!R)return manualMode('Dictation unavailable · please type')
+  let heard=false
+  const r=recognizer=new R()
+  r.lang=session.locale
+  r.onresult=e=>{
+    if(recognizer!==r)return
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      if(!e.results[i].isFinal)continue
+      const field=$('#response')
+      field.value=(field.value+' '+e.results[i][0].transcript).trim().slice(0,3000)
+      heard=true
+    }
+  }
+  r.onend=()=>{
+    if(recognizer!==r)return
+    recognizer=null
+    if(heard&&session.auto)return send()
+    manualMode(heard?'Review your answer':'No speech detected · retry or type')
+  }
+  r.onerror=()=>{
+    if(recognizer!==r)return
+    pause()
+    manualMode('Speech unavailable · retry or type')
+  }
+  setTurn('Your turn · listening','listen')
+  try{r.start()}catch{r.onerror()}
 }
-async function send(){
-let s=session,a=$('#response').value.trim()
-if(!a||s.busy)return
-s.busy=true;pause();epoch++;window.speechSynthesis?.cancel()
-let q=s.items[s.index]
-s.feedback=a.split(/\s+/).length<15?'Add a concrete example and explain your decision.':'For a stronger answer, quantify the outcome and discuss limitations.'
-if(s.cloud){
-$('#mic').textContent='Requesting AI feedback…'
-page.querySelectorAll('section button,textarea').forEach(x=>x.disabled=true)
-try{
-let res=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','X-CareerHub':'1'},body:JSON.stringify({task:'interview',language:s.lang,consent:true,text:roles[role]+'\n'+q+'\n'+a}),signal:AbortSignal.timeout(20000)})
-let {reply}=await res.json()
-if(!reply)throw Error()
-s.feedback=reply
-let follow=reply.match(/[^.!?।\n]+[?]/g)?.at(-1)
-if(follow&&s.index<4)s.items[s.index+1]=follow.trim()
-}catch{s.feedback='AI unavailable · Local tip: '+s.feedback}
+function auto(){
+  if(!session.auto){
+    session.auto=true
+    updateMode()
+    listen()
+  }else{
+    silence()
+    manualMode('Auto paused')
+  }
 }
-if(s!==session)return
-s.details.push(q+'\n'+a+'\n'+s.feedback);s.score++
-if(++s.index===5)finish();else ask()
+function setBusy(busy){
+  session.busy=busy
+  page.querySelectorAll('#manual button, #manual textarea, #consent, [data-do="speak"], [data-do="auto"]').forEach(x=>x.disabled=busy)
+  setTurn(busy?'Getting feedback…':'Your turn')
+}
+async function coach(task){
+  const s=session,answer=$('#response').value.trim()
+  if(s.busy)return
+  if(!answer&&task!=='suggest'){
+    $('#guidance').textContent=task==='clarify'?'Enter your question first.':'Speak or type an answer first.'
+    return
+  }
+  silence()
+  const question=s.items[s.index]
+  const [topic,meaning]=s.cards[s.index]
+  let tip=task==='interview'?
+    (answer.split(/\s+/).length<15?'Add a concrete example and explain your decision.':'Quantify the outcome and discuss limitations.'):
+    `Practice note · ${topic} ${meaning}. Describe a real use case and one limitation.`
+  if(s.cloud){
+    setBusy(true)
+    try{
+      const res=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','X-CareerHub':'1'},
+        body:JSON.stringify({task,language:s.lang,consent:true,freeOnly:true,text:[roles[role],s.level,question,answer].join('\n')}),
+        signal:AbortSignal.timeout(20000)})
+      if(!res.ok)throw Error()
+      const {reply,provider}=await res.json()
+      if(!reply?.trim())throw Error()
+      tip=reply
+      s.coach='AI feedback · '+provider
+      const follow=reply.match(/[^.!?।\n]+[?]/g)?.at(-1)?.trim()
+      if(task==='interview'&&follow&&s.index+1<s.items.length&&!s.items.includes(follow)){
+        s.items[s.index+1]=follow
+        s.cards[s.index+1]=s.cards[s.index]
+      }
+    }catch{
+      s.coach='AI unavailable · Local guidance'
+    }
+    if(s!==session||s.closed)return
+    setBusy(false)
+  }
+  $('#provider').textContent=s.coach
+  if(task!=='interview'){
+    manualMode('Review guidance')
+    const note=(task==='clarify'?'You asked: '+answer:'Suggestion')+'\n'+tip
+    s.exchanges.push(note)
+    $('#guidance').textContent=note
+    if(task==='clarify')$('#response').value=''
+    return
+  }
+  s.feedback=tip
+  s.score++
+  advance(answer+'\n'+tip)
+}
+function advance(detail){
+  silence()
+  const s=session
+  s.details.push([`${s.index+1}. ${s.items[s.index]}`,...s.exchanges,detail].join('\n'))
+  s.exchanges=[]
+  if(++s.index>=s.items.length)finish()
+  else showQuestion()
+}
+function send(){return coach('interview')}
+function skip(){
+  session.feedback=''
+  advance('Skipped')
 }
 const actions={
 go,theme(){state.dark=!state.dark;save();chrome()},
@@ -250,9 +458,11 @@ $('#result').innerHTML=`<p>${ok?'Correct':'Incorrect'} · ${term} ${meaning}.</p
 },
 hint(){session.assisted=true;$('#hint').textContent='Assisted · '+session.items[session.index].hint},
 run:()=>run(),submit:()=>run(true),next,finish,room,devices,speak,listen,send,
-pause(){epoch++;window.speechSynthesis?.cancel();pause()},
-type(){epoch++;session.auto=false;ask()},
-off(){stop();session.auto=false;$('video').parentElement.remove();for(let key of ['off','listen','pause'])$('[data-do="'+key+'"]').remove()}
+camera,auto,skip,
+endSpeech(){recognizer?.stop()},
+suggest(){return coach('suggest')},
+clarify(){return coach('clarify')},
+type(){epoch++;session.auto=false;enterRoom()}
 }
 document.addEventListener('click',e=>{
 let b=e.target.closest('[data-do]')
