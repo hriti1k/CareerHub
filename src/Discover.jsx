@@ -382,6 +382,8 @@ const opTypes = [
   ['internships', 'Internships'],
   ['certificates', 'Certificates'],
   ['courses', 'Courses'],
+  ['scholarships', 'Scholarships'],
+  ['hackathons', 'Hackathons'],
 ]
 export function Home() {
   const { items, go, data, catalog } = useApp(),
@@ -538,8 +540,8 @@ const blurbs = {
   internships: 'Compare student roles, locations and programme requirements.',
   certificates: 'Compare certificate fees separately from course access.',
   courses: 'Explore learning resources. Labs and optional credentials can cost extra.',
-  hackathons: 'Find coding contests and hackathon directories.',
-  scholarships: 'Use official scheme directories to check eligibility, dates and current funding.',
+  hackathons: 'Browse supported hackathon and coding contest listings, plus provider directories.',
+  scholarships: 'Browse supported scholarship listings and official scheme directories. Check eligibility before applying.',
   saved: 'Bookmarks stored in this browser.',
   recent: 'The last 20 resources you opened here.',
   explore: 'Search across career tools, provider directories and opportunities.',
@@ -575,8 +577,10 @@ export function Discover({ page, params }) {
       ['tag', 'All schemes', ['Government', 'Private']],
       ['study', 'Study level', ['Undergraduate', 'Postgraduate']],
     )
-  if (!special) defs.push(['org', 'All providers'])
-  if (['jobs', 'internships', 'hackathons'].includes(type))
+  if (!special) {
+    defs.push(['org', 'All providers'], ['fresh', 'Any date', [['new', 'Added in the last 7 days']]])
+  }
+  if (['jobs', 'internships', 'hackathons', 'scholarships'].includes(type))
     defs.push([
       'portal',
       'All sources',
@@ -586,7 +590,7 @@ export function Discover({ page, params }) {
       ],
     ])
   const pick = (r, k) =>
-    k === 'region'
+    k === 'fresh' ? (r.firstSeen > Date.now() - 7 * 86400000 ? 'new' : '') : k === 'region'
       ? /india|bengaluru|bangalore|gurugram|delhi|noida|hyderabad|pune|mumbai|chennai/i.test(
           [r.place, ...r.tags].join(' '),
         ) || r.org === 'Razorpay'

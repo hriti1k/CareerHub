@@ -30,7 +30,7 @@ export function markArrivals(rows,previous,now) {
   const old=new Map(previous.map(r=>[r.id,r]))
   for(const r of rows) {
     const prior=old.get(r.id)
-    const relevant=r.kind==='internships'||r.kind==='courses'||r.kind==='certificates'
+    const relevant=['internships','jobs','certificates','courses','scholarships','hackathons'].includes(r.kind)
     if (!relevant || r.portal && !r.rule) continue
     if (prior?.firstSeen) r.firstSeen=prior.firstSeen
     else if (!prior && previous.length) r.firstSeen=now

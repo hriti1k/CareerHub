@@ -298,9 +298,9 @@ export function Settings() {
           <section className="panel padded stack">
             <h2>Data sources</h2>
             <p>
-              Catalogue updated {niceDate(catalog.updated, true)}. Jobs and internships from supported
-              feeds are hidden after 7 days. Selected fee checks expire after 48 hours. Provider
-              directories stay available for manual checks.
+              Catalogue last refreshed {niceDate(catalog.updated, true)}. Supported sources are scheduled
+              about every 6 hours. Check dates, eligibility and fees on the provider page; directories are
+              not live listings.
             </p>
             {catalog.issues?.length > 0 && <p>{catalog.issues.join(' · ')}</p>}
             <p>

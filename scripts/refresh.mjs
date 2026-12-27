@@ -3,6 +3,9 @@ import fs from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve } from 'node:path'
 import {courseRoots, verifiedCourse, markArrivals} from './discover.mjs'
+import { hackathonSource, loadHackathons } from './hackathon-sources.mjs'
+import { scholarshipSource, loadScholarships } from './scholarship-sources.mjs'
+import { nptelCourseSource, loadNptelCourses } from './nptel-courses.mjs'
 import resources from '../data/resources.mjs'
 import { certificateSources, loadCertificateSource } from './certificate-sources.mjs'
 export const day = 86400000
@@ -31,7 +34,7 @@ const verifiedDomain = (url, hosts) => {
     return false
   }
 }
-async function fetchText(url, key, hops=0) {
+export async function fetchText(url, key, hops=0) {
   const r = await fetch(url, {
     signal: AbortSignal.timeout(35000),
     redirect: 'manual',
@@ -265,6 +268,25 @@ export async function refresh(read = fetchText, now = Date.now()) {
       const result = await fetchCertificateRows(key, read, old.items, now)
       mergeCertificateRows(items, result.rows)
       if (result.issue) issues.push(result.issue)
+    })
+  const scheduledSources = [
+    [hackathonSource, async () => ({ rows: await loadHackathons(read, now) })],
+    [scholarshipSource, async () => {
+      try { return { rows: await loadScholarships(read, now) } }
+      catch { return { rows: await loadScholarships(read, now) } }
+    }],
+    [nptelCourseSource, () => loadNptelCourses(read, feeFor, now)],
+  ]
+  for (const [key, load] of scheduledSources)
+    jobs.push(async () => {
+      try {
+        const { rows, issue } = await load()
+        if (issue) issues.push(issue)
+        items.push(...rows)
+      } catch {
+        issues.push(key + ' unavailable')
+        items.push(...old.items.filter(r => r.source === key && now - r.at < 2 * day && (!r.deadline || r.deadline > now)))
+      }
     })
   jobs.push(async () => {
     let index=''
