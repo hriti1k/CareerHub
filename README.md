@@ -24,7 +24,7 @@ The score is a local writing aid, not the employer’s ATS score, a verification
 | Find opportunities | Search jobs, internships, scholarships and hackathons. Save listings and open the original source. |
 | Choose a course | Filter courses and certificates separately to distinguish free learning from free credentials. |
 | Prepare a resume | Preview two layouts, export a text-based PDF and review contact details, structure and measurable results. |
-| Practise interviews | Try mock interviews, daily questions, project ideas and career roadmaps. |
+| Practise interviews | Try Interview Practice, daily questions, project ideas and career roadmaps. |
 | Get guidance | Ask the [Career assistant](https://careerhub-azure.vercel.app/#/assistant) in English, Hindi or Hinglish. Press Enter for local tips or Shift + Enter for a new line. |
 
 ## Tech stack
@@ -70,7 +70,7 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | Course finder | Browse learning resources and selected Microsoft Learn paths. Some optional labs or exams can cost money. |
 | Career assistant | Ask for topic-based local tips in English, Hindi or Hinglish. The newest reply appears above the composer. Enter sends a local question, Shift + Enter adds a line. Only the last 10 turns are kept while on this screen. Optional cloud mode handles broader questions. |
 | Application tracker | Record status, notes, source and follow-up date. Export CSV and import an ICS file into your calendar for reminders. |
-| Mock interview | Practice 50 levels of 20 prompts spanning HR, Java/backend, frontend, and data. Type or use supported speech services, compare against a practice rubric, and pick any level, with a recommendation for where to practise next. Progress is local. |
+| Interview Practice | Practice 50 levels of 20 prompts spanning HR, Java/backend, frontend, and data. Type or use supported speech services, compare against a practice rubric, and pick any level, with a recommendation for where to practise next. Progress is local. |
 | Hackathon finder | Browse official event and coding-contest directories, including NASA Space Apps, MLH, AtCoder and CodeChef. Check each organiser for registration dates, fees and eligibility. |
 | Project ideas | Browse 135,807 briefs across 12 technology options and three levels, with targeted paths for Java, JavaScript, Python, data science, C, C++, C#, TypeScript, Go, Kotlin, Rust, and SQL. Includes 1,038 starter and original briefs plus skill labs drawn from 167 scenarios and 25 skill tracks; available tracks depend on the technology. Filter by technology, level, track, scenario and keyword, then page through results or export a brief. |
 

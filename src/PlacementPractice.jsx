@@ -176,7 +176,7 @@ export function Practice() {
         </section>
         <div className="actions mt-5">
           <Link to="interview" className="textlink">
-            Practise a spoken interview <ArrowRight size={16} />
+            Open Interview Practice <ArrowRight size={16} />
           </Link>
           <Link to="roadmap" className="textlink">
             Open your placement plan <ArrowRight size={16} />

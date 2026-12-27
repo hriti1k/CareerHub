@@ -436,7 +436,13 @@ export function Home() {
         </div>
       </section>
       <section className="block-section">
-        <Link className="textlink" to="roundOne">Round One Dashboard · Interviews, coding and quizzes <ArrowRight size={17} /></Link>
+        <Link className="panel padded flex items-center justify-between gap-4" to="roundOne">
+          <div className="min-w-0">
+            <strong>{Meta.roundOne[0]}</strong>
+            <p className="note mt-1">{Meta.roundOne[2]}</p>
+          </div>
+          <ArrowRight size={17} className="shrink-0" aria-hidden="true" />
+        </Link>
       </section>
       <section className="block-section">
         <div className="between sec-head">

@@ -151,8 +151,8 @@ export function Interview() {
   return (
     <>
       <Intro
-        title="Mock interview"
-        sub="50 levels, 20 prompts per level. Pick any level, practise an answer, then compare it with the guide."
+        title="Interview Practice"
+        sub="50 levels, 20 prompts per level. Type or dictate an answer, then compare it with the guide. No camera needed."
       >
         <div className="select max-w-full">
           <select
