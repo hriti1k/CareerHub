@@ -8,6 +8,8 @@ const allowed = [
   'theme.js', 'technical-quiz.js',
   'quiz-coding-bank.js', 'quiz-web-bank.js', 'quiz-data-bank.js', 'quiz-infra-bank.js',
   'quiz-quality-bank.js', 'quiz-mobile-bank.js',
+  'quiz-coding-extra.js', 'quiz-web-extra.js', 'quiz-data-extra.js', 'quiz-infra-extra.js',
+  'quiz-quality-extra.js', 'quiz-mobile-extra.js',
   'interview-tree-patterns.js', 'interview-graph-patterns.js', 'interview-array-patterns.js',
   'interview-structure-patterns.js', 'interview-dynamic-patterns.js',
   'app.css',

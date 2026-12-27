@@ -242,17 +242,12 @@ function startTechnicalQuiz(mode){
   const config=technicalQuizModes[mode]
   if(!config)return
   const previous=Array.isArray(state.technicalQuizSeen)?state.technicalQuizSeen:[]
-  const poolTopic=mode==='retry'?quizTopic:($('#quizTopic').value||'Role mix')
+  const filter=$('#quizTopic')?.value
+  const poolTopic=mode!=='retry'&&technicalQuizTopics.includes(filter)?filter:quizTopic
   const selected=mode==='retry'?[...quizRetryItems]:
     selectTechnicalQuiz(roles[role],poolTopic,config.size,previous)
   if(!selected.length)return
   quizTopic=poolTopic
-  if(mode!=='retry'){
-    const ids=selected.map(q=>q.id)
-    const seen=new Set(ids)
-    state.technicalQuizSeen=[...previous.filter(id=>!seen.has(id)),...ids].filter(id=>typeof id==='string').slice(-technicalQuizBank.length)
-    save()
-  }
   begin(selected,config.minutes)
   session.quizMode=mode
   session.quizAnswers=[]
@@ -262,6 +257,11 @@ function startTechnicalQuiz(mode){
 }
 function quiz(){
   const s=session,q=s.items[s.index],order=s.optionOrders[s.index]
+  if(s.quizMode!=='retry'){
+    const seen=Array.isArray(state.technicalQuizSeen)?state.technicalQuizSeen:[]
+    state.technicalQuizSeen=[...seen.filter(id=>typeof id==='string'&&id!==q.id),q.id].slice(-technicalQuizBank.length)
+    save()
+  }
   page.innerHTML=heading()+`<section><p><b>${technicalQuizModes[s.quizMode].name}</b> · ${esc(q.topic)}</p>
     <h2>${esc(q.question)}</h2>
     <div class="grid quiz-options">${order.map((i,j)=>button(esc(q.options[i]),'answer '+j)).join('')}</div><div id="result" role="status"></div></section>`
@@ -297,7 +297,8 @@ function finishQuiz(){
   state.log.length=Math.min(200,state.log.length);save()
   page.innerHTML=`<section><p>${title}</p><h1>${s.score} / ${s.items.length} correct</h1>
     <p>${answered} answered · ${s.items.length-answered} unanswered</p>
-    ${mistakes.length?button('Retry mistakes ('+mistakes.length+')','quizRetry','primary'):''}
+    ${s.quizMode==='quick'?button('Next 8 Questions','quizQuick','primary'):''}
+    ${mistakes.length?button('Retry mistakes ('+mistakes.length+')','quizRetry','secondary'):''}
     ${button('Back to Technical Quiz','go 4','primary')} ${button('History','go 6')}
     <h2>Mistake review</h2>${review||(answered?'<p>No mistakes among the questions you answered.</p>':'<p>No questions answered.</p>')}</section>`
   scrollTo(0,0)

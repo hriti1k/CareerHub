@@ -479,5 +479,26 @@ test('technical quiz uses 8/20 new questions, explanations and mistakes-only ret
  assert.equal(h.session.items.length,20)
  assert.ok(h.session.items.every(q=>q.topic==='DSA'))
  assert.equal(new Set(h.session.items.map(q=>q.id)).size,20)
- assert.equal(h.session.items.slice(0,18).filter(q=>ids.includes(q.id)).length,0)
+ assert.equal(h.session.items.filter(q=>ids.slice(0,2).includes(q.id)).length,0)
+})
+
+test('Next 8 Questions continues the same scope without requiring a perfect score',()=>{
+ const h=interviewHarness(),{a,el,ctx}=h
+ a.go(4)
+ el('#quizTopic').value='DSA'
+ a.quizQuick()
+ const first=h.session.items.map(q=>q.id)
+ assert.equal(JSON.parse(ctx.localStorage.roundOne).technicalQuizSeen.length,1)
+ for(let i=0;i<8;i++){
+  const wrong=vm.runInContext('(session.optionOrders[session.index].indexOf(session.items[session.index].answer)+1)%4',ctx)
+  a.answer(wrong)
+  a.next()
+ }
+ assert.match(el('article').innerHTML,/0 \/ 8 correct/)
+ assert.match(el('article').innerHTML,/Next 8 Questions/)
+ assert.equal(JSON.parse(ctx.localStorage.roundOne).technicalQuizSeen.length,8)
+ el('#quizTopic').value=''
+ a.quizQuick()
+ assert.equal(h.session.items.length,8)
+ assert.ok(h.session.items.every(q=>q.topic==='DSA'&&!first.includes(q.id)))
 })

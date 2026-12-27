@@ -3,12 +3,12 @@ import assert from 'node:assert/strict'
 import { roles } from '../public/bank.js'
 import { technicalQuizBank, technicalQuizTopics, technicalQuizModes, technicalQuizPool, selectTechnicalQuiz } from '../public/technical-quiz.js'
 
-test('284 original questions with valid options and answer explanations across 11 subjects',()=>{
- assert.equal(technicalQuizBank.length,284)
- assert.equal(new Set(technicalQuizBank.map(q=>q.id)).size,284)
+test('644 original questions with valid options and answer explanations across 12 subjects',()=>{
+ assert.equal(technicalQuizBank.length,644)
+ assert.equal(new Set(technicalQuizBank.map(q=>q.id)).size,644)
  const normalized=technicalQuizBank.map(q=>q.question.toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim())
- assert.equal(new Set(normalized).size,284)
- assert.equal(technicalQuizTopics.length-2,11)
+ assert.equal(new Set(normalized).size,644)
+ assert.equal(technicalQuizTopics.length-2,12)
  const choicePositions=new Set()
  for(const q of technicalQuizBank){
   assert.ok(q.question && q.explanation && q.topic && q.id)
@@ -37,7 +37,11 @@ test('every role and subject supports a 20-question quiz, prioritizing unseen qu
  const old=draw1.map(q=>q.id)
  const draw2=selectTechnicalQuiz(roles[0],'DSA',8,old,()=>.42)
  assert.equal(draw2.filter(q=>old.includes(q.id)).length,0)
- const draw3=selectTechnicalQuiz(roles[0],'DSA',20,old,()=>.42)
- assert.equal(draw3.slice(0,18).filter(q=>old.includes(q.id)).length,0)
- assert.deepEqual(draw3.slice(-2).map(q=>q.id),old.slice(0,2))
+ const pool=technicalQuizPool(roles[0],'DSA')
+ assert.equal(pool.length,56)
+ const mostlySeen=pool.slice(0,50).map(q=>q.id)
+ const draw3=selectTechnicalQuiz(roles[0],'DSA',20,mostlySeen,()=>.42)
+ assert.equal(draw3.slice(0,6).filter(q=>mostlySeen.includes(q.id)).length,0)
+ assert.deepEqual(draw3.slice(6).map(q=>q.id),mostlySeen.slice(0,14))
+ assert.equal(technicalQuizPool('Python Developer','Role mix').filter(q=>q.topic==='Python').length,30)
 })

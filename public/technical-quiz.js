@@ -1,11 +1,18 @@
 import {codingQuiz} from './quiz-coding-bank.js'
+import {codingQuizExtra} from './quiz-coding-extra.js'
 import {webQuiz} from './quiz-web-bank.js'
+import {webQuizExtra} from './quiz-web-extra.js'
 import {dataQuiz} from './quiz-data-bank.js'
+import {dataQuizExtra} from './quiz-data-extra.js'
 import {infraQuiz} from './quiz-infra-bank.js'
+import {infraQuizExtra} from './quiz-infra-extra.js'
 import {qualityQuiz} from './quiz-quality-bank.js'
+import {qualityQuizExtra} from './quiz-quality-extra.js'
 import {mobileQuiz} from './quiz-mobile-bank.js'
+import {mobileQuizExtra} from './quiz-mobile-extra.js'
 
-export const technicalQuizBank=[...codingQuiz,...webQuiz,...dataQuiz,...infraQuiz,...qualityQuiz,...mobileQuiz]
+export const technicalQuizBank=[...codingQuiz,...webQuiz,...dataQuiz,...infraQuiz,...qualityQuiz,...mobileQuiz,
+  ...codingQuizExtra,...webQuizExtra,...dataQuizExtra,...infraQuizExtra,...qualityQuizExtra,...mobileQuizExtra]
 export const technicalQuizTopics=['Role mix','All topics',...new Set(technicalQuizBank.map(q=>q.topic))]
 export const technicalQuizModes={
   quick:{name:'Quick Quiz',size:8,minutes:15},
@@ -29,7 +36,7 @@ const roleMix={
   'Security Analyst':['Security Fundamentals','OS & Networking','Cloud & DevOps'],
   'AI Engineer':['Data & ML','Backend & APIs','SQL & Databases'],
   'Network Engineer':['OS & Networking','Security Fundamentals','Cloud & DevOps'],
-  'Python Developer':['DSA','Backend & APIs','Data & ML'],
+  'Python Developer':['Python','Backend & APIs','Data & ML'],
   'Java Developer':['Java & OOP','DSA','Backend & APIs'],
 }
 export function technicalQuizPool(role, topic) {
