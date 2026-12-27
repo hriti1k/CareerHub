@@ -112,6 +112,32 @@ for(const [name,skill,terms] of tracks){
   concepts.push(terms.split(';').map(x=>x.split('|')))
 }
 
+// Additional mock-interview concepts, one row per role in the same order as roles.
+// These supplement the existing pool; sessions still draw ten distinct concepts.
+const mockConceptsExtra=[
+ 'Big O|describes how time or memory grows as input size increases;Builder pattern|constructs a complex object step by step;Thread safety|keeps shared state consistent during concurrent access',
+ 'Pagination|limits how many results are returned on one page;Optimistic updates|show a tentative interface change before the server confirms it;Unique constraint|prevents duplicate values in selected database columns',
+ 'Keyboard focus|determines which element receives keyboard input;Event bubbling|propagates an event from its target toward ancestor elements;Request cancellation|stops work when the result is no longer needed',
+ 'Equivalence partitioning|groups inputs expected to behave in the same way;Contract testing|checks that a service follows an agreed request and response format;Flaky test|alternates between passing and failing without relevant code changes',
+ 'Data leakage|lets information unavailable at prediction time influence training or evaluation;Class imbalance|leaves some categories much less frequent than others;Cross-validation|rotates held-out subsets to estimate performance on unseen data',
+ 'Default gateway|forwards traffic whose destination is outside the local network;Disk space monitoring|warns when storage is approaching capacity;Safe mode|starts an operating system with a restricted set of drivers and services',
+ 'Circuit breaker|temporarily stops calls to a dependency after repeated failures;Cache invalidation|removes or updates stale cached data;Cursor pagination|uses a stable position marker to retrieve the next set of results',
+ 'Multi-zone deployment|runs workloads across failure domains within a region;Recovery time objective|sets the target time for restoring service after an outage;Lifecycle policy|automatically moves or expires stored objects according to rules',
+ 'Readiness probe|determines whether an instance is ready to receive traffic;Blue-green deployment|switches users between two separately prepared environments;Build cache|reuses prior build outputs when corresponding inputs are unchanged',
+ 'Schema evolution|changes data structure while planning compatibility for existing consumers;Data lineage|tracks the origin and transformations of a dataset;Backfill|reprocesses historical intervals to populate missing results',
+ 'Saved instance state|preserves small amounts of UI state for recreation;Work constraints|limit when a scheduled task runs based on device conditions;StateFlow|emits the current state and later updates to collectors',
+ 'Composite index|orders multiple indexed columns in a defined sequence;Point-in-time recovery|restores a database to a selected time using backups and logs;Isolation level|defines which concurrent transaction effects are visible',
+ 'Backpressure|slows producers when downstream systems cannot keep up;Alert fatigue|reduces attention when too many alerts demand action;Graceful degradation|preserves essential behavior while optional capabilities are unavailable',
+ 'Security baseline|defines approved minimum controls and configuration for systems;Audit trail retention|sets how long activity records are kept for review;Credential rotation|replaces credentials and retires their previous values',
+ 'Evaluation dataset|contains representative inputs and expected outcomes used to measure model behavior;Human escalation|routes uncertain or high-impact decisions to a reviewer;Source attribution|links a generated claim to the evidence that supports it',
+ 'Link redundancy|provides an alternate connection when a network link fails;Packet loss|describes packets that fail to reach their destination;Network monitoring|collects measurements to detect connectivity and performance problems',
+ 'Dataclass|generates common methods for classes that mainly hold structured data;Iterator protocol|defines how successive values are obtained from an object;Mutable default argument|reuses the same default object across calls that omit the argument',
+ 'Immutable objects|keep their state unchanged after construction;Dependency injection|supplies an object with its dependencies instead of constructing them internally;ExecutorService|runs submitted tasks through a managed execution service'
+]
+for(const [role,extra] of mockConceptsExtra.entries()){
+  concepts[role].push(...extra.split(';').map(card=>card.split('|')))
+}
+
 // Each role gets a stable ordering within the same difficulty bands.
 const metrics=['operation counts','API timings','render durations','test results','sample values','device readings','queue depths','instance loads','build times','batch sizes','frame durations','query latencies','service timings','audit event counts','token counts','packet sizes','iteration counts','thread counts']
 const transforms=[

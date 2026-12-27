@@ -251,7 +251,8 @@ import {compile} from '../server/compiler.mjs'
 test('18 role tracks each contain 100 levels with 10 distinct problems and five test cases',()=>{
  assert.equal(data.roles.length,18)
  for(let role=0;role<data.roles.length;role++){
-  assert.equal(data.concepts[role].length,10)
+  assert.equal(data.concepts[role].length,13)
+  assert.equal(new Set(data.concepts[role].map(([topic])=>topic.toLowerCase())).size,13)
   const ids=new Set()
   for(let stage=1;stage<=100;stage++){
    const set=data.codingSet(role,stage)
@@ -584,4 +585,29 @@ test('Clearing Round One storage in another tab shuts down the current session w
  assert.equal(h.stops,1)
  assert.equal(h.reloads,1)
  assert.equal(h.ctx.localStorage.roundOne,undefined)
+})
+
+test('Round One Back restores internal sections and preserves a cancelled active draft',()=>{
+ const h=interviewHarness(),states=[],jumps=[]
+ const history={replaceState(s){states[states.length-1]=s},pushState(s){states.push(s)},go(n){jumps.push(n)},back(){jumps.push(-1)}}
+ h.ctx.window.history=history
+ vm.runInContext("writeRoundRoute(0)",h.ctx)
+ h.a.go(2)
+ h.a.room()
+ h.a.type()
+ const session=h.session
+ h.el('#response').value='Saved only in this draft'
+ h.ctx.confirm=()=>false
+ h.events.popstate({state:states[1]})
+ assert.deepEqual(jumps,[1])
+ assert.equal(h.session,session)
+ assert.equal(h.el('#response').value,'Saved only in this draft')
+ h.events.popstate({state:states[2]})
+ h.ctx.confirm=()=>true
+ h.events.popstate({state:states[1]})
+ assert.equal(h.session,null)
+ assert.equal(vm.runInContext('view',h.ctx),2)
+ h.events.popstate({state:states[0]})
+ assert.equal(vm.runInContext('view',h.ctx),0)
+ assert.equal(states.length,3)
 })

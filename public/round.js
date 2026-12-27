@@ -2,6 +2,7 @@ import {bank,roles,skills,concepts,codingSet,interviewPatterns,additionalPractic
 import {evaluateCase} from './engine.js'
 const $=s=>document.querySelector(s), page=$('article'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technical Quiz','DSA Practice','Interview History','Performance Analytics']
+const roundRoutes=['dashboard','profile','mock-interview','coding-round','technical-quiz','dsa-practice','history','analytics']
 const icons=['⌂','◇','◉','⌘','▤','#','◷','▥']
 const descriptions=['Speak with a virtual interviewer.','Solve timed exercises and run tests.','Check your knowledge with explanations.','Practice coding problems by topic.','Review attempts and feedback.','Track your practice results.']
 const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)
@@ -87,7 +88,7 @@ window.addEventListener('storage',event=>{
 window.addEventListener('pageshow',e=>{
   if(e.persisted&&session?.closed){
     session=null
-    go(view)
+    go(view,{fromHistory:true})
   }
 })
 const cap=()=>view===2?50:100
@@ -189,8 +190,36 @@ function scoreUnit(x){return x.type===2?(x.graded?'correct':'answered'):x.type==
 function historyRows(list){
 return list.map(x=>`<details><summary>${new Date(x.date).toLocaleDateString()} · ${names[x.type]} · ${roles[x.role]} · ${x.score}/${x.total} ${scoreUnit(x)} ${x.stage?'· Level '+x.stage:''}</summary><pre>${esc(x.details)}</pre></details>`).join('')||'No completed sessions yet.'
 }
-function go(i){
-if(session&&!confirm('Leave this session? Unsaved work will be lost.'))return
+const routeState=e=>e?.roundOne===true&&within(e.view,0,roundRoutes.length-1)&&within(e.depth,0,Number.MAX_SAFE_INTEGER)
+let activeRoute=null
+function writeRoundRoute(i,immersive=false,replace=false){
+  const history=window.history
+  if(!history)return
+  const state={roundOne:true,view:i,immersive,depth:replace?(activeRoute?.depth??0):(activeRoute?.depth??-1)+1}
+  history[replace?'replaceState':'pushState'](state,'','#'+roundRoutes[i])
+  activeRoute=state
+}
+function renderRoundRoute(e){
+  if(!routeState(e))return
+  if(activeRoute?.depth!==e.depth&&session&&!confirm('Leave this session? Unsaved work will be lost.')){
+    const delta=activeRoute?activeRoute.depth-e.depth:0
+    if(delta)window.history.go(delta)
+    return
+  }
+  if(activeRoute===e||activeRoute?.depth===e.depth)return
+  activeRoute=e
+  go(e.view,{fromHistory:true})
+}
+window.addEventListener('popstate',event=>renderRoundRoute(event.state))
+function go(i,{fromHistory=false}={}){
+if(!within(i,0,roundRoutes.length-1))return
+if(!fromHistory&&session&&!confirm('Leave this session? Unsaved work will be lost.'))return
+if(!fromHistory&&i===view&&activeRoute?.immersive){
+  stop();session=null
+  window.history.back()
+  return
+}
+if(!fromHistory&&i!==activeRoute?.view)writeRoundRoute(i)
 stop();session=null;view=i;chrome();scrollTo(0,0)
 let count=state.log.filter(x=>Date.now()-x.date<604800000).length
 page.innerHTML=`<strong>RoundOne workspace</strong><h1>${names[i]}</h1>`
@@ -199,7 +228,7 @@ if(i===1)page.innerHTML+=`<section><label>Name<input id="name" maxlength="35"></
 if(i===1)$('#name').value=state.name==='there'?'':state.name
 if(i>=2&&i<=4){
 page.innerHTML+=`<p>Choose your role to get started.</p><div class="grid rolelist">${roles.map((r,j)=>button(r+'<small>'+skills[j]+'</small>','role '+j,'role '+(role===j?'selected':''))).join('')}</div><section><div id="path">${i===4?'':levelPicker()}</div>`+({
-2:`<div class="grid">${select('lang','Interview language',['English','Hindi'])}${select('level','Difficulty',['Beginner','Intermediate','Advanced'],1)}</div><label><input type="checkbox" id="voice" checked> Prefer enhanced device voice when available</label><label><input type="checkbox" id="hands"> Hands-free answers · auto-submit after speech ends</label><label><input type="checkbox" id="ai"> Free AI coaching and follow-ups · share questions and answers with OpenRouter</label><p>${interviewLength} questions with Asha, a virtual interviewer with simulated motion. Camera preview stays local. Browser dictation may send audio to its speech service. You can also type.</p>${button('Enter interview room →','room','primary')}`,
+2:`<div class="grid">${select('lang','Interview language',['English','Hindi'])}${select('level','Difficulty',['Beginner','Intermediate','Advanced'],1)}</div><label><input type="checkbox" id="voice" checked> Prefer enhanced device voice when available</label><label><input type="checkbox" id="hands"> Hands-free answers · auto-submit after speech ends</label><label><input type="checkbox" id="ai"> Free AI coaching and follow-ups · share questions and answers with OpenRouter</label><p>${interviewLength} questions per attempt, drawn from ${concepts[0].length} topics per role. Asha is a virtual interviewer with simulated motion. Camera preview stays local. Browser dictation may send audio to its speech service. You can also type.</p>${button('Enter interview room →','room','primary')}`,
 3:`${select('minutes','Duration in minutes',[40,50])}${button('Start timed round →','start','primary')}
 <details class="practice"><summary>Free practice · no level progress</summary>${select('count','Questions',[5,10,15],1)}${button('Start practice','practice')}</details>`,
 4:quizSetup()
@@ -268,6 +297,7 @@ function catalog(){
   $('#query').onkeydown=e=>{if(e.key==='Enter')actions.find()}
 }
 function begin(items,minutes){
+if(activeRoute&&!activeRoute.immersive)writeRoundRoute(view,true)
 session={items,index:0,score:0,details:[],end:minutes?Date.now()+minutes*60000:0}
 if(minutes)timer=setInterval(()=>{
 let left=Math.ceil((session.end-Date.now())/1000)
@@ -906,4 +936,13 @@ let [key,val]=b.dataset.do.split(' ')
 actions[key](Number(val))
 })
 window.careerTheme.subscribe(chrome)
-go(0)
+const initialRoute=roundRoutes.indexOf((window.location?.hash??'').slice(1))
+if(routeState(window.history?.state)){
+  activeRoute=window.history.state
+  if(activeRoute.immersive)writeRoundRoute(activeRoute.view,false,true)
+  go(activeRoute.view,{fromHistory:true})
+}else{
+  writeRoundRoute(0,false,true)
+  go(0,{fromHistory:true})
+  if(initialRoute>0)go(initialRoute)
+}
