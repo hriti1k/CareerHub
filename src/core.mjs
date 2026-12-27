@@ -232,6 +232,44 @@ export function inspectResume(text) {
   return { words, lines, error }
 }
 
+export function resumeReadiness(input) {
+  const text = String(input ?? '').trim()
+  const { lines, words, error } = inspectResume(text)
+  if (error) return { score: null, error, words }
+
+  const contact = /\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/i.test(text) ||
+    lines.slice(0, 8).some(line => /(?:^|\s)(?:\+\d{1,3}[ .-]?)?(?:\(?\d{2,4}\)?[ .-]?)?\d(?:[ .-]?\d){9,14}(?!\d)/.test(line))
+  const education = lines.some(line => headings.education.test(line))
+  const skillsPresent = lines.some(line => headings.skills.test(line))
+  const work = lines.some(line => headings.work.test(line))
+  const meaningful = lines.filter(line => countWords(line) >= 5)
+  const distinct = new Map(meaningful.map(line => [line.replace(bullet, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim(), line]))
+  const actionLines = [...distinct.values()].filter(line => {
+    const body = line.replace(bullet, '')
+    return countWords(body) >= 7 && action.test(body) &&
+      !/\b(?:no|not|never|learning|beginner)\b/i.test(body)
+  })
+  const specific = actionLines.filter(line => /\b(?:using|with|by|for|to|through|via|so that)\b/i.test(line) || metric.test(line))
+  const structuredBullets = [...distinct.values()].filter(line => bullet.test(line) && countWords(line) <= 40)
+  const short = !meaningful.some(line => countWords(line) > 55)
+  const readable = lines.length >= 5
+  const repeated = meaningful.length - distinct.size
+  const categories = [
+    ['Standard sections', Number(contact) * 8 + Number(education) * 7 + Number(skillsPresent) * 7 + Number(work) * 8, 30],
+    ['Action and detail', Math.min(3, actionLines.length) * 10 + Math.min(2, specific.length) * 5, 40],
+    ['Text readability', Number(readable) * 12 + Math.min(2, structuredBullets.length) * 5 + Number(short) * 4 + Number(repeated < 2) * 4, 30],
+  ]
+  const tips = [
+    !contact && 'Put one reliable contact method near your name.',
+    (!education || !skillsPresent || !work) && 'Label Education, Skills, and Projects or Experience so they are easy to find.',
+    actionLines.length < 3 && 'Add distinct bullets that describe what you actually built, tested, or delivered.',
+    specific.length < 2 && 'Give a real detail, such as the tool you used, who it helped, or what changed. Numbers are optional.',
+    (structuredBullets.length < 2 || !short) && 'Split long paragraphs into short, readable bullets.',
+    (!readable || repeated >= 2) && 'Check the extracted line order and remove duplicate text.',
+  ].filter(Boolean)
+  return { score: categories.reduce((n, [, value]) => n + value, 0), words, categories, tips, error: '' }
+}
+
 export function analyse(input, jd = '') {
   const t = String(input ?? '').trim()
   const description = String(jd ?? '').trim()
