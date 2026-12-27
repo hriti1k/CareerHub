@@ -4,8 +4,62 @@ const $=s=>document.querySelector(s), page=$('article'), esc=s=>String(s).replac
 const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technical Quiz','DSA Practice','Interview History','Performance Analytics']
 const icons=['⌂','◇','◉','⌘','▤','#','◷','▥']
 const descriptions=['Speak with a virtual interviewer.','Solve timed exercises and run tests.','Check your knowledge with explanations.','Practice coding problems by topic.','Review attempts and feedback.','Track your practice results.']
-let state=JSON.parse(localStorage.roundOne||'{"name":"there","role":0,"goal":4,"log":[]}'),role=state.role,view=0,session,stream,recognizer,timer,epoch=0
-delete state.dark
+const record=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)
+const within=(value,min,max)=>Number.isSafeInteger(value)&&value>=min&&value<=max
+function normalizeRoundState(input){
+  const x=record(input)?input:{}
+  const clean={
+    name:typeof x.name==='string'?x.name.trim().slice(0,35)||'there':'there',
+    role:within(x.role,0,roles.length-1)?x.role:0,
+    goal:within(x.goal,1,100)?x.goal:4,
+    log:[],
+    paths:{}
+  }
+  if(Array.isArray(x.log))for(const row of x.log.slice(0,200)){
+    if(!record(row)||![2,3,4,5].includes(row.type)||!within(row.role,0,roles.length-1)||
+       !within(row.date,0,8640000000000000)||!within(row.total,1,1000)||!within(row.score,0,row.total))continue
+    clean.log.push({
+      type:row.type,role:row.role,date:row.date,total:row.total,score:row.score,
+      stage:within(row.stage,0,DSA_PRACTICE_LEVELS)?row.stage:0,
+      graded:row.graded===true,
+      details:typeof row.details==='string'?row.details.slice(0,60000):''
+    })
+  }
+  const solved=value=>Array.isArray(value)?[...new Set(value.slice(0,100).filter(i=>within(i,0,9)))]:[]
+  if(record(x.paths))for(const view of [2,3,5])for(let role=0;role<roles.length;role++){
+    const key=view+'-'+role,path=x.paths[key]
+    if(!record(path))continue
+    const cap=view===2?50:view===3?100:DSA_PRACTICE_LEVELS
+    const entry={cleared:within(path.cleared,0,cap)?path.cleared:0,solved:solved(path.solved)}
+    if(view===5&&record(path.practiceLevels)){
+      entry.practiceLevels={}
+      for(let level=1;level<=cap;level++){
+        if(Array.isArray(path.practiceLevels[level]))entry.practiceLevels[level]=solved(path.practiceLevels[level])
+      }
+    }
+    clean.paths[key]=entry
+  }
+  if(record(x.patternResults)){
+    clean.patternResults={}
+    for(const {id} of interviewPatterns){
+      const status=x.patternResults[id]
+      if(status==='Solved'||status==='Practised with hint')clean.patternResults[id]=status
+    }
+  }
+  if(Array.isArray(x.technicalQuizSeen)){
+    const valid=new Set(technicalQuizBank.map(({id})=>id))
+    clean.technicalQuizSeen=[...new Set(x.technicalQuizSeen.slice(-technicalQuizBank.length).filter(id=>valid.has(id)))]
+  }
+  return clean
+}
+function loadRoundState(){
+  try{
+    const stored=localStorage.roundOne
+    if(typeof stored==='string'&&stored.length<=6000000)return normalizeRoundState(JSON.parse(stored))
+  }catch{}
+  return normalizeRoundState(null)
+}
+let state=loadRoundState(),role=state.role,view=0,session,stream,recognizer,timer,epoch=0
 function save(){
   try{localStorage.roundOne=JSON.stringify(state)}
   catch{alert('Browser storage is full or unavailable. Progress is only in this tab.')}
@@ -23,13 +77,19 @@ clearInterval(timer);silence()
 stream?.getTracks().forEach(t=>t.stop());stream=null
 }
 window.addEventListener('pagehide',stop)
+window.addEventListener('storage',event=>{
+  if(event.key!==null&&(event.key!=='roundOne'||event.newValue!==null))return
+  stop()
+  session=null
+  state=normalizeRoundState(null)
+  window.location.reload()
+})
 window.addEventListener('pageshow',e=>{
   if(e.persisted&&session?.closed){
     session=null
     go(view)
   }
 })
-state.paths??={}
 const cap=()=>view===2?50:100
 function track(){
   const key=view+'-'+role
@@ -226,10 +286,10 @@ state.log.unshift({type:view,graded:view===2,stage,date:Date.now(),score,total:i
 state.log.length=Math.min(200,state.log.length);save()
 page.innerHTML=`<section><h1>${score} / ${items.length} ${view===2?'correct':'points'}</h1>${summary}${view===2&&feedback?'<p>'+esc(feedback)+'</p>':''}${button('Back to '+names[view],'go '+view,'primary')} ${button('History','go 6')}<pre>${esc(details.join('\n\n'))}</pre></section>`
 scrollTo(0,0)
-if(view===2&&feedback&&details.length===10&&window.speechSynthesis){
-  const last=new SpeechSynthesisUtterance(feedback)
-  last.lang=lang==='Hindi'?'hi-IN':'en-IN'
-  speechSynthesis.speak(last)
+if(view===2&&feedback&&details.length===10){
+  const locale=lang==='Hindi'?'hi-IN':'en-IN'
+  const last=localUtterance(feedback,locale,false)
+  if(last)window.speechSynthesis.speak(last)
 }
 }
 function next(){
@@ -655,15 +715,21 @@ function silence(){
   pause()
   window.speechSynthesis?.cancel()
 }
+function localUtterance(text,locale,enhanced){
+  const voices=(window.speechSynthesis?.getVoices()||[]).filter(v=>v.localService===true&&v.lang?.toLowerCase().startsWith(locale.slice(0,2).toLowerCase()))
+  const preferred=voices.filter(v=>/female|zira|heera|samantha|neerja|aditi|veena|hazel|karen/i.test(v.name))
+  const voice=(enhanced?preferred.find(v=>/natural|premium|enhanced/i.test(v.name)):null)||preferred[0]||voices.find(v=>v.lang===locale)||voices[0]
+  if(!voice||typeof SpeechSynthesisUtterance==='undefined')return null
+  const u=new SpeechSynthesisUtterance(text)
+  u.lang=voice.lang
+  u.voice=voice
+  return u
+}
 function speak(withReaction=false){
   silence()
   const s=session,id=epoch
-  if(!window.speechSynthesis)return setTurn('Read the question below')
-  const u=new SpeechSynthesisUtterance((withReaction&&s.feedback?s.feedback+' ':'')+s.items[s.index])
-  u.lang=s.locale
-  const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(s.locale.slice(0,2)))
-  const preferred=voices.filter(v=>/female|zira|heera|samantha|neerja|aditi|veena|hazel|karen/i.test(v.name))
-  u.voice=(s.enhanced?preferred.find(v=>/natural|premium|enhanced/i.test(v.name)):null)||preferred[0]||voices.find(v=>v.lang===s.locale)||voices[0]||null
+  const u=localUtterance((withReaction&&s.feedback?s.feedback+' ':'')+s.items[s.index],s.locale,s.enhanced)
+  if(!u)return manualMode('No on-device voice available · read the question below')
   setTurn('Preparing question…')
   u.onstart=()=>{if(id===epoch)setTurn('Asha is speaking','speak')}
   u.onend=()=>{
@@ -672,7 +738,7 @@ function speak(withReaction=false){
     if(s.auto)listen()
   }
   u.onerror=()=>{if(id===epoch)setTurn('Voice unavailable · read below')}
-  speechSynthesis.speak(u)
+  window.speechSynthesis.speak(u)
 }
 function manualMode(message){
   session.auto=false

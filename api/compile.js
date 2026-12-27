@@ -1,11 +1,21 @@
-import {compile,validProgram} from '../server/compiler.mjs'
-import {limiter} from '../server/service.mjs'
-const limit=limiter(90,60000)
-export default async function handler(req,res){
-  res.setHeader('Cache-Control','no-store')
-  if(req.method!=='POST'||req.headers.origin!=='https://'+req.headers.host||
-     req.headers['x-careerhub']!=='1')return res.status(403).end()
-  if(!validProgram(req.body))return res.status(400).end()
-  if(!limit('compile'))return res.status(429).end()
-  try{res.json(await compile(req.body))}catch{res.status(503).end()}
+import { compile, validProgram } from '../server/compiler.mjs'
+import { concurrency, requestStatus } from '../server/http-guards.mjs'
+import { limiter } from '../server/service.mjs'
+
+const minute = limiter(90, 60000), reserve = concurrency(8)
+export default async function handler(req, res) {
+  res.setHeader('Cache-Control', 'no-store')
+  const status = requestStatus(req, 100000)
+  if (status) return res.status(status).end()
+  if (!validProgram(req.body)) return res.status(400).end()
+  if (!minute('compile')) return res.status(429).end()
+  const release = reserve()
+  if (!release) return res.status(429).end()
+  try {
+    return res.json(await compile(req.body))
+  } catch {
+    return res.status(503).end()
+  } finally {
+    release()
+  }
 }

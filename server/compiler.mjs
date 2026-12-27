@@ -1,3 +1,4 @@
+import { readProviderJson } from './http-guards.mjs'
 // Forward only to fixed external execution services. Never run submissions on the app server.
 const languages=[null,71,62,50,54]
 export function validProgram(b){
@@ -9,7 +10,7 @@ async function json(url,body,timeout=6000){
   const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(timeout),
     ...(body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{})})
   if(!r.ok)throw Error('Service unavailable')
-  return r.json()
+  return readProviderJson(r, 2 * 1024 * 1024)
 }
 async function judge({language,code,input}){
   const url='https://ce.judge0.com/submissions'

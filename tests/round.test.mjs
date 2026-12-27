@@ -65,7 +65,7 @@ test('Run, edit, switch, submit, timed quiz, typed interview and device cleanup'
  a.go(6);a.go(7);a.theme()
 })
 
-function interviewHarness(){
+function interviewHarness({stored, voices, deniedStorage=false}={}){
  const nodes={},el=k=>nodes[k]??={dataset:{},value:'',selectedIndex:1}
  el('article').querySelectorAll=()=>[]
  el('#level').value='Intermediate'
@@ -76,8 +76,15 @@ function interviewHarness(){
    stop(){current=null;this.onend?.()}
    abort(){current=null}
  }
- const speechSynthesis={cancel(){},getVoices(){return []},speak(u){utterance=u;u.onstart?.()}}
- const ctx=vm.createContext({...data,localStorage:{},window:{addEventListener(){},SpeechRecognition:Recognition,speechSynthesis},
+ const localVoices=[
+   {name:'Local English',lang:'en-IN',localService:true},
+   {name:'Local Hindi',lang:'hi-IN',localService:true},
+ ]
+ const speechSynthesis={cancel(){},getVoices(){return voices??localVoices},speak(u){utterance=u;u.onstart?.()}}
+ const events={},localStorage=stored===undefined?{}:{roundOne:stored}
+ let reloads=0
+ if(deniedStorage)Object.defineProperty(localStorage,'roundOne',{get(){throw Error('Storage unavailable')}})
+ const ctx=vm.createContext({...data,localStorage,window:{addEventListener(name,fn){events[name]=fn},location:{reload(){reloads++}},SpeechRecognition:Recognition,speechSynthesis},
   speechSynthesis,SpeechSynthesisUtterance:class{constructor(text){this.text=text}},
   navigator:{mediaDevices:{getUserMedia:async()=>({getAudioTracks:()=>[],getVideoTracks:()=>[],getTracks:()=>[{stop(){stops++}}]})}},
   scrollTo(){},document:{body:{classList:{toggle(){}}},querySelector:el,addEventListener(){}},
@@ -89,7 +96,7 @@ function interviewHarness(){
  vm.runInContext(fs.readFileSync('public/theme.js','utf8'),ctx)
  vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*$/gm,''),ctx)
  const a=vm.runInContext('actions',ctx)
- return {ctx,a,el,get session(){return vm.runInContext('session',ctx)},
+ return {ctx,a,el,events,get reloads(){return reloads},get session(){return vm.runInContext('session',ctx)},
   get utterance(){return utterance},get current(){return current},get stops(){return stops}}
 }
 
@@ -277,7 +284,7 @@ test('Program service validates input and falls back to Wandbox on a Judge0 outa
   global.fetch=async url=>{
    calls++
    if(url.includes('judge0'))return {ok:false}
-   return {ok:true,json:async()=>url.endsWith('list.json')?[{name:'cpython-3.12.0'}]:{status:'0',program_output:'2'}}
+   return Response.json(url.endsWith('list.json')?[{name:'cpython-3.12.0'}]:{status:'0',program_output:'2'})
   }
   const program={language:1,input:'1\n1',code:'print(2)'}
   await assert.rejects(compile({...program,language:10}))
@@ -351,7 +358,7 @@ test('Java starter and pasted public Main support both runner filenames without 
   let sent
   global.fetch=async(_,opts)=>{
    sent=JSON.parse(opts.body).source_code
-   return {ok:true,json:async()=>({status:{id:3},stdout:'0'})}
+   return Response.json({status:{id:3},stdout:'0'})
   }
   await compile({language:2,input:'1\n1',code:starter.replace('class Main','public class Main')})
   assert.equal(sent,starter)
@@ -516,4 +523,65 @@ test('DSA Level 200 is available while scored rounds retain their original maxim
  el('#stage').value='101'
  a.start()
  assert.equal(vm.runInContext('session',ctx),null)
+})
+
+test('Round One preserves valid legacy progress and ignores malformed stored fields',()=>{
+ const quiz=data.technicalQuizBank[0].id,pattern=data.interviewPatterns[0].id
+ const history={type:2,graded:true,stage:3,date:Date.now(),score:8,total:10,role:0,details:'Earlier interview'}
+ const stored=JSON.stringify({
+  name:'Asha & Dev',role:0,goal:9,log:[history,{type:2,total:'Invalid'}],
+  paths:{
+   '2-0':{cleared:4,solved:[]},
+   '5-0':{cleared:3,solved:[1],practiceLevels:{15:[2,2,'3'],999:[4]}},
+   '3-1':{cleared:'Invalid',solved:[6,6,11]}
+  },
+  technicalQuizSeen:[quiz,quiz,'obsolete-id'],
+  patternResults:{[pattern]:'Solved','unknown':'Solved'}
+ })
+ const h=interviewHarness({stored})
+ const normalized=JSON.parse(vm.runInContext('JSON.stringify(state)',h.ctx))
+ assert.equal(normalized.name,'Asha & Dev')
+ assert.equal(normalized.goal,9)
+ assert.deepEqual(normalized.log,[history])
+ assert.deepEqual(normalized.paths['2-0'],{cleared:4,solved:[]})
+ assert.deepEqual(normalized.paths['3-1'],{cleared:0,solved:[6]})
+ assert.deepEqual(normalized.paths['5-0'],{cleared:3,solved:[1],practiceLevels:{15:[2]}})
+ assert.deepEqual(normalized.technicalQuizSeen,[quiz])
+ assert.deepEqual(normalized.patternResults,{[pattern]:'Solved'})
+ assert.match(h.el('article').innerHTML,/Asha &amp; Dev/)
+ for(const options of [{stored:'Incomplete JSON'},{stored:'null'},{deniedStorage:true}]){
+  const fallback=interviewHarness(options)
+  assert.equal(vm.runInContext('state.goal',fallback.ctx),4)
+  assert.equal(vm.runInContext('state.log.length',fallback.ctx),0)
+ }
+})
+
+test('Round One uses only matching on-device voices, including when reading final feedback',async()=>{
+ const remote={name:'Premium female',lang:'en-IN',localService:false}
+ const local={name:'Local English',lang:'en-IN',localService:true}
+ const h=interviewHarness({voices:[remote,local]})
+ h.a.go(2);h.el('#voice').checked=true;h.a.room();h.a.type()
+ assert.equal(h.utterance.voice,local)
+ for(let i=0;i<10;i++){
+  h.el('#response').value=vm.runInContext('session.cards[session.index].join(" ")',h.ctx)
+  await h.a.send()
+ }
+ assert.equal(h.utterance.voice,local)
+ const fallback=interviewHarness({voices:[remote]})
+ fallback.a.go(2);fallback.a.room();fallback.a.type()
+ assert.equal(fallback.utterance,undefined)
+ assert.match(fallback.el('#turn').textContent,/No on-device voice/)
+})
+
+test('Clearing Round One storage in another tab shuts down the current session without saving',async()=>{
+ const h=interviewHarness()
+ h.a.go(2);h.a.room();await h.a.devices()
+ const active=h.session
+ h.events.storage({key:'roundOne',newValue:'{}'})
+ assert.equal(h.session,active)
+ h.events.storage({key:'roundOne',newValue:null})
+ assert.equal(h.session,null)
+ assert.equal(h.stops,1)
+ assert.equal(h.reloads,1)
+ assert.equal(h.ctx.localStorage.roundOne,undefined)
 })

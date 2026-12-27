@@ -29,7 +29,7 @@ import { Practice } from './PlacementPractice.jsx'
 import { Interview } from './Interview.jsx'
 import { EnglishSpeaking } from './EnglishSpeaking.jsx'
 import { plans } from './study.js'
-const key = 'careerhub:workspace:1'
+import { clearSavedData, WORKSPACE_KEY as key } from './workspaceStorage.mjs'
 function load() {
   try {
     const saved = localStorage.getItem(key)
@@ -70,12 +70,22 @@ function App() {
     if (obj.draft !== undefined) setProfile(obj.draft || blank)
     setData((prev) => ({ ...prev, ...obj }))
   }
-  const reset = () => {
-    window.careerTheme.set(emptyData().theme)
+  const resetMemory = () => {
     setData(emptyData())
     setProfile(blank)
     setResume('')
     setJd('')
+    setEditor(null)
+    setDetail(null)
+  }
+  const reset = () => {
+    let cleared = false
+    try {
+      cleared = clearSavedData(window.localStorage)
+    } catch {}
+    window.careerTheme.set(emptyData().theme)
+    resetMemory()
+    return cleared
   }
   const toast = (t) => {
     clearTimeout(timer.current)
@@ -150,6 +160,11 @@ function App() {
       }
       if (e.key === 'Escape') setMenu(false)
     }
+    const onStorage = (event) => {
+      if (event.storageArea === window.localStorage && (event.key === key || event.key === null) && event.newValue === null)
+        resetMemory()
+    }
+    window.addEventListener('storage', onStorage)
     window.addEventListener('hashchange', onRoute)
     window.addEventListener('keydown', handleKey)
     const tick = setInterval(
@@ -160,6 +175,7 @@ function App() {
       2 * 60 * 1000,
     )
     return () => {
+      window.removeEventListener('storage', onStorage)
       window.removeEventListener('hashchange', onRoute)
       window.removeEventListener('keydown', handleKey)
       clearInterval(tick)

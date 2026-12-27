@@ -7,6 +7,8 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.*;
@@ -123,9 +125,16 @@ public class CareerHub {
         HttpRequest request=HttpRequest.newBuilder(dest).timeout(Duration.ofSeconds(18))
             .header("Content-Type","application/json").header(google?"x-goog-api-key":"Authorization",google?GEMINI:"Bearer "+ROUTER)
             .POST(HttpRequest.BodyPublishers.ofString(JSON.writeValueAsString(body),StandardCharsets.UTF_8)).build();
-        var response=CLIENT.send(request,HttpResponse.BodyHandlers.ofString());
-        if(response.statusCode()!=200)return "";
-        return JSON.readTree(response.body()).at(google?"/candidates/0/content/parts/0/text":"/choices/0/message/content").asString("");
+        var pending = CLIENT.sendAsync(request, metadata -> new ProviderBody(256 * 1024L));
+        try {
+            var response = pending.get(18, TimeUnit.SECONDS);
+            if (response.statusCode() != 200) return "";
+            return JSON.readTree(response.body()).at(google
+                ? "/candidates/0/content/parts/0/text" : "/choices/0/message/content").asString("");
+        } catch (InterruptedException | TimeoutException failure) {
+            pending.cancel(true);
+            throw failure;
+        }
     }
 
     static final class WindowLimiter {

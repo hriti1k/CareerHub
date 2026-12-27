@@ -15,7 +15,7 @@ import { localReview, topics } from './speakingCoach.mjs'
 import { SpeakingGames } from './SpeakingGames.jsx'
 import { preferredVoice, stopTracks } from './speakingMedia.mjs'
 
-const RETRY_KEY = 'careerhub.speaking.retry.v1'
+import { SPEAKING_RETRY_KEY as RETRY_KEY } from './workspaceStorage.mjs'
 const limit = 3
 const readList = () => {
   try {
@@ -105,11 +105,19 @@ export function EnglishSpeaking() {
       setVoices(synth?.getVoices().filter((v) => v.localService && /^en/i.test(v.lang)) || [])
     update()
     synth?.addEventListener('voiceschanged', update)
+    const onStorage = (event) => {
+      if (event.storageArea === window.localStorage && (event.key === RETRY_KEY || event.key === null)) {
+        setRetry(readList())
+        setWarmup(null)
+      }
+    }
+    window.addEventListener('storage', onStorage)
     window.addEventListener('pagehide', closeMedia)
     return () => {
       alive.current = false
       closeMedia()
       synth?.removeEventListener('voiceschanged', update)
+      window.removeEventListener('storage', onStorage)
       window.removeEventListener('pagehide', closeMedia)
     }
   }, [])

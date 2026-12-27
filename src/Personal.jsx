@@ -280,9 +280,11 @@ export function Settings() {
             <button
               className="btn secondary"
               onClick={() => {
-                if (confirm('Erase saved data, including your resume draft, from this browser?')) {
-                  reset()
-                  setMsg('Local workspace cleared.')
+                if (confirm('Erase saved workspace data, Round One history and Speaking Retry items from this browser?')) {
+                  const cleared = reset()
+                  setMsg(cleared
+                    ? 'Local workspace, Round One history and Speaking Retry cleared.'
+                    : 'In-memory data cleared, but saved data could not be fully removed. Clear CareerHub site data in your browser settings.')
                 }
               }}
             >

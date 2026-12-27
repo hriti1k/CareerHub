@@ -1,5 +1,6 @@
 // Local release guard for this repository. No site is contacted.
 import fs from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { headers, policy } from '../server/service.mjs'
 import { safeURL } from '../src/core.mjs'
 import assert from 'node:assert/strict'
@@ -33,21 +34,43 @@ const allowed = [
 for (const path of fs.readdirSync('dist'))
   assert(allowed.includes(path), 'Unapproved build output: ' + path)
 const rules = [
-  /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/,
+  /-----BEGIN (?:[A-Z0-9]+ )*PRIVATE KEY-----/,
   /AIza[0-9A-Za-z_-]{35}/,
-  /sk-or-v1-[a-fA-F0-9]{48,}/,
+  /sk-or-v1-[a-zA-Z0-9_-]{40,}/,
   /gh[pousr]_[0-9A-Za-z]{36,}/,
+  /github_pat_[0-9A-Za-z_]{60,}/,
   /sb_secret_[A-Za-z0-9_-]{16,}/,
+  /(?:AKIA|ASIA)[A-Z0-9]{16}/,
 ]
+const localCredentialFile = (filename) =>
+  filename !== '.env.example' && (/^\.env(?:\.|$)/i.test(filename) || /\.(?:key|pem|p12|pfx)$/i.test(filename))
+// Do not open local credential files. Reject them by path if included in Git.
+if (fs.existsSync('.git')) {
+  const tracked = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+  for (const name of tracked.split('\0').filter(Boolean))
+    assert(!localCredentialFile(name.split('/').at(-1)), 'Credential file tracked by Git: ' + name)
+}
+const skipped = new Set(['node_modules', 'target', '.git'])
+const scanned = new Set(['.github', '.vscode', 'api', 'backend', 'data', 'dist', 'public', 'scripts', 'server', 'src', 'tests'])
 const check = (dir) => {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
-    const name = dir + '/' + ent.name
+    const name = dir === '.' ? ent.name : dir + '/' + ent.name
     if (ent.isDirectory()) {
-      if (!['node_modules', 'target', '.git'].includes(ent.name)) check(name)
+      if (dir === '.' ? scanned.has(ent.name) : !skipped.has(ent.name)) check(name)
       continue
     }
-    if (!/\.(?:m?js|jsx|java|json|html|css|ya?ml|properties|sql|xml|txt|md)$/.test(name)) continue
-    if (name.endsWith('.map')) throw Error('Unexpected source map')
+    if (ent.isSymbolicLink()) {
+      assert(!name.startsWith('dist/'), 'Unexpected build symlink: ' + name)
+      continue
+    }
+    if (!ent.isFile()) continue
+    if (localCredentialFile(ent.name)) {
+      assert(!name.startsWith('dist/'), 'Credential file in build output: ' + name)
+      continue
+    }
+    assert(!/\.map$/i.test(name), 'Unexpected source map: ' + name)
+    if (ent.name !== '.env.example' && !/\.(?:[cm]?js|jsx|ts|tsx|java|json|html|css|ya?ml|properties|sql|xml|txt|md|sh|ps1|bat)$/i.test(name))
+      continue
     const source = fs.readFileSync(name, 'utf8')
     for (const re of rules)
       assert(!re.test(source), 'Possible secret in ' + name + ' ; review privately.')
@@ -58,8 +81,7 @@ const check = (dir) => {
       )
   }
 }
-for (const dir of ['src', 'public', 'data', 'server', 'scripts', 'dist', 'backend/src', '.github'])
-  check(dir)
+check('.')
 assert(
   policy.includes("frame-ancestors 'none'") &&
     policy.includes("object-src 'none'") &&

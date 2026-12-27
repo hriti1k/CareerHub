@@ -170,7 +170,7 @@ test('Simulated provider fallback uses the free OpenRouter route', async () => {
       count++
       if (u.includes('googleapis.com')) return { ok: false }
       assert.equal(JSON.parse(body).model, 'openrouter/free')
-      return { ok: true, json: async () => ({ choices: [{ message: { content: 'Mock response' } }] }) }
+      return Response.json({ choices: [{ message: { content: 'Mock response' } }] })
     })
     assert.equal(out.provider, 'OpenRouter')
     assert.equal(count, 2)

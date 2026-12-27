@@ -1,3 +1,4 @@
+import { isJsonType, readProviderJson } from './http-guards.mjs'
 import { compile, validProgram } from './compiler.mjs'
 import http from 'node:http'
 import fs from 'node:fs/promises'
@@ -116,7 +117,7 @@ export async function ask({ task, text, language, freeOnly = false }, request = 
         body: JSON.stringify(payload),
       })
       if (res.ok) {
-        const reply = extract(await res.json())
+        const reply = extract(await readProviderJson(res, 256 * 1024))
         if (typeof reply === 'string' && reply.trim()) return { provider, reply: reply.slice(0, 6000) }
       }
     } catch {}
@@ -152,7 +153,7 @@ export function createApp() {
           if (req.method !== 'POST') return fail(405)
           if (req.headers.origin !== 'http://' + host || req.headers['x-careerhub'] !== '1')
             return fail(403)
-          if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return fail(415)
+          if (!isJsonType(req.headers['content-type'])) return fail(415)
           const maxBytes = 32768
           if (Number(req.headers['content-length']) > maxBytes) return fail(413)
           let n = 0
