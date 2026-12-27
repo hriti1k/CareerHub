@@ -13,6 +13,7 @@ import {
   FileSearch,
   ScanLine,
   Mic,
+  Code2,
   Lightbulb,
   BookMarked,
   Sparkles,
@@ -45,6 +46,7 @@ export const Meta = {
   ats: ['ATS checker', ScanLine, 'Match a job description.'],
   roadmap: ['Career roadmap', Route, 'Plan your learning path.'],
   interview: ['Mock interview', Mic, 'Practise your answers.'],
+  roundOne: ['Round One', Code2, 'Mock interviews, DSA, coding and quizzes.', '/round-one.html'],
   review: ['Resume analyser', FileSearch, 'Improve your resume.'],
   quiz: ['Placement prep', BookMarked, 'Test your knowledge.'],
   projects: ['Project ideas', Lightbulb, 'Plan a portfolio project.'],
@@ -53,14 +55,14 @@ export const Meta = {
   explore: ['Explore', Search],
   settings: ['Settings', Settings2],
 }
-export const prep = ['builder', 'ats', 'roadmap', 'interview', 'review', 'quiz', 'projects']
+export const prep = ['builder', 'ats', 'roadmap', 'interview', 'roundOne', 'review', 'quiz', 'projects']
 export const toolKeys = [...prep, ...kinds, 'applications', 'assistant']
 export const Ctx = createContext()
 export const useApp = () => useContext(Ctx)
 export const iconOf = (id, props = {}) => React.createElement(Meta[id]?.[1] || LayoutGrid, props)
 export function Link({ to, children, className = '', ...props }) {
   return (
-    <a className={className} href={'#/' + to} {...props}>
+    <a className={className} href={Meta[to]?.[3] || '#/' + to} {...props}>
       {children || Meta[to]?.[0]}
     </a>
   )

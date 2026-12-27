@@ -436,13 +436,13 @@ export function Home() {
         </div>
       </section>
       <section className="block-section">
-        <a className="textlink" href="/round-one.html">Round One Dashboard · Interviews, coding and quizzes <ArrowRight size={17} /></a>
+        <Link className="textlink" to="roundOne">Round One Dashboard · Interviews, coding and quizzes <ArrowRight size={17} /></Link>
       </section>
       <section className="block-section">
         <div className="between sec-head">
           <h2>Career tools</h2>
           <Link to="tools" className="textlink">
-            View all 15 <ArrowRight size={15} />
+            View all {toolKeys.length} <ArrowRight size={15} />
           </Link>
         </div>
         <div className="toolgrid">
