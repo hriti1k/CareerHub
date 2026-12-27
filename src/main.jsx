@@ -60,7 +60,7 @@ function App() {
     [time, setTime] = useState(Date.now())
   const timer = useRef(),
     [path, query] = route.slice(2).split('?'),
-    page = Object.hasOwn(Meta, path) ? path : 'home',
+    page = Object.hasOwn(Meta, path) && !Meta[path][3] ? path : 'home',
     params = new URLSearchParams(query)
   const patch = (obj) => {
     if (obj.theme !== undefined) window.careerTheme.set(obj.theme)
@@ -82,6 +82,7 @@ function App() {
   function go(p, q = '', fee = '') {
     setSearch(null)
     setMenu(false)
+    if (Meta[p]?.[3]) return location.assign(Meta[p][3])
     const params = new URLSearchParams()
     if (q) params.set('q', q)
     if (fee) params.set('fee', fee)
