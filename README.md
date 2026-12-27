@@ -65,12 +65,12 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | ATS checker | Scan readable text against a complete job description and see missing skills, unsupported mentions and evidenced matches. |
 | Resume builder | Use five guided steps with helpers for education, projects, experience, certifications and optional spoken languages. Preview or review line edits, then download a selectable A4 PDF or text. Use system printing for other scripts. |
 | Career roadmap | Choose one of eight roles and follow its four-week placement plan. Save completed milestones locally and download the checklist. |
-| Placement prep | Answer 30 original questions with explanations, subject filters, saved progress and a daily question. |
+| Placement prep | Practice 50 levels of 30 explained questions per track, including DSA, DBMS, Operating Systems and Networking. The mixed track samples from subject banks; banks include deterministic practice variants. Attempts and unlocks are saved locally. |
 | Scholarship finder | Browse Indian government and private scheme directories by education level and sector. Latest requirements belong to the issuing body. |
 | Course finder | Browse learning resources and selected Microsoft Learn paths. Some optional labs or exams can cost money. |
 | Career assistant | Ask for topic-based local tips in English, Hindi or Hinglish. The newest reply appears above the composer. Enter sends a local question, Shift + Enter adds a line. Only the last 10 turns are kept while on this screen. Optional cloud mode handles broader questions. |
 | Application tracker | Record status, notes, source and follow-up date. Export CSV and import an ICS file into your calendar for reminders. |
-| Mock interview | HR, Java/backend, frontend and data practice. Use typed answers or supported speech services. Compare with the rubric. |
+| Mock interview | Practice 50 levels of 20 prompts spanning HR, Java/backend, frontend, and data. Type or use supported speech services, compare against a practice rubric, and unlock the next level by reviewing each prompt. Progress is local. |
 | Hackathon finder | Browse official event and coding-contest directories, including NASA Space Apps, MLH, AtCoder and CodeChef. Check each organiser for registration dates, fees and eligibility. |
 | Project ideas | Browse 135,807 briefs across 12 technology options and three levels, with targeted paths for Java, JavaScript, Python, data science, C, C++, C#, TypeScript, Go, Kotlin, Rust, and SQL. Includes 1,038 starter and original briefs plus skill labs drawn from 167 scenarios and 25 skill tracks; available tracks depend on the technology. Filter by technology, level, track, scenario and keyword, then page through results or export a brief. |
 

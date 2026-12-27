@@ -1,3 +1,6 @@
+import { normalizeInterviewProgress } from './interviewLevels.mjs'
+import { normalizePlacementAnswers, normalizePlacementUnlocks } from './placementLevels.mjs'
+
 export const day = 86400000
 export const statuses = ['Saved', 'Applied', 'Interview', 'Offer', 'Rejected', 'Withdrawn']
 export const kinds = ['internships', 'jobs', 'certificates', 'courses', 'scholarships', 'hackathons']
@@ -59,6 +62,9 @@ export const emptyData = () => ({
   apps: [],
   done: [],
   answers: {},
+  placementAnswers: {},
+  placementUnlocks: {},
+  interviewProgress: normalizeInterviewProgress(),
   track: 'Java developer',
   locale: 'English',
   draft: null,
@@ -105,7 +111,13 @@ export function validData(x) {
 }
 export function backupData(x) {
   if (!validData(x)) throw Error('Invalid backup')
-  return Object.fromEntries(Object.keys(emptyData()).map((k) => [k, x[k]]))
+  const selected = Object.fromEntries(Object.keys(emptyData()).map((k) => [k, x[k]]))
+  return {
+    ...selected,
+    placementAnswers: normalizePlacementAnswers(x.placementAnswers, x.answers),
+    placementUnlocks: normalizePlacementUnlocks(x.placementUnlocks),
+    interviewProgress: normalizeInterviewProgress(x.interviewProgress),
+  }
 }
 export function calendar(a, now = new Date()) {
   const stamp = now
