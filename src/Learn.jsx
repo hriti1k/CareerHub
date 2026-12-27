@@ -14,6 +14,7 @@ import {
 } from 'lucide-react'
 import { Meta, Select, Link, Field, Intro, AI, Empty, Tabs, useApp } from './ui.jsx'
 import { briefAnswers, locales, download } from './core.mjs'
+import { directRoundLinks } from './careerGuide.mjs'
 import { plans, scopes } from './study.js'
 import {
   projectIdeaCount,
@@ -341,7 +342,9 @@ export function Assistant() {
   }
   const starters = [
     'How do I prepare for a Java internship?',
-    'Improve my resume',
+    'Make a resume',
+    'Check a resume against a job description',
+    'Practise spoken English',
     'Plan a mock interview',
     'Find scholarships',
     'Compare certificates',
@@ -352,6 +355,7 @@ export function Assistant() {
     { className: 'chat-welcome' },
     h(Sparkles, { size: 28 }),
     h('h2', null, 'What would you like to work on?'),
+    h('p', { className: 'note' }, 'Get local tips and direct links to CareerHub tools. Local answers do not search the web.'),
     h(
       'div',
       { className: 'actions' },
@@ -381,13 +385,20 @@ export function Assistant() {
         { className: 'chat-reply' },
         h('span', { className: 'eyebrow' }, item.provider || 'Local guide'),
         h('p', { className: 'keep' }, item.text),
-        item.link &&
+        item.links?.length > 0 &&
           h(
-            Link,
-            { to: item.link, className: 'textlink' },
-            Meta[item.link][0],
-            ' ',
-            h(ArrowUpRight, { size: 16 }),
+            'div',
+            { className: 'actions', 'aria-label': 'Relevant CareerHub tools' },
+            item.links.map((route) => {
+              const direct = directRoundLinks[route]
+              return h(
+                direct ? 'a' : Link,
+                { key: route, ...(direct ? { href: direct[1] } : { to: route }), className: 'textlink' },
+                direct ? direct[0] : Meta[route][0],
+                ' ',
+                h(ArrowUpRight, { size: 16, 'aria-hidden': true }),
+              )
+            }),
           ),
       ),
     ),
@@ -431,7 +442,7 @@ export function Assistant() {
         value: input,
         maxLength: 2400,
         placeholder: history.length
-          ? 'Ask a follow-up question…'
+          ? 'Ask another career question…'
           : 'Ask about placements, resumes, courses…',
         onChange: (event) => setInput(event.target.value),
         onKeyDown: (event) => {
@@ -449,7 +460,7 @@ export function Assistant() {
       h(
         'div',
         { className: 'chat-send' },
-        h('span', { className: 'note' }, 'Enter for local tips · Shift + Enter for a new line'),
+        h('span', { className: 'note' }, 'Local questions are answered separately · Shift + Enter for a new line'),
         h(
           'button',
           { className: 'btn', disabled: !input.trim(), onClick: ask },

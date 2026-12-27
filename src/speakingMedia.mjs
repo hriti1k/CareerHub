@@ -42,3 +42,22 @@ export function speechPlan(input, voices, { lang = 'en-IN', choice = '', speed =
   }
   return plan
 }
+
+// The browser owns speech recognition. Only final results may be submitted.
+export function speechTranscript(results) {
+  const chunks = Array.from(results || [], (row) => ({
+    text: typeof row?.[0]?.transcript === 'string' ? row[0].transcript.trim() : '',
+    final: row?.isFinal === true,
+  })).filter((row) => row.text)
+  const join = (rows) =>
+    rows
+      .map((row) => row.text)
+      .join(' ')
+      .slice(0, 2000)
+      .trim()
+  return {
+    draft: join(chunks),
+    final: join(chunks.filter((row) => row.final)),
+    pending: chunks.some((row) => !row.final),
+  }
+}

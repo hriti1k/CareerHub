@@ -1937,3 +1937,16 @@ main:has(> .inset) .career-chat { --chat-notice:54px; }
 .speaking-game-jump{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.85rem}
 .speaking-game-jump input{width:5.5rem;min-height:2.5rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.5rem;color:var(--fg);background:var(--bg);font:inherit}
 .speaking-game-jump small{flex-basis:100%}
+
+/* The Conversation tab keeps the question and primary control above device settings. */
+.talk-conversation{max-width:880px;margin-inline:auto}
+.talk-top{display:grid;gap:.7rem}
+.talk-avatar{display:flex;align-items:center;gap:.7rem;min-width:0}
+.talk-avatar img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:center 32%}
+.talk-avatar p{margin:0}
+.talk-settings{background:var(--panel)}
+.talk-question-panel h2{font-size:clamp(1.15rem,2.3vw,1.55rem);overflow-wrap:anywhere}
+.talk-status,.talk-heard,.talk-verdict{padding:.65rem .8rem;border-radius:10px;background:var(--faint);overflow-wrap:anywhere}
+.talk-status p{margin-top:.35rem}
+.talk-feedback h2{font-size:1.1rem}
+.talk-camera{max-width:320px}

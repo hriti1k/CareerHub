@@ -144,7 +144,7 @@ test('Study exercises have explanations and valid answer keys', () => {
   for (const [topic, q, opts, index, why] of quizzes) assert.ok(topic && q && opts[index] && why)
   assert.ok(Object.keys(plans).length === 8)
   assert.equal(Object.keys(interviews).length, 4)
-  assert.equal(briefAnswers('resume feedback', 'Hinglish').link, 'ats')
+  assert.equal(briefAnswers('resume feedback', 'Hinglish').link, 'review')
   assert.equal(feedback('', []).score, 0)
 })
 test('Server budget is bounded and resets', () => {

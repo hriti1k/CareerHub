@@ -102,6 +102,23 @@ const replaceMatch = (m, fixed) =>
   /^\p{Lu}/u.test(m[0]) ? fixed.charAt(0).toUpperCase() + fixed.slice(1) : fixed
 const rules = [
   {
+    pattern: /\b(I|you|he|she|we|they)\s+(builded|goed|buyed|teached|bringed|writed)\b/giu,
+    better: (m) =>
+      m[1] +
+      ' ' +
+      {
+        builded: 'built',
+        goed: 'went',
+        buyed: 'bought',
+        teached: 'taught',
+        bringed: 'brought',
+        writed: 'wrote',
+      }[m[2].toLowerCase()],
+    en: 'This verb has an irregular past tense. Use the corrected form without “-ed”.',
+    hi: 'Is verb ka past tense irregular hai. “-ed” ki jagah sahi form bolo.',
+  },
+
+  {
     pattern:
       /\b(I|you|we|they)\s+has\s+(been|finished|completed|worked|built|studied|learned|learnt)\b/giu,
     better: (m) => m[1] + ' have ' + m[2],
@@ -318,4 +335,20 @@ export function spokenReview(result, language = 'en', max = 2) {
   return spokenReviewSegments(result, language, max)
     .map((part) => part.text)
     .join(' ')
+}
+
+export function mergeTranscriptReview(local, ai) {
+  const corrections = []
+  const seen = new Set()
+  for (const item of [...(ai.corrections || []), ...(local.corrections || [])]) {
+    const key = item.original
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+    if (!key || seen.has(key)) continue
+    seen.add(key)
+    corrections.push(item)
+    if (corrections.length === 3) break
+  }
+  return { ...ai, corrections }
 }
