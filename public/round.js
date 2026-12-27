@@ -158,7 +158,7 @@ const starters=[`const [n,...a]=require('fs').readFileSync(0,'utf8').trim().spli
 console.log(0)`,`n=int(input())
 a=list(map(int,input().split()))
 print(0)`,`import java.util.*;
-public class Main {
+class Main {
  public static void main(String[] args){
   Scanner sc=new Scanner(System.in);
   int n=sc.nextInt(), a[]=new int[n];
@@ -187,7 +187,7 @@ function problem(){
   s.passed=false
   const nav=s.items.length>1?`<section class="picker"><div class="row spread"><b>Questions · ${s.score} / ${s.items.length} solved</b><small>${s.stage?'Level '+s.stage:'Practice'} · ${roles[role]}</small></div>
     <div class="slots">${s.items.map((_,j)=>button((s.attempts[j]?.done?'✓ ':'')+(j+1),'jump '+j,j===i?'selected':'')).join('')}</div></section>`:''
-  page.innerHTML=heading()+nav+`<section><small>${x.context?esc(x.context)+' · ':''}${x.topic} · ${x.level}</small>
+  page.innerHTML=heading()+(s.lastResult?'<p role="status">✓ '+esc(s.lastResult)+'</p>':'')+nav+`<section><small>${x.context?esc(x.context)+' · ':''}${x.topic} · ${x.level}</small>
     <h2>${x.title}</h2><p>${x.task}</p>Read N (1–16), then N space-separated integers (0–300). Print one integer.
     <pre>Input\n${x.cases[2][0]}\nOutput\n${x.cases[2][1]}</pre>
     ${select('language','Language',languages,language)}
@@ -206,6 +206,7 @@ function problem(){
   code.oninput=()=>{draft.sources[language]=code.value;invalidate()}
   code.onscroll=()=>{$('#lines').scrollTop=code.scrollTop}
   $('#language').onchange=e=>{draft.sources[language]=code.value;language=e.target.selectedIndex;editor()}
+  s.lastResult=''
   if(s.assisted)$('#hint').innerHTML=esc('Assisted · '+x.hint)+' '+button('Start fresh attempt','retry')
 }
 function jump(index){
@@ -218,6 +219,7 @@ function invalidate(){
   session.passed=false
   session.line=0
   $('#locate').hidden=true
+  $('#locate').textContent=''
   $('#lines').textContent=$('#code').value.split('\n').map((_,i)=>i+1).join('\n')
   $('[data-do="submit"]').disabled=true
   $('#result').textContent=session.attempts[session.index].done?'Already solved. You can still run code here.':'Run 3 samples before submitting for 2 additional tests.'
@@ -273,6 +275,7 @@ async function run(submit=false){
       $('#hint').innerHTML=button('Start fresh attempt','retry')
       return
     }
+    if(s.items.length>1)s.lastResult=x.title+' · 5/5 tests passed'
     draft.done=true
     s.score+=Number(!draft.assisted)
     s.details.push(x.title+' · '+languages[l]+(draft.assisted?' · assisted':' · passed'))
