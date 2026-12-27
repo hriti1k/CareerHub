@@ -1,3 +1,5 @@
+import { resumeLayoutLines } from './resume-layout.mjs'
+
 // A4 text PDF. Coordinates and standard font widths are in points and thousandths of an em.
 const fonts = ['Helvetica','Helvetica-Bold','Times-Roman','Times-Bold']
 const extra = '€\0‚ƒ„…†‡ˆ‰Š‹Œ\0Ž\0\0‘’“”•–—˜™š›œ\0žŸ'
@@ -20,42 +22,92 @@ export function makeResumePDF(r, sections) {
       y = 793
     }
   }
-  function paragraph(value,size,bold=false,center=false,color='0.10 0.13 0.17') {
+  const regular = '0.10 0.13 0.17'
+  const secondary = '0.22 0.26 0.31'
+  function wrapped(value, size, bold = false, maxWidth = 499) {
     const font = base + Number(bold)
-    const width = b => widths[font][b-32]*size/1000
-    for (const raw of value.trim().split(/\r\n?|\n/)) {
+    const width = (byte) => (widths[font][byte - 32] ?? 550) * size / 1000
+    const lines = []
+    for (const raw of String(value ?? '').trim().split(/\r\n?|\n/)) {
       const bytes = encode(raw.trim())
-      if (!bytes.length) { y-=7; continue }
-      let start=0
+      if (!bytes.length) continue
+      let start = 0
       while (start < bytes.length) {
-        let end=start, space=-1, length=0
-        while (end<bytes.length && length+width(bytes[end])<=499) {
-          if (bytes[end]===32) space=end
-          length+=width(bytes[end++])
+        let end = start, space = -1, length = 0
+        while (end < bytes.length && length + width(bytes[end]) <= maxWidth) {
+          if (bytes[end] === 32) space = end
+          length += width(bytes[end++])
         }
-        if (end<bytes.length && space>start && bytes[end]!==32) end=space
-        const line=bytes.slice(start,end)
-        const x=center ? (595-line.reduce((sum,b)=>sum+width(b),0))/2 : 48
-        const hex=line.map(b=>b.toString(16).padStart(2,'0')).join('')
-        room(size+4)
-        y-=size
-        pages.at(-1).push('BT /F'+font+' '+size+' Tf '+color+' rg '+x.toFixed(2)+' '+y+' Td <'+hex+'> Tj ET')
-        y-=4
-        start=end
-        while(bytes[start]===32) start++
+        if (end < bytes.length && space > start && bytes[end] !== 32) end = space
+        const line = bytes.slice(start, end)
+        lines.push({ font, size, length: line.reduce((sum, byte) => sum + width(byte), 0), hex: line.map(byte => byte.toString(16).padStart(2, '0')).join('') })
+        start = end
+        while (bytes[start] === 32) start++
       }
     }
+    return lines
   }
-  paragraph(r.name,23,true,classic)
-  for(const v of [r.contact,r.links]) if(v?.trim()) paragraph(v,10,false,classic)
-  for(const [key,title] of Object.entries(sections)) {
-    if(!r[key]?.trim()) continue
-    y-=12
-    room(42)
-    paragraph(title.toUpperCase(),11,true,false,classic?'0 0 0':'0.09 0.25 0.39')
-    pages.at(-1).push('0.61 0.67 0.73 RG 0.6 w 48 '+y+' m 547 '+y+' l S')
-    y-=6
-    paragraph(r[key],11)
+  function draw(line, x, at, color) {
+    pages.at(-1).push('BT /F'+line.font+' '+line.size+' Tf '+color+' rg '+x.toFixed(2)+' '+at.toFixed(2)+' Td <'+line.hex+'> Tj ET')
+  }
+  function paragraph(lines, { indent = 0, center = false, color = regular, marker } = {}) {
+    if (!lines.length) return
+    const fullHeight = lines.length * (lines[0].size + 4)
+    // Avoid splitting short wrapped lines. Very long entries may span pages.
+    room(fullHeight <= 50 ? fullHeight : Math.min(2, lines.length) * (lines[0].size + 4))
+    lines.forEach((line, i) => {
+      room(line.size + 4)
+      y -= line.size
+      if (i === 0 && marker) draw(marker, 48, y, color)
+      draw(line, center ? (595 - line.length) / 2 : 48 + indent, y, color)
+      y -= 4
+    })
+  }
+
+  paragraph(wrapped(r.name, 23, true), { center: classic })
+  for (const value of [r.contact, r.links]) {
+    if (value?.trim()) paragraph(wrapped(value, 10), { center: classic, color: secondary })
+  }
+
+  function entryMetrics(block, next) {
+    const heading = wrapped(block.text, 11, true)
+    const details = wrapped(block.details, 10)
+    const indent = /^\d/.test(next?.marker ?? '') ? 23 : 12
+    const bullet = next?.type === 'bullet' ? wrapped(next.text, 11, false, 499 - indent) : []
+    const need = Math.min(110, heading.length * 15 + details.length * 14) + Math.min(45, bullet.length * 15)
+    return { heading, details, need }
+  }
+  function sectionOpeningRoom(first, next) {
+    if (first.type === 'entry') return entryMetrics(first, next).need
+    const indent = first.type !== 'bullet' ? 0 : /^\d/.test(first.marker) ? 23 : 12
+    const full = wrapped(first.text, 11, false, 499 - indent).length * 15
+    return full <= 50 ? full : 30
+  }
+
+  for (const [key, title] of Object.entries(sections)) {
+    const blocks = resumeLayoutLines(key, r[key])
+    if (!blocks.length) continue
+    room(30 + sectionOpeningRoom(blocks[0], blocks[1]))
+    y -= 10
+    paragraph(wrapped(title.toUpperCase(), 11, true), { color: classic ? '0 0 0' : '0.09 0.25 0.39' })
+    pages.at(-1).push('0.61 0.67 0.73 RG 0.6 w 48 '+y.toFixed(2)+' m 547 '+y.toFixed(2)+' l S')
+    y -= 5
+    blocks.forEach((block, i) => {
+      if (block.type === 'gap') y -= 5
+      else if (block.type === 'entry') {
+        const { heading, details, need } = entryMetrics(block, blocks[i + 1])
+        room(need + (i ? 4 : 0))
+        if (i) y -= 4
+        paragraph(heading)
+        paragraph(details, { color: secondary })
+      } else if (block.type === 'bullet') {
+        const numbered = /^\d/.test(block.marker)
+        const indent = numbered ? 23 : 12
+        paragraph(wrapped(block.text, 11, false, 499 - indent), {
+          indent, marker: wrapped(block.marker, 11)[0],
+        })
+      } else paragraph(wrapped(block.text, 11))
+    })
   }
   // All object contents are ASCII, so string offsets equal file byte offsets.
   const refs=fonts.map((_,i)=>'/F'+i+' '+(3+i)+' 0 R').join(' ')

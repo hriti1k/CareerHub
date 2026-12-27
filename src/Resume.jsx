@@ -1,4 +1,5 @@
 import { saveResumePDF } from './resume-pdf.js'
+import { resumeLayoutLines } from './resume-layout.mjs'
 import {
   blankResume as blank,
   formatResume,
@@ -49,17 +50,45 @@ function Sheet({ profile: r }) {
     <article className={'paper ' + (r.template === 'Classic' ? 'classic' : '')} id="print-area">
       <h1>{r.name || 'Your name'}</h1>
       {[r.contact, r.links].filter(Boolean).map((v, i) => (
-        <p key={i}>{v}</p>
+        <p key={i}>
+          <small className="text-[0.88em]">{v}</small>
+        </p>
       ))}
-      {Object.entries(sections).map(
-        ([k, label]) =>
-          r[k]?.trim() && (
-            <section key={k}>
-              <h3>{label}</h3>
-              <p>{r[k]}</p>
-            </section>
-          ),
-      )}
+      {Object.entries(sections).map(([key, label]) => {
+        const lines = resumeLayoutLines(key, r[key])
+        if (!lines.length) return null
+        return (
+          <section key={key}>
+            <h3>{label}</h3>
+            {lines.map((line, i) => {
+              if (line.type === 'gap') return <div className="h-1.5" aria-hidden="true" key={i} />
+              if (line.type === 'bullet')
+                return (
+                  <div className="flex break-inside-avoid-page gap-1.5" key={i}>
+                    <span className="min-w-[0.9em] shrink-0" aria-hidden="true">
+                      {line.marker}
+                    </span>
+                    <p className="min-w-0">{line.text}</p>
+                  </div>
+                )
+              if (line.type === 'entry')
+                return (
+                  <div className="mt-1.5 break-inside-avoid-page break-after-avoid-page" key={i}>
+                    <p>
+                      <strong>{line.text}</strong>
+                    </p>
+                    {line.details && (
+                      <p>
+                        <small className="text-[0.9em]">{line.details}</small>
+                      </p>
+                    )}
+                  </div>
+                )
+              return <p key={i}>{line.text}</p>
+            })}
+          </section>
+        )
+      })}
     </article>
   )
 }
