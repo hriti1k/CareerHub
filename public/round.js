@@ -1,11 +1,15 @@
-import {bank,roles,skills,concepts} from './bank.js'
+import {bank,roles,skills,concepts,codingSet} from './bank.js'
+import {evaluateCase} from './engine.js'
 const $=s=>document.querySelector(s), page=$('article'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technical Quiz','DSA Practice','Interview History','Performance Analytics']
 const icons=['⌂','◇','◉','⌘','▤','#','◷','▥']
 const descriptions=['Speak with a virtual interviewer.','Solve timed exercises and run tests.','Check your knowledge with explanations.','Practice coding problems by topic.','Review attempts and feedback.','Track your practice results.']
 let state=JSON.parse(localStorage.roundOne||'{"name":"there","role":0,"goal":4,"log":[]}'),role=state.role,view=0,session,stream,recognizer,timer,epoch=0
 delete state.dark
-function save(){localStorage.roundOne=JSON.stringify(state)}
+function save(){
+  try{localStorage.roundOne=JSON.stringify(state)}
+  catch{alert('Browser storage is full or unavailable. Progress is only in this tab.')}
+}
 function button(label,action,cls=''){return `<button class="${cls}" data-do="${action}">${label}</button>`}
 function select(id,title,options,index=0){return `<label>${title}<select id="${id}">${options.map((x,i)=>`<option ${i===index?'selected':''}>${x}</option>`).join('')}</select></label>`}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -25,8 +29,63 @@ window.addEventListener('pageshow',e=>{
     go(view)
   }
 })
+state.paths??={}
+const cap=()=>view===2?50:100
+function track(){
+  const key=view+'-'+role
+  return state.paths[key]??={cleared:0,solved:[]}
+}
+function nextLevel(){return Math.min(cap(),track().cleared+1)}
+function levelPicker(){
+  const path=track(), top=nextLevel()
+  return `<div class="levelbar"><div class="row spread"><b>${roles[role]} · ${path.cleared} / ${cap()} levels cleared</b>
+    <select id="stage" aria-label="Level">${Array.from({length:cap()},(_,i)=>`<option value="${i+1}" ${i+1===top?'selected':''} ${i>=top?'disabled':''}>Level ${i+1}${i<path.cleared?' ✓':i>=top?' · Locked':''}</option>`).join('')}</select></div>
+    <progress value="${path.cleared}" max="${cap()}"></progress>
+    <p>${view===2?'Answer all 10. Get at least 7 correct to unlock the next level. Local checks estimate key concepts. Enable AI for detailed review.':'Solve all 10 independently to unlock the next level. '+path.solved.length+' / 10 saved in the current level.'}</p></div>`
+}
+function selectedLevel(){
+  const n=Number($('#stage').value)||nextLevel()
+  return Number.isInteger(n)&&n>0&&n<=nextLevel()?n:0
+}
+function rememberSolved(s){
+  const path=track()
+  if(s.stage!==path.cleared+1)return
+  if(!path.solved.includes(s.index))path.solved.push(s.index)
+  save()
+}
+function startCoding(practice=false){
+  const stage=practice?0:selectedLevel()
+  if(!practice&&!stage)return
+  const items=stage?codingSet(role,stage):shuffle(bank.slice(0,1000)).slice(0,+$('#count').value)
+  begin(items,view===3?+$('#minutes').value:0)
+  const s=session
+  s.stage=stage
+  s.attempts={}
+  if(stage===track().cleared+1){
+    for(const j of track().solved)s.attempts[j]={done:true,assisted:false,sources:[...starters]}
+    s.score=track().solved.length
+    if(s.score===10)return finish()
+    s.index=items.findIndex((_,i)=>!s.attempts[i])
+  }
+  problem()
+  scrollTo(0,0)
+}
+function levelSummary(s){
+  if(!s.stage)return ''
+  const path=track()
+  const pass=view===2?s.details.length===10&&s.score>=7:s.score===10
+  let message=pass?'Level passed.':view===2?'Try again. Finish all 10 with at least 7 correct.':'Finish the remaining questions to advance.'
+  if(pass&&path.cleared+1===s.stage){
+    path.cleared++
+    path.solved=[]
+    message=path.cleared===cap()?'All levels cleared!':`Level ${s.stage+1} unlocked!`
+  }
+  return `<h2>Level ${s.stage} · ${message}</h2>`
+}
+function scoreUnit(x){return x.type===2?(x.graded?'correct':'answered'):'points'}
+
 function historyRows(list){
-return list.map(x=>`<details><summary>${new Date(x.date).toLocaleDateString()} · ${names[x.type]} · ${roles[x.role]} · ${x.score}/${x.total} ${x.type===2?'answered':''}</summary><pre>${esc(x.details)}</pre></details>`).join('')||'No completed sessions yet.'
+return list.map(x=>`<details><summary>${new Date(x.date).toLocaleDateString()} · ${names[x.type]} · ${roles[x.role]} · ${x.score}/${x.total} ${scoreUnit(x)} ${x.stage?'· Level '+x.stage:''}</summary><pre>${esc(x.details)}</pre></details>`).join('')||'No completed sessions yet.'
 }
 function go(i){
 if(session&&!confirm('Leave this session? Unsaved work will be lost.'))return
@@ -37,24 +96,26 @@ if(!i)page.innerHTML=`<section class="hero"><div class="planet" aria-hidden="tru
 if(i===1)page.innerHTML+=`<section><label>Name<input id="name" maxlength="35"></label>${select('target','Target role',roles,state.role)}<label>Weekly goal<input id="goal" type="number" min="1" max="100" value="${state.goal}"></label>${button('Save profile','save','primary')}<small>Profile and results stay in this browser.</small></section>`
 if(i===1)$('#name').value=state.name==='there'?'':state.name
 if(i>=2&&i<=4){
-page.innerHTML+=`<p>Choose your role to get started.</p><div class="grid">${roles.map((r,j)=>button(r+'<small>'+skills[j]+'</small>','role '+j,'role '+(role===j?'selected':''))).join('')}</div><section>`+({
+page.innerHTML+=`<p>Choose your role to get started.</p><div class="grid rolelist">${roles.map((r,j)=>button(r+'<small>'+skills[j]+'</small>','role '+j,'role '+(role===j?'selected':''))).join('')}</div><section><div id="path">${i===4?'':levelPicker()}</div>`+({
 2:`<div class="grid">${select('lang','Interview language',['English','Hindi'])}${select('level','Difficulty',['Beginner','Intermediate','Advanced'],1)}</div><label><input type="checkbox" id="voice" checked> Prefer enhanced device voice when available</label><label><input type="checkbox" id="hands"> Hands-free answers · auto-submit after speech ends</label><label><input type="checkbox" id="ai"> Free AI coaching and follow-ups · share questions and answers with OpenRouter</label><p>${interviewLength} questions with Asha, a virtual interviewer with simulated motion. Camera preview stays local. Browser dictation may send audio to its speech service. You can also type.</p>${button('Enter interview room →','room','primary')}`,
-3:`<div class="grid">${select('minutes','Duration',[40,50])}${select('count','Questions',[5,10,15],1)}</div><p>Minutes per round. Revealing a solution forfeits the point.</p>${button('Start timed round →','start','primary')}`,
+3:`${select('minutes','Duration in minutes',[40,50])}${button('Start timed round →','start','primary')}
+<details class="practice"><summary>Free practice · no level progress</summary>${select('count','Questions',[5,10,15],1)}${button('Start practice','practice')}</details>`,
 4:`<h2>Eight-question quiz</h2><p>15 minutes · automatic marking and explanations</p>${button('Start quiz →','start','primary')}`
 })[i]+'</section>'
 }
 if(i===5)catalog()
 if(i===6)page.innerHTML+='<section>'+historyRows(state.log)+'</section>'
 if(i===7)for(let j of [2,3,4,5]){
-let rows=state.log.filter(x=>x.type===j),sum=k=>rows.reduce((n,x)=>n+x[k],0)
-page.innerHTML+=`<section><b>${names[j]}</b><p>${rows.length} sessions · ${sum('score')} / ${sum('total')} ${j===2?'answered':'independent points'}</p><progress max="${sum('total')||1}" value="${sum('score')}"></progress></section>`
+let rows=state.log.filter(x=>x.type===j&&(j!==2||x.graded)),sum=k=>rows.reduce((n,x)=>n+x[k],0)
+page.innerHTML+=`<section><b>${names[j]}</b><p>${rows.length} sessions · ${sum('score')} / ${sum('total')} ${j===2?'correct':'independent points'}</p><progress max="${sum('total')||1}" value="${sum('score')}"></progress></section>`
 }
 }
 let topic='All',query='',offset=0
 const topics=['All',...new Set(bank.map(x=>x.topic))]
 function catalog(){
 let matches=bank.slice(1000).concat(bank.slice(0,1000)).filter(x=>(topic==='All'||x.topic===topic)&&[x.title,x.task,x.level,x.topic].join(' ').toLowerCase().includes(query.toLowerCase()))
-page.innerHTML=`<strong>RoundOne workspace</strong><h1>DSA Practice</h1><p>8 core problems + 1,000 drills · 20 patterns with 50 parameter variations each · 5 languages</p><section><label>Search by problem, topic or difficulty<input type="search" id="query"></label>${button('Find questions','find','primary')} ${button('Clear','clear')}</section><div class="row chips">${topics.map((t,j)=>button(t,'filter '+j,t===topic?'selected':'')).join('')}</div><section><p>${matches.length} matches · Page ${offset/20+1} of ${Math.ceil(matches.length/20)||1}</p>${matches.slice(offset,offset+20).map(x=>`<div class="problem"><b>${esc(x.title)}</b><small>${x.topic}</small><small>${x.level}</small>${button('Open →','open '+x.id)}</div>`).join('')}${offset?button('Previous','page -20'):''} ${offset+20<matches.length?button('Next','page 20'):''}</section>`
+page.innerHTML=`<strong>RoundOne workspace</strong><h1>DSA Practice</h1><p>8 core problems + 1,000 drills · 20 patterns with 50 parameter variations each · 5 languages</p><section>${select('dsaRole','Practice role',roles,role)}<div id="path">${levelPicker()}</div>${button('Start DSA level','start','primary')}</section><section><label>Search by problem, topic or difficulty<input type="search" id="query"></label>${button('Find questions','find','primary')} ${button('Clear','clear')}</section><div class="row chips">${topics.map((t,j)=>button(t,'filter '+j,t===topic?'selected':'')).join('')}</div><section><p>${matches.length} matches · Page ${offset/20+1} of ${Math.ceil(matches.length/20)||1}</p>${matches.slice(offset,offset+20).map(x=>`<div class="problem"><b>${esc(x.title)}</b><small>${x.topic}</small><small>${x.level}</small>${button('Open →','open '+x.id)}</div>`).join('')}${offset?button('Previous','page -20'):''} ${offset+20<matches.length?button('Next','page 20'):''}</section>`
+$('#dsaRole').onchange=e=>{role=e.target.selectedIndex;$('#path').innerHTML=levelPicker()}
 $('#query').value=query
 $('#query').onkeydown=e=>{if(e.key==='Enter')actions.find()}
 }
@@ -69,13 +130,21 @@ if($('#clock'))$('#clock').textContent=Math.floor(left/60)+':'+String(left%60).p
 function heading(){return `<div class="row spread"><b>${names[view]} · ${session.index+1} / ${session.items.length}</b><b id="clock"></b>${button('Finish','finish')}</div>`}
 function finish(){
 if(!session)return
-let {score,items,details}=session
+let {score,items,details,stage,feedback,lang}=session
+const summary=levelSummary(session)
 stop();session=null
-state.log.unshift({type:view,date:Date.now(),score,total:items.length,role,details:details.join('\n\n')})
+state.log.unshift({type:view,graded:view===2,stage,date:Date.now(),score,total:items.length,role,details:details.join('\n\n')})
 state.log.length=Math.min(200,state.log.length);save()
-page.innerHTML=`<section><h1>${score} / ${items.length} ${view===2?'answered':'points'}</h1>${button('Back to '+names[view],'go '+view,'primary')} ${button('History','go 6')}<pre>${esc(details.join('\n\n'))}</pre></section>`
+page.innerHTML=`<section><h1>${score} / ${items.length} ${view===2?'correct':'points'}</h1>${summary}${view===2&&feedback?'<p>'+esc(feedback)+'</p>':''}${button('Back to '+names[view],'go '+view,'primary')} ${button('History','go 6')}<pre>${esc(details.join('\n\n'))}</pre></section>`
+scrollTo(0,0)
+if(view===2&&feedback&&details.length===10&&window.speechSynthesis){
+  const last=new SpeechSynthesisUtterance(feedback)
+  last.lang=lang==='Hindi'?'hi-IN':'en-IN'
+  speechSynthesis.speak(last)
+}
 }
 function next(){
+if(view===3||view===5)return jump((session.index+1)%session.items.length)
 if(++session.index>=session.items.length)return finish()
 view===4?quiz():problem()
 }
@@ -84,7 +153,7 @@ let [term,meaning]=session.items[session.index]
 session.options=shuffle([term,...shuffle(concepts[role].map(c=>c[0]).filter(t=>t!==term)).slice(0,3)])
 page.innerHTML=heading()+`<section><h2>Which concept ${meaning}?</h2><div class="grid">${session.options.map((x,j)=>button(x,'answer '+j)).join('')}</div><div id="result"></div></section>`
 }
-const languages=['JavaScript','Python','Java','C','C++'],ids=[63,71,62,50,54]
+const languages=['JavaScript','Python','Java','C','C++']
 const starters=[`const [n,...a]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number)
 console.log(0)`,`n=int(input())
 a=list(map(int,input().split()))
@@ -111,55 +180,157 @@ int main(){
 }`]
 let language=0
 function problem(){
-let s=session,x=s.items[s.index]
-s.drafts=[...starters];s.assisted=s.passed=false
-page.innerHTML=heading()+`<section><small>${x.topic} · ${x.level}</small><h2>${x.title}</h2><p>${x.task}</p>Read N (1–16), then N space-separated integers (0–300). Print one integer.<pre>Input\n${x.cases[2][0]}\nOutput\n${x.cases[2][1]}</pre>${select('language','Language',languages,language)}<textarea aria-label="Code" rows="10" spellcheck="false" id="code"></textarea><p>Run sends your code and test inputs to Judge0 CE. Do not include secrets.</p>${button('Run Code','run','primary')} ${button('Submit','submit')} ${button('Reveal approach','hint')} ${button('Skip','next')}<p id="hint"></p><pre id="result" aria-live="polite"></pre></section>`
-$('#code').value=s.drafts[language]
-invalidate()
-$('#code').oninput=invalidate
-$('#language').onchange=e=>{invalidate();s.drafts[language]=$('#code').value;language=e.target.selectedIndex;$('#code').value=s.drafts[language]}
+  const s=session, i=s.index, x=s.items[i]
+  s.attempts??={}
+  const draft=s.attempts[i]??={sources:[...starters],assisted:false,done:false}
+  s.assisted=draft.assisted
+  s.passed=false
+  const nav=s.items.length>1?`<section class="picker"><div class="row spread"><b>Questions · ${s.score} / ${s.items.length} solved</b><small>${s.stage?'Level '+s.stage:'Practice'} · ${roles[role]}</small></div>
+    <div class="slots">${s.items.map((_,j)=>button((s.attempts[j]?.done?'✓ ':'')+(j+1),'jump '+j,j===i?'selected':'')).join('')}</div></section>`:''
+  page.innerHTML=heading()+nav+`<section><small>${x.context?esc(x.context)+' · ':''}${x.topic} · ${x.level}</small>
+    <h2>${x.title}</h2><p>${x.task}</p>Read N (1–16), then N space-separated integers (0–300). Print one integer.
+    <pre>Input\n${x.cases[2][0]}\nOutput\n${x.cases[2][1]}</pre>
+    ${select('language','Language',languages,language)}
+    <div class="editor"><pre id="lines" aria-hidden="true"></pre><textarea aria-label="Code" rows="11" wrap="off" spellcheck="false" autocapitalize="off" id="code"></textarea></div>
+    <small id="runner"></small>
+    <div class="row">${button('Run Code','run','primary')} ${button('Submit','submit')} ${button('Reveal approach','hint')} ${s.items.length>1?button('Skip','next'):''}</div>
+    <p id="hint"></p><pre id="result" aria-live="polite"></pre>
+    <button id="locate" data-do="locate" hidden></button></section>`
+  const code=$('#code')
+  function editor(){
+    code.value=draft.sources[language]
+    $('#runner').textContent=language===0?'JavaScript runs locally in an isolated worker. Use console.log for output.':'Run shares source and input with Judge0 and, if unavailable, Wandbox. Do not include secrets.'
+    invalidate()
+  }
+  editor()
+  code.oninput=()=>{draft.sources[language]=code.value;invalidate()}
+  code.onscroll=()=>{$('#lines').scrollTop=code.scrollTop}
+  $('#language').onchange=e=>{draft.sources[language]=code.value;language=e.target.selectedIndex;editor()}
+  if(s.assisted)$('#hint').innerHTML=esc('Assisted · '+x.hint)+' '+button('Start fresh attempt','retry')
+}
+function jump(index){
+  if(session.running||!session.items[index])return
+  session.index=index
+  problem()
+  scrollTo(0,0)
 }
 function invalidate(){
-session.passed=false
-$('[data-do="submit"]').disabled=true
-$('#result').textContent='Run 3 samples before submitting for 2 additional tests.'
+  session.passed=false
+  session.line=0
+  $('#locate').hidden=true
+  $('#lines').textContent=$('#code').value.split('\n').map((_,i)=>i+1).join('\n')
+  $('[data-do="submit"]').disabled=true
+  $('#result').textContent=session.attempts[session.index].done?'Already solved. You can still run code here.':'Run 3 samples before submitting for 2 additional tests.'
+}
+function locate(){
+  const code=$('#code'), lines=code.value.split('\n'), n=session.line
+  if(!n||n>lines.length)return
+  const start=lines.slice(0,n-1).reduce((total,x)=>total+x.length+1,0)
+  code.focus()
+  code.setSelectionRange(start,start+lines[n-1].length)
+  code.scrollTop=Math.max(0,(n-4)*parseFloat(getComputedStyle(code).lineHeight))
 }
 async function run(submit=false){
-if(submit&&!session.passed)return
-invalidate()
-let s=session,x=s.items[s.index],code=$('#code').value,l=language,out=$('#result')
-let controls=page.querySelectorAll('section button,select,textarea')
-controls.forEach(b=>b.disabled=true)
-out.textContent=submit?'Checking submission…':'Running…'
-try{
-for(let [i,[stdin,expected]] of (submit?x.cases.slice(3):x.cases.slice(0,3)).entries()){
-let res=await fetch('https://ce.judge0.com/submissions?wait=true',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source_code:code,language_id:ids[l],stdin}),signal:AbortSignal.timeout(18000)})
-if(s!==session)return
-if(!res.ok)throw Error()
-let r=await res.json()
-if(!r.status||r.status.id<3)throw Error()
-if(r.status.id!==3||r.stdout?.trim()!==expected){
-out.textContent+=`\nInput: ${stdin}\nExpected: ${expected}\nReceived: ${r.compile_output||r.stderr||r.stdout||r.status.description}`
-return
+  const s=session, draft=s.attempts[s.index]
+  if(s.running||submit&&(!s.passed||draft.done))return
+  const x=s.items[s.index],code=$('#code').value,l=language,out=$('#result')
+  if(!code.trim()){out.textContent='Enter your code first.';return}
+  invalidate()
+  s.running=true
+  const controls=page.querySelectorAll('section button,select,textarea')
+  controls.forEach(b=>b.disabled=true)
+  const cases=submit?x.cases.slice(3):x.cases.slice(0,3)
+  let passed=0
+  out.textContent=submit?'Checking submission…':'Running samples…'
+  try{
+    for(const [i,[input,expected]] of cases.entries()){
+      const r=await evaluateCase(code,input,l)
+      if(session!==s||s.closed)return
+      if(r.error){
+        const line=r.line>0&&r.line<=code.split('\n').length?r.line:0
+        out.textContent+=`\n✗ Case ${i+1}${line?' · Line '+line:''}\n${r.error}`
+        if(line){
+          s.line=line
+          $('#locate').hidden=false
+          $('#locate').textContent='Go to line '+line
+        }
+        return
+      }
+      const actual=r.output.trim(),ok=actual===expected
+      if(ok)passed++
+      out.textContent+=`\n${ok?'✓':'✗'} Case ${i+1} · Expected: ${expected} · Actual: ${actual||'(no output)'}${ok?'':'\nInput: '+input.replace('\n',' | ')}`
+    }
+    if(s.end&&Date.now()>=s.end)return finish()
+    out.textContent+='\n'+passed+'/'+cases.length+' passed.'
+    if(passed<cases.length){
+      out.textContent+=' Output mismatch. Compare the failing input against the task. No exact source line was reported.'
+      return
+    }
+    if(draft.done)return
+    if(!submit){s.passed=true;out.textContent+=' Ready to submit.';return}
+    if(s.stage&&draft.assisted){
+      out.textContent+=' Assisted practice. Retry this question independently to earn the point.'
+      $('#hint').innerHTML=button('Start fresh attempt','retry')
+      return
+    }
+    draft.done=true
+    s.score+=Number(!draft.assisted)
+    s.details.push(x.title+' · '+languages[l]+(draft.assisted?' · assisted':' · passed'))
+    if(s.stage)rememberSolved(s)
+    s.running=false
+    const pending=s.items.findIndex((_,j)=>!s.attempts[j]?.done)
+    if(pending<0)return finish()
+    jump(pending)
+  }catch(e){
+    out.textContent+='\n'+(e.message?.startsWith('Compiler')?e.message:'Runner unavailable. Check the connection and retry.')+' Your code was not graded.'
+  }finally{
+    s.running=false
+    controls.forEach(b=>b.disabled=b.dataset.do==='submit'&&!s.passed)
+  }
 }
-out.textContent+='\n✓ Test '+(i+1)+' · Expected '+expected+' · Actual '+r.stdout.trim()
+const interviewLength=10
+const scenarios=[
+ ['a new project','एक नए प्रोजेक्ट'],['a busy production service','एक व्यस्त प्रोडक्शन सेवा'],['a small team','एक छोटी टीम'],['a mobile product','एक मोबाइल उत्पाद'],['an online store','एक ऑनलाइन स्टोर'],
+ ['a slow system','एक धीमे सिस्टम'],['a customer support incident','एक सपोर्ट घटना'],['a migration','एक माइग्रेशन'],['a product launch','एक उत्पाद लॉन्च'],['a reliability review','एक विश्वसनीयता समीक्षा']
+]
+function questionFor(card,stage,lang,difficulty,index){
+  const [topic,meaning]=card
+  const hindi=lang==='Hindi'
+  const tier=Math.floor((stage-1)/10)
+  const context=scenarios[(stage-1)%10][hindi?1:0]
+  const identify=index<Math.max(0,6-tier-difficulty)
+  const tasks=hindi?
+    ['एक उदाहरण दीजिए','बताइए कि इसे कब चुनेंगे','इसकी एक सीमा और उपाय बताइए','दूसरे विकल्प से इसकी तुलना कीजिए','बताइए कि विफलता की जाँच और परिणाम का मापन कैसे करेंगे']:
+    ['Give a concrete example','Explain when you would choose it','Describe one limitation and a mitigation','Compare it with an alternative','Explain how to investigate failure and measure the result']
+  const goal=tasks[tier]
+  const extra=difficulty===2?(hindi?' अपने निर्णय के लिए प्रमाण भी दें।':' Justify your decision with evidence.'):''
+  if(identify)return hindi?`${context} में कौन सा तकनीकी शब्द इस विवरण के लिए सही है? “${meaning}”`:`In ${context}, which concept ${meaning}?`
+  return hindi?`${topic} क्या है? ${context} के संदर्भ में ${goal}।${extra}`:`How does ${topic} work? ${goal} for ${context}.${extra}`
 }
-if(s.end&&Date.now()>=s.end)return finish()
-if(!submit){s.passed=true;out.textContent+="\n3/3 passed. Ready to submit.";return}
-s.score+=Number(!s.assisted)
-s.details.push(x.title+' · '+languages[l]+(s.assisted?' · assisted':' · passed'))
-next()
-} catch{out.textContent='Judge0 unavailable or rate limited. Retry later. No points awarded.'}
-finally{controls.forEach(b=>b.disabled=b.dataset.do==='submit'&&!s.passed)}
+const normalize=text=>text.toLowerCase().replace(/[^\p{L}\p{M}\d ]/gu,' ').replace(/\s+/g,' ').trim()
+function localVerdict(card,question,answer,hindi){
+  const [term,meaning]=card
+  const a=normalize(answer),t=normalize(term)
+  const unknown=/\b(pata nahi|pata nhi|pta nhi|don t know|no idea|not sure|dont know)|पता नहीं|नहीं मालूम/.test(a)
+  const identify=question.includes('which concept')||question.includes('तकनीकी शब्द')
+  const tokens=x=>normalize(x).split(' ').filter(w=>w.length>2&&!/^(the|and|for|its|with|from|into|that|using|each|one|when|are|this|can|how|does|what)$/.test(w)).map(w=>w.replace(/(ing|es|s)$/,''))
+  const keywords=[...new Set(tokens(meaning))]
+  const words=tokens(a.replace(/क्रमबद्ध|सॉर्टेड|sorted array/g,'sorted').replace(/आध[ाे]|half|divide by two/g,'halves').replace(/खोज|सर्च/g,'search').replace(/सबसे पुरान[ाे]/g,'oldest').replace(/पहले आया पहले गया|first in first out/g,'fifo queue removes oldest item first').replace(/last in first out|lifo/g,'stack removes newest item first').replace(/दोहराए गए|repeated/g,'duplicate').replace(/संग्रहित|स्टोर/g,'stores').replace(/value pairs/g,'values'))
+  const hits=keywords.filter(k=>words.includes(k)).length
+  const negative=/\b(not|never|wrong|isn t|doesn t)\b|नहीं/.test(a)&&!a.includes(normalize(meaning))
+  const named=(' '+a+' ').includes(' '+t+' ')||a.replaceAll(' ','')===t.replaceAll(' ','')
+  const ok=!unknown&&!negative&&(identify?named||a===t.split(' ')[0]&&t==='fifo queue':hits>=Math.min(keywords.length,Math.max(2,Math.ceil(keywords.length*.55))))
+  const prompt=hindi?(ok?'सही दिशा में हैं।':unknown?'कोई बात नहीं। सही जवाब सुनिए।':'मुख्य बात जाँचें।'):(ok?'Good, you got the core idea.':unknown?'Let’s review this one.':'I couldn’t verify that answer. The key point is')
+  return {ok,feedback:`${prompt} ${term} ${meaning}.`}
 }
-const interviewLength = 10
 function room(){
-  const lang=$('#lang').value, level=$('#level').selectedIndex, hindi=lang==='Hindi'
+  const lang=$('#lang').value,level=$('#level').selectedIndex,hindi=lang==='Hindi'
+  const stage=selectedLevel()
+  if(!stage)return
   const cards=shuffle(concepts[role]).slice(0,interviewLength)
-  const questions=cards.map(([topic])=>hindi?
-    [`${topic} क्या है? एक उदाहरण दीजिए।`,`आप ${topic} का उपयोग कब करेंगे? उदाहरण के साथ समझाइए।`,`${topic} के उपयोग में क्या सीमाएँ हैं और आप इन्हें कैसे संभालेंगे?`][level]:
-    [`What is ${topic}? Give an example.`,`When would you use ${topic}? Walk me through a practical example.`,`What trade-offs and failure cases would you consider when working with ${topic}?`][level])
+  const questions=cards.map((card,i)=>questionFor(card,stage,lang,level,i))
   begin(questions)
+  session.stage=stage
   Object.assign(session,{
     cards,lang,level:$('#level').value,locale:hindi?'hi-IN':'en-IN',
     auto:$('#hands').checked,cloud:$('#ai').checked,enhanced:$('#voice').checked,
@@ -222,7 +393,7 @@ async function camera(){
 function enterRoom(){
   const s=session
   page.innerHTML=`<div class="studio">
-    <section class="row spread strip"><b>${roles[role]} / ${s.level} / ${s.lang}</b><strong>● Session active</strong></section>
+    <section class="row spread strip"><b>${roles[role]} / ${s.level} / ${s.lang} / Level ${s.stage}</b><strong>● Session active</strong></section>
     <div class="booth">
       <figure><img id="asha" src="asha.webp" alt="Asha, your virtual interviewer in an office">
         <b>Virtual interviewer</b><figcaption>Asha · Simulated motion · No live lip-sync</figcaption>
@@ -232,7 +403,7 @@ function enterRoom(){
         <h2 id="counter"></h2><div id="steps" aria-hidden="true"></div>
         <div class="row spread"><b id="turn" role="status"></b>
           <span id="wave" aria-hidden="true">${'<i></i>'.repeat(18)}</span></div>
-        <h3 id="prompt" aria-live="polite"></h3>${button('Repeat question','speak')}
+        <div id="reaction" role="status"></div><h3 id="prompt" aria-live="polite"></h3>${button('Repeat question','speak')}
         <strong>Your camera</strong>
         <div class="preview"><video id="preview" muted autoplay playsinline hidden></video><span id="placeholder"></span></div>
       </section>
@@ -270,11 +441,13 @@ function showQuestion(){
   $('#response').value=''
   $('#transcript').textContent=s.details.join('\n\n')
   $('#transcript').scrollTop=$('#transcript').scrollHeight
-  $('#guidance').textContent=s.feedback||''
+  $('#guidance').textContent=''
+  $('#reaction').textContent=s.feedback||''
+  $('#reaction').dataset.verdict=s.correct?'pass':'review'
   $('[data-do="send"]').textContent=s.index===s.items.length-1?'Complete interview':'Submit answer'
   updateMode()
   scrollTo(0,0)
-  speak()
+  speak(true)
 }
 function updateMode(){
   $('[data-do="auto"]').textContent=session.auto?'Pause auto':'Start auto'
@@ -300,11 +473,11 @@ function silence(){
   pause()
   window.speechSynthesis?.cancel()
 }
-function speak(){
+function speak(withReaction=false){
   silence()
   const s=session,id=epoch
   if(!window.speechSynthesis)return setTurn('Read the question below')
-  const u=new SpeechSynthesisUtterance(s.items[s.index])
+  const u=new SpeechSynthesisUtterance((withReaction&&s.feedback?s.feedback+' ':'')+s.items[s.index])
   u.lang=s.locale
   const voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith(s.locale.slice(0,2)))
   const preferred=voices.filter(v=>/female|zira|heera|samantha|neerja|aditi|veena|hazel|karen/i.test(v.name))
@@ -380,27 +553,33 @@ async function coach(task){
   silence()
   const question=s.items[s.index]
   const [topic,meaning]=s.cards[s.index]
-  let tip=task==='interview'?
-    (answer.split(/\s+/).length<15?'Add a concrete example and explain your decision.':'Quantify the outcome and discuss limitations.'):
-    `Practice note · ${topic} ${meaning}. Describe a real use case and one limitation.`
+  const hindi=s.lang==='Hindi'
+  let verdict=localVerdict([topic,meaning],question,answer,hindi)
+  let tip=task==='interview'?verdict.feedback:`Practice note · ${topic} ${meaning}. Describe a use case and one limitation.`
   if(s.cloud){
     setBusy(true)
     try{
       const res=await fetch('/api/assist',{method:'POST',headers:{'Content-Type':'application/json','X-CareerHub':'1'},
-        body:JSON.stringify({task,language:s.lang,consent:true,freeOnly:true,text:[roles[role],s.level,question,answer].join('\n')}),
+        body:JSON.stringify({task:task==='interview'?'assess':task,language:s.lang,consent:true,freeOnly:true,
+          text:JSON.stringify({role:roles[role],difficulty:s.level,stage:s.stage,question,reference:topic+' '+meaning,answer})}),
         signal:AbortSignal.timeout(20000)})
       if(!res.ok)throw Error()
       const {reply,provider}=await res.json()
       if(!reply?.trim())throw Error()
-      tip=reply
+      if(task==='interview'){
+        const result=JSON.parse(reply.slice(reply.indexOf('{'),reply.lastIndexOf('}')+1))
+        if(typeof result.correct!=='boolean'||typeof result.feedback!=='string'||!result.feedback.trim())throw Error()
+        verdict.ok=result.correct
+        tip=result.feedback.slice(0,420)
+        const follow=typeof result.followup==='string'?result.followup.trim():''
+        if(follow&&follow.length<=240&&s.index%3===0&&s.index+1<s.items.length&&!s.items.includes(follow)){
+          s.items[s.index+1]=follow
+          s.cards[s.index+1]=s.cards[s.index]
+        }
+      }else tip=reply
       s.coach='AI feedback · '+provider
-      const follow=reply.match(/[^.!?।\n]+[?]/g)?.at(-1)?.trim()
-      if(task==='interview'&&follow&&s.index+1<s.items.length&&!s.items.includes(follow)){
-        s.items[s.index+1]=follow
-        s.cards[s.index+1]=s.cards[s.index]
-      }
     }catch{
-      s.coach='AI unavailable · Local guidance'
+      s.coach='AI unavailable · Local concept check'
     }
     if(s!==session||s.closed)return
     setBusy(false)
@@ -414,9 +593,11 @@ async function coach(task){
     if(task==='clarify')$('#response').value=''
     return
   }
-  s.feedback=tip
-  s.score++
-  advance(answer+'\n'+tip)
+  s.correct=verdict.ok
+  const label=hindi?(s.correct?'सही जवाब।':'इस जवाब पर दोबारा ध्यान दें।'):(s.correct?'Correct.':'Needs review.')
+  s.feedback=label+' '+tip
+  if(s.correct)s.score++
+  advance(answer+'\n'+s.feedback)
 }
 function advance(detail){
   silence()
@@ -434,7 +615,7 @@ function skip(){
 const actions={
 go,theme(){window.careerTheme.set(window.careerTheme.get()==='dark'?'light':'dark')},
 save(){if(!$('#goal').reportValidity())return;state.name=$('#name').value.trim()||'there';state.goal=+$('#goal').value||4;role=state.role=$('#target').selectedIndex;save();go(0)},
-role(i){role=i;document.querySelectorAll('.role').forEach((b,j)=>b.classList.toggle('selected',j===i))},
+role(i){role=i;if(view!==4)$('#path').innerHTML=levelPicker();document.querySelectorAll('.role').forEach((b,j)=>b.classList.toggle('selected',j===i))},
 find(){query=$('#query').value.trim();offset=0;catalog()},
 clear(){query='';topic='All';offset=0;catalog()},
 filter(i){topic=topics[i];actions.find()},
@@ -442,13 +623,16 @@ page(n){offset+=n;catalog();scrollTo(0,0)},
 open(i){begin([bank[i]]);problem();scrollTo(0,0)},
 start(){
 if(view===4){begin(shuffle(concepts[role]).slice(0,8),15);quiz()}
-else{
-let focus=[['Arrays','DP','Stacks'],['APIs','Data','Hash maps'],['Strings','APIs','Arrays'],['Search','Intervals','Arrays'],['Matrices','Data','Sorting'],['Networking','Bit manipulation','APIs']][role]
-let pool=shuffle(bank.filter(x=>focus.includes(x.topic)))
-begin(pool.slice(0,+$('#count').value),+$('#minutes').value);problem()
-}
+else startCoding()
 scrollTo(0,0)
 },
+retry(){
+  if(!session.running&&confirm('Clear this question’s drafts in all languages to retry independently?')){
+    delete session.attempts[session.index]
+    problem()
+  }
+},
+jump,locate,practice(){startCoding(true)},
 answer(i){
 let s=session,[term,meaning]=s.items[s.index],picked=s.options[i],ok=term===picked
 s.score+=Number(ok)
@@ -456,7 +640,7 @@ s.details.push(picked+' → '+term+' '+meaning)
 page.querySelectorAll('.grid button').forEach(b=>b.disabled=true)
 $('#result').innerHTML=`<p>${ok?'Correct':'Incorrect'} · ${term} ${meaning}.</p>${button('Continue','next','primary')}`
 },
-hint(){session.assisted=true;$('#hint').textContent='Assisted · '+session.items[session.index].hint},
+hint(){session.attempts[session.index].assisted=session.assisted=true;$('#hint').innerHTML=esc('Assisted · '+session.items[session.index].hint)+(session.stage?' '+button('Start fresh attempt','retry'):'')},
 run:()=>run(),submit:()=>run(true),next,finish,room,devices,speak,listen,send,
 camera,auto,skip,
 endSpeech(){recognizer?.stop()},

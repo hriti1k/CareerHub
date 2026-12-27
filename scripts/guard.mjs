@@ -4,7 +4,7 @@ import { headers, policy } from '../server/service.mjs'
 import { safeURL } from '../src/core.mjs'
 import assert from 'node:assert/strict'
 const allowed = [
-  'round-one.html', 'round.js', 'round.css', 'bank.js', 'asha.webp', 'asha-speaking.webp',
+  'engine.js', 'round-one.html', 'round.js', 'round.css', 'bank.js', 'asha.webp', 'asha-speaking.webp',
   'theme.js',
   'app.css',
   'app.js',

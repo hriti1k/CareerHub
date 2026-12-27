@@ -23,15 +23,15 @@ test('Run, edit, switch, submit, timed quiz, typed interview and device cleanup'
  const ctx=vm.createContext({...data,localStorage:{},window:{addEventListener(){}},
   navigator:{mediaDevices:{getUserMedia:async()=>({getAudioTracks:()=>[],getVideoTracks:()=>[],getTracks:()=>[{stop(){stopped++}}]})}},
   scrollTo(){},document:{body:{classList:{toggle(){}}},querySelector:el,addEventListener(){}},setInterval:()=>1,clearInterval,AbortSignal,
-  fetch:async(_,options)=>{
+  evaluateCase:async(source_code,stdin)=>{
    requests++
-   const {stdin,source_code}=JSON.parse(options.body)
+
    const count=stdin.split(/\s/).slice(1).filter(x=>+x>1).length
-   return {ok:true,json:async()=>({status:{id:3},stdout:String(source_code==='valid'&&!failExtra?count:99)})}
+   return {output:String(source_code==='valid'&&!failExtra?count:99)}
   }})
  ctx.document.documentElement={dataset:{}}
  vm.runInContext(fs.readFileSync('public/theme.js','utf8'),ctx)
- vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*\n/,''),ctx)
+ vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*$/gm,''),ctx)
  const a=vm.runInContext('actions',ctx)
  a.go(5);a.open(0)
  assert.ok(submit.disabled)
@@ -54,7 +54,7 @@ test('Run, edit, switch, submit, timed quiz, typed interview and device cleanup'
  a.go(2);a.room();await a.devices()
  for(let i=0;i<10;i++){
   assert.equal(el('#counter').textContent,'Question '+String(i+1).padStart(2,'0')+' / 10')
-  el('#response').value='Example'
+  el('#response').value=vm.runInContext('session.cards[session.index].join(" ")',ctx)
   await a.send()
  }
  const result=JSON.parse(ctx.localStorage.roundOne).log[0]
@@ -76,18 +76,18 @@ function interviewHarness(){
    stop(){current=null;this.onend?.()}
    abort(){current=null}
  }
- const speechSynthesis={cancel(){},getVoices(){return []},speak(u){utterance=u;u.onstart()}}
+ const speechSynthesis={cancel(){},getVoices(){return []},speak(u){utterance=u;u.onstart?.()}}
  const ctx=vm.createContext({...data,localStorage:{},window:{addEventListener(){},SpeechRecognition:Recognition,speechSynthesis},
   speechSynthesis,SpeechSynthesisUtterance:class{constructor(text){this.text=text}},
   navigator:{mediaDevices:{getUserMedia:async()=>({getAudioTracks:()=>[],getVideoTracks:()=>[],getTracks:()=>[{stop(){stops++}}]})}},
   scrollTo(){},document:{body:{classList:{toggle(){}}},querySelector:el,addEventListener(){}},
-  clearInterval,AbortSignal,fetch:async(_,opts)=>({ok:true,json:async()=>({
-    reply:JSON.parse(opts.body).task==='interview'?'Good example. What changes under load?':'Consider the size of your input.',
+  setInterval:()=>1,clearInterval,AbortSignal,fetch:async(_,opts)=>({ok:true,json:async()=>({
+    reply:JSON.parse(opts.body).task==='assess'?JSON.stringify({correct:true,feedback:'Good example.',followup:'What changes under load?'}):'Consider the size of your input.',
     provider:'Test'
   })})})
  ctx.document.documentElement={dataset:{}}
  vm.runInContext(fs.readFileSync('public/theme.js','utf8'),ctx)
- vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*\n/,''),ctx)
+ vm.runInContext(fs.readFileSync('public/round.js','utf8').replace(/^import .*$/gm,''),ctx)
  const a=vm.runInContext('actions',ctx)
  return {ctx,a,el,get session(){return vm.runInContext('session',ctx)},
   get utterance(){return utterance},get current(){return current},get stops(){return stops}}
@@ -127,7 +127,7 @@ test('Suggestions, clarifications and repeats preserve position, skips receive n
  el('#response').value='My answer'
  await a.send()
  assert.equal(h.session.index,1)
- assert.equal(h.utterance.text,'What changes under load?')
+ assert.match(h.utterance.text,/Good example.*What changes under load/)
  assert.equal(h.session.items.length,10)
  for(let i=0;i<9;i++)a.skip()
  const result=JSON.parse(h.ctx.localStorage.roundOne).log[0]
@@ -152,7 +152,7 @@ test('Permission denial, camera restart, hands-free speech and late callbacks',a
  const result=Object.assign([{transcript:'My spoken answer'}],{isFinal:true})
  h.current.onresult({resultIndex:0,results:[result]})
  h.current.onend()
- assert.equal(h.session.score,1)
+ assert.equal(h.session.score,0)
  assert.equal(h.session.index,1)
  await a.camera()
  assert.equal(h.stops,1)
@@ -237,4 +237,107 @@ test('Theme changes leave an active interview and its answer intact',()=>{
  assert.equal(h.session,current)
  assert.equal(h.el('#response').value,'Draft response')
  assert.equal(h.session.index,0)
+})
+
+import {workerSource,diagnosticLine} from '../public/engine.js'
+import {compile} from '../server/compiler.mjs'
+test('18 role tracks each contain 100 levels with 10 distinct problems and five test cases',()=>{
+ assert.equal(data.roles.length,18)
+ for(let role=0;role<data.roles.length;role++){
+  assert.equal(data.concepts[role].length,10)
+  const ids=new Set()
+  for(let stage=1;stage<=100;stage++){
+   const set=data.codingSet(role,stage)
+   assert.equal(set.length,10)
+   for(const p of set){
+    assert.equal(p.level,stage<=40?'Easy':stage<=80?'Medium':'Hard')
+    assert.equal(p.cases.length,5)
+    for(const [,value] of p.cases)assert.match(value,/^-?\d+$/)
+    ids.add(p.id)
+   }
+  }
+  assert.equal(ids.size,1000)
+ }
+})
+test('Local JS source reads stdin correctly and reports source line offset. Compiler formats parse',()=>{
+ const source="const [n,...a]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number)\nconsole.log(a.filter(x=>x>1).length)"
+ for(const [input,expected] of data.bank[0].cases){
+  let actual
+  vm.runInNewContext(workerSource(source,input),{postMessage:x=>actual=x})
+  assert.equal(actual,expected)
+ }
+ assert.throws(()=>vm.runInNewContext(workerSource('const x=0\nmissingVar()','')),e=>e.stack.includes('evalmachine.<anonymous>:3'))
+ for(const s of ['Main.java:8: error','File "script.py", line 8','main.cpp:8:9: error','prog.c:8:12'])assert.equal(diagnosticLine(s),8)
+ assert.equal(diagnosticLine('Wrong answer'),0)
+})
+test('Program service validates input and falls back to Wandbox on a Judge0 outage',async()=>{
+ const original=global.fetch
+ try{
+  let calls=0
+  global.fetch=async url=>{
+   calls++
+   if(url.includes('judge0'))return {ok:false}
+   return {ok:true,json:async()=>url.endsWith('list.json')?[{name:'cpython-3.12.0'}]:{status:'0',program_output:'2'}}
+  }
+  const program={language:1,input:'1\n1',code:'print(2)'}
+  await assert.rejects(compile({...program,language:10}))
+  assert.equal(calls,0)
+  assert.deepEqual(await compile(program),{output:'2',service:'Wandbox'})
+  assert.equal(calls,3)
+ }finally{global.fetch=original}
+})
+test('Role-specific interview locks reject unanswered attempts, unlock at 7 and stop at 50',async()=>{
+ const h=interviewHarness()
+ const stage=h.el('#stage')
+ h.a.go(2)
+ stage.value='2';h.a.room();assert.equal(h.session,null)
+ stage.value='1'
+ for(const desired of [0,6,7]){
+  h.a.room();h.a.type()
+  for(let i=0;i<10;i++){
+   h.el('#response').value=i<desired?h.session.cards[i].join(' '):'pata nahi'
+   await h.a.send()
+  }
+  assert.equal(JSON.parse(h.ctx.localStorage.roundOne).log[0].score,desired)
+  assert.equal(vm.runInContext('track().cleared',h.ctx),desired===7?1:0)
+ }
+ vm.runInContext('role=6',h.ctx)
+ assert.equal(vm.runInContext('track().cleared',h.ctx),0)
+ vm.runInContext('track().cleared=49',h.ctx)
+ stage.value='50'
+ h.a.room();h.a.type()
+ for(let i=0;i<10;i++){h.el('#response').value=h.session.cards[i].join(' ');await h.a.send()}
+ assert.equal(vm.runInContext('nextLevel()',h.ctx),50)
+ assert.equal(vm.runInContext('track().cleared',h.ctx),50)
+})
+test('Coding drafts, errors, assistance, resume, ten submissions and independent DSA progress',async()=>{
+ const h=interviewHarness(),{a,el}=h
+ a.go(3);el('#minutes').value='40';el('#stage').value='1'
+ a.start()
+ h.ctx.evaluateCase=async()=>({output:'-99'})
+ await a.run()
+ assert.match(el('#result').textContent,/Case 3/)
+ assert.equal(h.session.passed,false)
+ h.ctx.evaluateCase=async()=>({error:'ReferenceError',line:2})
+ await a.run();assert.equal(h.session.line,2)
+ el('#code').value='draft';el('#code').oninput()
+ a.jump(3);a.jump(0)
+ assert.equal(el('#code').value,'draft')
+ h.ctx.evaluateCase=async(_,input)=>({output:h.session.items[h.session.index].cases.find(c=>c[0]===input)[1]})
+ a.hint()
+ await a.run();await a.submit()
+ assert.equal(h.session.score,0)
+ h.ctx.confirm=()=>true
+ a.retry()
+ for(let i=0;i<10;i++){
+  await a.run();await a.submit()
+  if(i===3){
+   a.finish();a.go(3);a.start()
+   assert.equal(h.session.score,4)
+   assert.equal(h.session.index,4)
+  }
+ }
+ assert.equal(vm.runInContext('nextLevel()',h.ctx),2)
+ a.go(5)
+ assert.equal(vm.runInContext('nextLevel()',h.ctx),1)
 })
