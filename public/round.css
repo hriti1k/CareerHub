@@ -202,3 +202,8 @@ summary { cursor: pointer }
 
 .pattern-problem { grid-template-columns: 2fr 2fr auto; }
 @media(max-width:800px){ .pattern-problem { grid-template-columns: minmax(0,1fr) auto; } }
+
+.quiz-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quiz-options button { text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+.quiz-options button.selected:disabled { opacity: 1; }
+@media(max-width:700px) { .quiz-options { grid-template-columns: 1fr; } }

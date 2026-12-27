@@ -1,4 +1,4 @@
-import {bank,roles,skills,concepts,codingSet,interviewPatterns} from './bank.js'
+import {bank,roles,skills,concepts,codingSet,interviewPatterns,technicalQuizBank,technicalQuizTopics,technicalQuizModes,technicalQuizPool,selectTechnicalQuiz} from './bank.js'
 import {evaluateCase} from './engine.js'
 const $=s=>document.querySelector(s), page=$('article'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technical Quiz','DSA Practice','Interview History','Performance Analytics']
@@ -124,7 +124,7 @@ function levelSummary(s){
   }
   return `<h2>Level ${s.stage} · ${message}</h2>`
 }
-function scoreUnit(x){return x.type===2?(x.graded?'correct':'answered'):'points'}
+function scoreUnit(x){return x.type===2?(x.graded?'correct':'answered'):x.type===4?'correct':'points'}
 
 function historyRows(list){
 return list.map(x=>`<details><summary>${new Date(x.date).toLocaleDateString()} · ${names[x.type]} · ${roles[x.role]} · ${x.score}/${x.total} ${scoreUnit(x)} ${x.stage?'· Level '+x.stage:''}</summary><pre>${esc(x.details)}</pre></details>`).join('')||'No completed sessions yet.'
@@ -142,14 +142,15 @@ page.innerHTML+=`<p>Choose your role to get started.</p><div class="grid rolelis
 2:`<div class="grid">${select('lang','Interview language',['English','Hindi'])}${select('level','Difficulty',['Beginner','Intermediate','Advanced'],1)}</div><label><input type="checkbox" id="voice" checked> Prefer enhanced device voice when available</label><label><input type="checkbox" id="hands"> Hands-free answers · auto-submit after speech ends</label><label><input type="checkbox" id="ai"> Free AI coaching and follow-ups · share questions and answers with OpenRouter</label><p>${interviewLength} questions with Asha, a virtual interviewer with simulated motion. Camera preview stays local. Browser dictation may send audio to its speech service. You can also type.</p>${button('Enter interview room →','room','primary')}`,
 3:`${select('minutes','Duration in minutes',[40,50])}${button('Start timed round →','start','primary')}
 <details class="practice"><summary>Free practice · no level progress</summary>${select('count','Questions',[5,10,15],1)}${button('Start practice','practice')}</details>`,
-4:`<h2>Eight-question quiz</h2><p>15 minutes · automatic marking and explanations</p>${button('Start quiz →','start','primary')}`
+4:quizSetup()
 })[i]+'</section>'
+if(i===4)$('#quizTopic').onchange=updateQuizSetup
 }
 if(i===5)catalog()
 if(i===6)page.innerHTML+='<section>'+historyRows(state.log)+'</section>'
 if(i===7)for(let j of [2,3,4,5]){
 let rows=state.log.filter(x=>x.type===j&&(j!==2||x.graded)),sum=k=>rows.reduce((n,x)=>n+x[k],0)
-page.innerHTML+=`<section><b>${names[j]}</b><p>${rows.length} sessions · ${sum('score')} / ${sum('total')} ${j===2?'correct':'independent points'}</p><progress max="${sum('total')||1}" value="${sum('score')}"></progress></section>`
+page.innerHTML+=`<section><b>${names[j]}</b><p>${rows.length} sessions · ${sum('score')} / ${sum('total')} ${j===2||j===4?'correct':'independent points'}</p><progress max="${sum('total')||1}" value="${sum('score')}"></progress></section>`
 }
 }
 let topic='All',query='',offset=0,dsaMode=0,difficulty='All difficulties'
@@ -197,6 +198,7 @@ if($('#clock'))$('#clock').textContent=Math.floor(left/60)+':'+String(left%60).p
 function heading(){return `<div class="row spread"><b>${names[view]}${view===5&&session.stage?' · Level '+session.stage:''} · ${session.index+1} / ${session.items.length}</b><b id="clock"></b>${button('Finish','finish')}</div>`}
 function finish(){
 if(!session)return
+if(view===4)return finishQuiz()
 let {score,items,details,stage,feedback,lang}=session
 const summary=levelSummary(session)
 stop();session=null
@@ -212,13 +214,93 @@ if(view===2&&feedback&&details.length===10&&window.speechSynthesis){
 }
 function next(){
 if(view===3||view===5)return jump((session.index+1)%session.items.length)
+if(view===4&&!session.quizAnswers[session.index])return
 if(++session.index>=session.items.length)return finish()
 view===4?quiz():problem()
 }
+let quizTopic='Role mix',quizRetryItems=[]
+function quizSetup(){
+  return `<h2>Choose a quiz</h2><p>${technicalQuizBank.length} original questions across ${technicalQuizTopics.length-2} topics. Explanations are shown after each answer.</p>
+    ${select('quizTopic','Quiz topic',technicalQuizTopics,Math.max(0,technicalQuizTopics.indexOf(quizTopic)))}
+    <p id="quizPool" role="status">${quizPoolLabel()}</p>
+    <div class="grid">
+      <div><h3>Quick Quiz</h3><p>8 questions · 15 minutes</p>${button('Start Quick Quiz','quizQuick','primary')}</div>
+      <div><h3>Full Quiz</h3><p>20 questions · 30 minutes</p>${button('Start Full Quiz','quizFull','primary')}</div>
+    </div>`
+}
+function quizPoolLabel(){
+  const title=quizTopic==='Role mix'?roles[role]+' role mix':quizTopic
+  return `${title} · ${technicalQuizPool(roles[role],quizTopic).length} questions available`
+}
+function updateQuizSetup(){
+  const selected=$('#quizTopic').value
+  quizTopic=technicalQuizTopics.includes(selected)?selected:'Role mix'
+  $('#quizPool').textContent=quizPoolLabel()
+}
+function startTechnicalQuiz(mode){
+  if(view!==4||session)return
+  const config=technicalQuizModes[mode]
+  if(!config)return
+  const previous=Array.isArray(state.technicalQuizSeen)?state.technicalQuizSeen:[]
+  const poolTopic=mode==='retry'?quizTopic:($('#quizTopic').value||'Role mix')
+  const selected=mode==='retry'?[...quizRetryItems]:
+    selectTechnicalQuiz(roles[role],poolTopic,config.size,previous)
+  if(!selected.length)return
+  quizTopic=poolTopic
+  if(mode!=='retry'){
+    const ids=selected.map(q=>q.id)
+    const seen=new Set(ids)
+    state.technicalQuizSeen=[...previous.filter(id=>!seen.has(id)),...ids].filter(id=>typeof id==='string').slice(-technicalQuizBank.length)
+    save()
+  }
+  begin(selected,config.minutes)
+  session.quizMode=mode
+  session.quizAnswers=[]
+  session.optionOrders=selected.map(q=>shuffle(q.options.map((_,i)=>i)))
+  quiz()
+  scrollTo(0,0)
+}
 function quiz(){
-let [term,meaning]=session.items[session.index]
-session.options=shuffle([term,...shuffle(concepts[role].map(c=>c[0]).filter(t=>t!==term)).slice(0,3)])
-page.innerHTML=heading()+`<section><h2>Which concept ${meaning}?</h2><div class="grid">${session.options.map((x,j)=>button(x,'answer '+j)).join('')}</div><div id="result"></div></section>`
+  const s=session,q=s.items[s.index],order=s.optionOrders[s.index]
+  page.innerHTML=heading()+`<section><p><b>${technicalQuizModes[s.quizMode].name}</b> · ${esc(q.topic)}</p>
+    <h2>${esc(q.question)}</h2>
+    <div class="grid quiz-options">${order.map((i,j)=>button(esc(q.options[i]),'answer '+j)).join('')}</div><div id="result" role="status"></div></section>`
+  if(s.end){
+    const left=Math.max(0,Math.ceil((s.end-Date.now())/1000))
+    $('#clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')
+  }
+}
+function answerQuiz(i){
+  const s=session
+  if(view!==4||!s||Object.hasOwn(s.quizAnswers,s.index)||!Number.isInteger(i)||i<0||i>3)return
+  const q=s.items[s.index],picked=s.optionOrders[s.index][i],ok=picked===q.answer
+  s.quizAnswers[s.index]={picked,ok}
+  if(ok)s.score++
+  s.details.push(q.question+'\nYour answer: '+q.options[picked]+'\nCorrect: '+q.options[q.answer]+'\n'+q.explanation)
+  page.querySelectorAll('.quiz-options button').forEach((b,j)=>{
+    b.disabled=true
+    if(s.optionOrders[s.index][j]===q.answer)b.classList?.add('selected')
+  })
+  $('#result').innerHTML=`<p><b>${ok?'Correct':'Incorrect'}</b> · ${esc(q.options[q.answer])}</p><p>${esc(q.explanation)}</p>${button(s.index===s.items.length-1?'See results':'Continue','next','primary')}`
+}
+function finishQuiz(){
+  const s=session,answered=s.quizAnswers.filter(Boolean).length
+  const mistakes=s.items.filter((q,i)=>s.quizAnswers[i]&&!s.quizAnswers[i].ok)
+  quizRetryItems=mistakes
+  const title=technicalQuizModes[s.quizMode].name
+  const review=mistakes.map(q=>{
+    const choice=s.quizAnswers[s.items.indexOf(q)].picked
+    return `<details><summary>${esc(q.question)}</summary><p>Your answer: ${esc(q.options[choice])}</p><p><b>Correct: ${esc(q.options[q.answer])}</b></p><p>${esc(q.explanation)}</p></details>`
+  }).join('')
+  stop();session=null
+  state.log.unshift({type:4,stage:0,date:Date.now(),score:s.score,total:s.items.length,role,details:[title,...s.details].join('\n\n')})
+  state.log.length=Math.min(200,state.log.length);save()
+  page.innerHTML=`<section><p>${title}</p><h1>${s.score} / ${s.items.length} correct</h1>
+    <p>${answered} answered · ${s.items.length-answered} unanswered</p>
+    ${mistakes.length?button('Retry mistakes ('+mistakes.length+')','quizRetry','primary'):''}
+    ${button('Back to Technical Quiz','go 4','primary')} ${button('History','go 6')}
+    <h2>Mistake review</h2>${review||(answered?'<p>No mistakes among the questions you answered.</p>':'<p>No questions answered.</p>')}</section>`
+  scrollTo(0,0)
 }
 const languages=['JavaScript','Python','Java','C','C++']
 const starters=[`const [n,...a]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number)
@@ -694,7 +776,7 @@ function skip(){
 const actions={
 go,theme(){window.careerTheme.set(window.careerTheme.get()==='dark'?'light':'dark')},
 save(){if(!$('#goal').reportValidity())return;state.name=$('#name').value.trim()||'there';state.goal=+$('#goal').value||4;role=state.role=$('#target').selectedIndex;save();go(0)},
-role(i){role=i;if(view!==4)$('#path').innerHTML=levelPicker();document.querySelectorAll('.role').forEach((b,j)=>b.classList.toggle('selected',j===i))},
+role(i){role=i;if(view!==4)$('#path').innerHTML=levelPicker();else updateQuizSetup();document.querySelectorAll('.role').forEach((b,j)=>b.classList.toggle('selected',j===i))},
 find(){query=$('#query').value.trim();offset=0;catalog()},
 clear(){query='';topic='All';difficulty='All difficulties';offset=0;catalog()},
 dsaMode(i){if(view!==5||![0,1].includes(i))return;dsaMode=i;actions.clear()},
@@ -707,7 +789,7 @@ open(i){
   begin([item]);problem();scrollTo(0,0)
 },
 start(){
-if(view===4){begin(shuffle(concepts[role]).slice(0,8),15);quiz()}
+if(view===4)startTechnicalQuiz('quick')
 else startCoding()
 scrollTo(0,0)
 },
@@ -718,13 +800,10 @@ retry(){
   }
 },
 jump,locate,practice(){startCoding(true)},
-answer(i){
-let s=session,[term,meaning]=s.items[s.index],picked=s.options[i],ok=term===picked
-s.score+=Number(ok)
-s.details.push(picked+' → '+term+' '+meaning)
-page.querySelectorAll('.grid button').forEach(b=>b.disabled=true)
-$('#result').innerHTML=`<p>${ok?'Correct':'Incorrect'} · ${term} ${meaning}.</p>${button('Continue','next','primary')}`
-},
+quizQuick(){startTechnicalQuiz('quick')},
+quizFull(){startTechnicalQuiz('full')},
+quizRetry(){startTechnicalQuiz('retry')},
+answer:answerQuiz,
 hint(){session.attempts[session.index].assisted=session.assisted=true;$('#hint').innerHTML=esc('Assisted · '+session.items[session.index].hint)+(session.stage?' '+button('Start fresh attempt','retry'):'')},
 run:()=>run(),submit:()=>run(true),next,finish,room,devices,speak,listen,send,
 camera,auto,skip,

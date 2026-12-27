@@ -1,3 +1,4 @@
+export {technicalQuizBank,technicalQuizTopics,technicalQuizModes,technicalQuizPool,selectTechnicalQuiz} from './technical-quiz.js'
 import {treePatterns} from './interview-tree-patterns.js'
 import {graphPatterns} from './interview-graph-patterns.js'
 import {arrayPatterns} from './interview-array-patterns.js'
