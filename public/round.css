@@ -174,3 +174,26 @@ summary { cursor: pointer }
  .studio .row{gap:6px}
  .studio figure b,.studio figcaption{left:8px;font-size:10px}
 }
+
+/* Level selection and test feedback */
+.rolelist {gap:10px}
+.rolelist .role {padding:15px}
+@media(min-width:1050px){.rolelist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.levelbar select{max-width:215px}
+.levelbar progress{display:block;margin:0 0 10px}
+.levelbar p,#runner{font-size:13px;color:var(--secondary)}
+.practice {margin-top:20px}
+.practice summary{margin-bottom:10px}
+.slots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.slots button{padding:8px 2px}
+.slots button.selected{background:var(--fg);color:var(--bg)}
+@media(max-width:700px){.slots{grid-template-columns:repeat(5,1fr)}}
+.editor{display:flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--bg)}
+.editor:focus-within{outline:2px solid var(--fg)}
+.editor #code,.editor #lines{line-height:23px;font-size:14px;white-space:pre;margin:0;border:0;border-radius:0;padding:12px 10px;resize:none;outline:none}
+.editor #code{flex:1;min-width:0;overflow:auto;tab-size:2}
+.editor #lines{color:var(--muted);background:var(--faint);text-align:right;user-select:none;overflow:hidden;height:277px;min-width:40px}
+#runner{margin:12px 0}
+#result:not(:empty),#reaction:not(:empty){background:var(--faint);border-radius:10px;padding:14px;margin-bottom:12px}
+#reaction[data-verdict=pass]{border-left:4px solid #26a66c}
+#reaction[data-verdict=review]{border-left:4px solid #e18b42}

@@ -8,12 +8,6 @@ with sync_playwright() as p:
  errors=[]
  t.on('pageerror',lambda e:errors.append(str(e)))
  def click(a):t.locator('[data-do="'+a+'"]').click()
- def judge(route):
-  body=route.request.post_data_json
-  a=list(map(int,body['stdin'].split()))[1:]
-  result=sum(x>1 for x in a) if body['source_code']=='correct' else 99
-  route.fulfill(json={'status':{'id':3},'stdout':str(result)},headers={'Access-Control-Allow-Origin':'*'})
- t.route('https://ce.judge0.com/**',judge)
  t.goto('http://localhost:3000/round-one.html')
  click('go 5')
  click('open 0')
@@ -23,13 +17,13 @@ with sync_playwright() as p:
   t.get_by_text('Ready to submit',exact=False).wait_for()
  assert submit.is_disabled()
  click('run')
- t.get_by_text('Received: 99',exact=False).wait_for()
+ t.get_by_text('Output mismatch',exact=False).wait_for()
  assert submit.is_disabled()
- t.fill('#code','correct')
+ t.fill('#code',"const [n,...a]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number)\nconsole.log(a.filter(x=>x>1).length)")
  run()
  t.fill('#code','edited')
  assert submit.is_disabled()
- t.fill('#code','correct')
+ t.fill('#code',"const [n,...a]=require('fs').readFileSync(0,'utf8').trim().split(/\\s+/).map(Number)\nconsole.log(a.filter(x=>x>1).length)")
  run()
  t.select_option('#language','Java')
  assert submit.is_disabled()
@@ -59,7 +53,7 @@ with sync_playwright() as p:
   t.fill('#response','An example')
   click('send')
  assert t.evaluate('tracks.every(t=>t.readyState==="ended")')
- t.get_by_text('10 / 10 answered').wait_for()
+ t.get_by_text('0 / 10 correct').wait_for()
  click('go 6')
  assert t.locator('details').count()==3
  assert t.evaluate('document.documentElement.scrollWidth<=innerWidth')

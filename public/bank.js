@@ -75,3 +75,59 @@ for(const [title,topic,task,solve,hint] of standard){
  const cases=[[5],[1,2,2,1],[6,5,4,5,8,9],[0,0,1,1],[2,3,7,8,5,5,4,9]].map(a=>[a.length+'\n'+a.join(' '),String(solve(a))])
  bank.push({id:bank.length,title,topic,task,hint,cases,level:'Medium'})
 }
+
+const tracks=[
+ ['Backend Developer','APIs · Caching · Queues','Cache|stores frequently requested data for faster reads;Pagination|splits results into smaller pages;Idempotency|allows safe repeated requests without additional effects;Rate limiting|caps requests per time window;Queue|buffers jobs for asynchronous workers;Retry|attempts a failed operation again;Load balancer|distributes requests across servers;Middleware|processes requests before route handlers;Timeout|limits how long a request waits;Connection pool|reuses database connections'],
+ ['Cloud Engineer','Compute · Storage · Availability','Region|groups cloud infrastructure in a geographic area;Availability zone|isolates failures within a region;Autoscaling|adjusts capacity as demand changes;Object storage|stores files as objects with keys;Virtual machine|runs an isolated guest operating system;Snapshot|captures disk state at a point in time;Serverless|runs functions without managing servers;CDN|serves cached content near users;IAM|controls permissions for cloud identities;Replication|copies data across locations'],
+ ['DevOps Engineer','CI/CD · Containers · Releases','Continuous integration|automatically builds and tests code changes;Container|packages an application with its dependencies;Image|provides a read only template for containers;Pod|groups containers sharing network and storage;Rollback|restores a previous working release;Canary deployment|routes a small traffic share to a new release;Infrastructure as code|defines infrastructure in versioned files;Pipeline|automates a sequence of delivery steps;Artifact|stores build output for deployment;Health check|verifies whether a service can handle traffic'],
+ ['Data Engineer','ETL · Warehouses · Streaming','ETL|extracts transforms and loads data;Batch processing|processes grouped records at scheduled intervals;Stream processing|handles events as they arrive;Data lake|stores raw data in multiple formats;Warehouse|stores structured data for analytics;Partitioning|splits data by a key for efficient scans;Schema|defines column names and data types;Deduplication|removes duplicate records;Watermark|tracks event time progress for late data;Orchestration|schedules tasks with dependencies'],
+ ['Android Developer','Kotlin · Lifecycle · UI','Activity|provides a screen for user interaction;Intent|requests an action from another component;ViewModel|retains screen state across configuration changes;Room|provides a database layer over SQLite;Coroutine|suspends asynchronous work without blocking threads;Manifest|declares components and permissions;Compose|builds a declarative user interface;RecyclerView|reuses views for long lists;WorkManager|schedules persistent background tasks;Gradle|automates builds and manages dependencies'],
+ ['Database Administrator','SQL · Transactions · Recovery','Primary key|uniquely identifies each row;Foreign key|enforces references between tables;Index|accelerates lookups with extra storage;Normalization|reduces redundant data across tables;Rollback|undoes uncommitted changes;Commit|makes transaction changes permanent;Deadlock|occurs when transactions wait on each other;Backup|creates a restorable copy of data;Replica|maintains a copy of a database;Query plan|describes how a database executes a query'],
+ ['Site Reliability Engineer','Reliability · Monitoring · Incidents','SLI|measures an aspect of service performance;SLO|sets a target for a service indicator;Error budget|defines the allowed amount of unreliability;Latency|measures time taken to respond;Throughput|counts completed requests per time unit;Saturation|measures resource capacity pressure;Runbook|documents steps for incident response;Postmortem|records incident causes and prevention actions;Failover|switches traffic to a healthy standby;Tracing|follows a request across services'],
+ ['Security Analyst','Access · Monitoring · Protection','MFA|requires multiple authentication factors;Least privilege|grants only necessary permissions;Audit log|records who performed each action;Patch management|applies software security updates;Access review|checks whether permissions remain necessary;Data classification|groups information by sensitivity;Incident response|coordinates containment and recovery;SIEM|collects and correlates security events;Data minimization|limits collection to required information;Security awareness|teaches staff to recognize and report risks'],
+ ['AI Engineer','LLMs · Retrieval · Evaluation','Embedding|represents meaning as a numeric vector;Tokenization|splits text into model input units;Retrieval|finds relevant documents for a query;Grounding|anchors generated answers in provided sources;Temperature|controls randomness in token selection;Fine tuning|updates model weights using task examples;Inference|produces predictions using a trained model;Evaluation|measures performance against test examples;Hallucination|generates unsupported factual claims;Context window|limits the number of tokens processed together'],
+ ['Network Engineer','Routing · Switching · Connectivity','Switch|forwards frames using MAC addresses;Router|forwards packets between networks;Subnet|divides a larger network into smaller ranges;DNS|resolves names to IP addresses;DHCP|assigns network configuration automatically;TCP|provides reliable ordered delivery;UDP|sends datagrams without guaranteed delivery;Gateway|connects a local network to external networks;Bandwidth|describes maximum data transfer rate;Latency|measures delay across a network'],
+ ['Python Developer','Python · Iterators · Testing','List|stores an ordered mutable sequence;Tuple|stores an ordered immutable sequence;Dictionary|maps keys to values;Set|stores unique elements;Generator|yields values lazily on demand;Decorator|wraps a function to extend behavior;Context manager|handles resource setup and cleanup;Exception|signals an error during execution;Virtual environment|isolates project dependencies;Comprehension|builds a collection with a compact expression'],
+ ['Java Developer','JVM · Collections · Concurrency','JVM|executes Java bytecode;Interface|defines a contract for implementing classes;Inheritance|extends behavior from a parent class;Overloading|uses the same method name with different parameters;Overriding|replaces an inherited method implementation;Garbage collection|reclaims memory from unreachable objects;HashMap|associates keys with values;ArrayList|stores elements in a resizable array;Synchronization|coordinates thread access to shared resources;Exception|signals an unexpected condition during execution']
+]
+for(const [name,skill,terms] of tracks){
+  roles.push(name)
+  skills.push(skill)
+  concepts.push(terms.split(';').map(x=>x.split('|')))
+}
+
+// Each role gets a stable ordering within the same difficulty bands.
+const metrics=['operation counts','API timings','render durations','test results','sample values','device readings','queue depths','instance loads','build times','batch sizes','frame durations','query latencies','service timings','audit event counts','token counts','packet sizes','iteration counts','thread counts']
+const transforms=[
+ ['',a=>a],
+ ['Reverse the input order.',a=>a.slice().reverse()],
+ ['Replace each value with its last decimal digit.',a=>a.map(x=>x%10)],
+ ['Replace each value by its absolute difference from its predecessor (use 0 before the first).',a=>a.map((v,i)=>Math.abs(v-(a[i-1]||0)))],
+ ['Replace each value by its running maximum.',a=>a.map((_,i)=>Math.max(...a.slice(0,i+1)))],
+ ['Replace each value by the sum through that position modulo 61.',a=>a.map((_,i)=>sum(a.slice(0,i+1))%61)],
+ ['Replace each value by the count of strictly smaller values in the original array.',a=>a.map(v=>a.filter(x=>x<v).length)],
+ ['Replace each value by the largest of the last three values including it. Use shorter windows at the start.',a=>a.map((_,i)=>Math.max(...a.slice(Math.max(0,i-2),i+1)))],
+ ['Replace each value by its nearest strictly greater value to the right, or 0 if absent.',a=>a.map((v,i)=>a.slice(i+1).find(x=>x>v)||0)],
+ ['Replace each value by the lower median of its prefix, including itself.',a=>a.map((_,i)=>sorted(a.slice(0,i+1))[Math.floor(i/2)])]
+]
+export function codingSet(role,level){
+  const band=Math.floor((level-1)/10)
+  const [rule,transform]=transforms[band]
+  const groups=[[0,1,2,7,8,14,15,6],[3,9,11,12,13,16,18,19],[4,5,10,17]]
+  const group=groups[level<=40?0:level<=80?1:2]
+  const groupStart=level<=40?1:level<=80?41:81
+  return Array.from({length:10},(_,slot)=>{
+    const pos=(level-groupStart)*10+slot
+    const index=group[(pos+role)%group.length]
+    const k=1+Math.floor(pos/group.length)
+    const base=bank[(k-1)*20+index]
+    const [,,task,solve]=drills[index]
+    const cases=base.cases.map(([input])=>{
+      const a=input.split(/\s+/).slice(1).map(Number)
+      const values=index===6?transform(a.map(x=>x-200)).map(x=>x+200):transform(a)
+      return [input,String(solve(values,k))]
+    })
+    if(new Set(cases.map(c=>c[1])).size===1 && rule)return {...base,context:metrics[role]}
+    return {...base,cases,task:[rule&&index===6?'Subtract 200 from each code before transforming and add 200 back afterwards.':'',rule,task].filter(Boolean).join(' '),context:index===6?'HTTP responses':metrics[role]}
+  })
+}
