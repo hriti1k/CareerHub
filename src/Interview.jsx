@@ -5,14 +5,14 @@ import {
   INTERVIEW_LEVEL_COUNT,
   INTERVIEW_LEVEL_SIZE,
   interviewLevels,
-  interviewUnlocked,
+  interviewRecommended,
   normalizeInterviewProgress,
 } from './interviewLevels.mjs'
 
 export function Interview() {
   const { data, patch, toast } = useApp()
   const progress = normalizeInterviewProgress(data.interviewProgress)
-  const unlocked = interviewUnlocked(progress)
+  const recommended = interviewRecommended(progress)
   const { selected } = progress
   const level = interviewLevels[selected - 1]
   const { current, done } = progress.levels[selected] || { current: 0, done: [] }
@@ -54,7 +54,7 @@ export function Interview() {
     setDraft({ id: prompt.id, text, reviewed: wasReviewed })
   }
   const go = (number, index) => {
-    if (number > unlocked) return
+    if (!Number.isInteger(number) || number < 1 || number > INTERVIEW_LEVEL_COUNT) return
     stopSound()
     setMic(false)
     const next = progress.levels[number] || { current: 0, done: [] }
@@ -152,7 +152,7 @@ export function Interview() {
     <>
       <Intro
         title="Mock interview"
-        sub="50 levels, 20 prompts per level. Practise an answer, compare it with the guide, then mark it practised to unlock the next level."
+        sub="50 levels, 20 prompts per level. Pick any level, practise an answer, then compare it with the guide."
       >
         <div className="select max-w-full">
           <select
@@ -161,12 +161,11 @@ export function Interview() {
             onChange={(event) => go(Number(event.target.value))}
           >
             {interviewLevels.map((item) => {
-              const locked = item.number > unlocked
               const complete = progress.levels[item.number]?.done.length === INTERVIEW_LEVEL_SIZE
               return (
-                <option key={item.number} value={item.number} disabled={locked}>
+                <option key={item.number} value={item.number}>
                   {item.number} · {item.track} · {item.title}
-                  {locked ? ' (locked)' : complete ? ' (complete)' : ''}
+                  {complete ? ' (Completed)' : item.number === recommended ? ' (Recommended)' : ''}
                 </option>
               )
             })}
@@ -181,8 +180,15 @@ export function Interview() {
           </span>
           <span className="note">
             {totalFinished} of {INTERVIEW_LEVEL_COUNT} levels complete
+            {finished ? ' · Completed' : selected === recommended ? ' · Recommended' : ''}
           </span>
         </div>
+        {!finished && recommended !== null && recommended !== selected && (
+          <button className="textlink self-start" onClick={() => go(recommended)}>
+            Recommended next: Level {recommended} · {interviewLevels[recommended - 1].track}
+            <ArrowRight size={16} />
+          </button>
+        )}
         <div className="stack">
           <p className="note" aria-live="polite">
             {done.length} of {INTERVIEW_LEVEL_SIZE} practised · progress saved on this device
@@ -199,14 +205,14 @@ export function Interview() {
               <Check size={17} className="inline" /> Level {selected} complete
             </strong>
             <p className="note">
-              {selected < INTERVIEW_LEVEL_COUNT
-                ? 'You can review these prompts or continue to the next level.'
+              {recommended !== null
+                ? 'You can review these prompts or continue with the recommended level.'
                 : 'You have finished all 50 levels. Revisit a prompt whenever you like.'}
             </p>
-            {selected < INTERVIEW_LEVEL_COUNT && (
+            {recommended !== null && (
               <div className="actions">
-                <button className="btn" onClick={() => go(selected + 1)}>
-                  Continue to level {selected + 1} <ArrowRight />
+                <button className="btn" onClick={() => go(recommended)}>
+                  Recommended next: Level {recommended} <ArrowRight />
                 </button>
               </div>
             )}

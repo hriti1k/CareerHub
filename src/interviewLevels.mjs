@@ -657,8 +657,7 @@ export const interviewLevels = Object.freeze(
 export function normalizeInterviewProgress(value) {
   const rawLevels = value?.levels
   const levels = {}
-  let unlocked = 1
-  for (let level = 1; level <= unlocked && level <= INTERVIEW_LEVEL_COUNT; level++) {
+  for (let level = 1; level <= INTERVIEW_LEVEL_COUNT; level++) {
     const row = rawLevels?.[level]
     const done = Array.isArray(row?.done)
       ? [
@@ -675,18 +674,17 @@ export function normalizeInterviewProgress(value) {
         ? row.current
         : Math.max(0, firstIncomplete)
     if (row || done.length) levels[level] = { current, done }
-    if (done.length === INTERVIEW_LEVEL_SIZE && unlocked < INTERVIEW_LEVEL_COUNT) unlocked++
   }
   const selected =
-    Number.isInteger(value?.selected) && value.selected >= 1 && value.selected <= unlocked
+    Number.isInteger(value?.selected) && value.selected >= 1 && value.selected <= INTERVIEW_LEVEL_COUNT
       ? value.selected
       : 1
   return { selected, levels }
 }
 
-export function interviewUnlocked(progress) {
+export function interviewRecommended(progress) {
   const start = Array.from({ length: INTERVIEW_LEVEL_COUNT }, (_, i) => i + 1).find(
     (number) => progress?.levels?.[number]?.done?.length !== INTERVIEW_LEVEL_SIZE,
   )
-  return start ?? INTERVIEW_LEVEL_COUNT
+  return start ?? null
 }

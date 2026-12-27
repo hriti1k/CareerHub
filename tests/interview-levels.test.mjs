@@ -4,7 +4,7 @@ import {
   INTERVIEW_LEVEL_COUNT,
   INTERVIEW_LEVEL_SIZE,
   interviewLevels,
-  interviewUnlocked,
+  interviewRecommended,
   normalizeInterviewProgress,
 } from '../src/interviewLevels.mjs'
 
@@ -32,17 +32,26 @@ test('mock interview provides 50 levels of 20 unique prompts and guidance', () =
     ['HR', 'Java & backend', 'Frontend', 'Data & ML'],
   )
 })
-test('progress resumes locally, unlocks only contiguous completed levels, and sanitizes imported progress', () => {
+test('any level is selectable and progress survives out-of-order practice and backups', () => {
   assert.deepEqual(normalizeInterviewProgress(), { selected: 1, levels: {} })
   const partial = normalizeInterviewProgress({
     selected: 50,
-    levels: { 1: { current: 4, done: [0, 0, 3, -1, 30, '4'] }, 2: { current: 0, done: [0] } },
+    levels: {
+      1: { current: 4, done: [0, 0, 3, -1, 30, '4'] },
+      50: { current: 3, done: [0] },
+      51: { current: 9, done: [0] },
+    },
   })
-  assert.deepEqual(partial, { selected: 1, levels: { 1: { current: 4, done: [0, 3] } } })
-  assert.equal(interviewUnlocked(partial), 1)
+  assert.deepEqual(partial, {
+    selected: 50,
+    levels: { 1: { current: 4, done: [0, 3] }, 50: { current: 3, done: [0] } },
+  })
+  assert.deepEqual(normalizeInterviewProgress(JSON.parse(JSON.stringify(partial))), partial)
+  assert.equal(normalizeInterviewProgress({ selected: 51 }).selected, 1)
+  assert.equal(interviewRecommended(partial), 1)
   const all = Array.from({ length: INTERVIEW_LEVEL_SIZE }, (_, i) => i)
   const next = normalizeInterviewProgress({ selected: 2, levels: { 1: { current: 19, done: all } } })
-  assert.equal(interviewUnlocked(next), 2)
+  assert.equal(interviewRecommended(next), 2)
   assert.equal(next.selected, 2)
   assert.deepEqual(normalizeInterviewProgress(JSON.parse(JSON.stringify(next))), next)
   const complete = normalizeInterviewProgress({
@@ -51,6 +60,6 @@ test('progress resumes locally, unlocks only contiguous completed levels, and sa
       Array.from({ length: 50 }, (_, i) => [i + 1, { current: 19, done: all }]),
     ),
   })
-  assert.equal(interviewUnlocked(complete), 50)
+  assert.equal(interviewRecommended(complete), null)
   assert.equal(Object.keys(complete.levels).length, 50)
 })
