@@ -1,3 +1,10 @@
+import {treePatterns} from './interview-tree-patterns.js'
+import {graphPatterns} from './interview-graph-patterns.js'
+import {arrayPatterns} from './interview-array-patterns.js'
+import {structurePatterns} from './interview-structure-patterns.js'
+import {dynamicPatterns} from './interview-dynamic-patterns.js'
+
+export const interviewPatterns=[...treePatterns,...graphPatterns,...arrayPatterns,...structurePatterns,...dynamicPatterns]
 export const roles=['Software Developer','Full Stack Developer','Frontend Developer','Software QA Engineer','Data / ML','IT Support']
 export const skills=['Algorithms · OOP · Problem solving','React · APIs · Databases','JavaScript · UI · Accessibility','Testing · APIs · Test design','Python · SQL · ML fundamentals','Networking · OS · Troubleshooting']
 export const concepts=[

@@ -197,3 +197,8 @@ summary { cursor: pointer }
 #result:not(:empty),#reaction:not(:empty){background:var(--faint);border-radius:10px;padding:14px;margin-bottom:12px}
 #reaction[data-verdict=pass]{border-left:4px solid #26a66c}
 #reaction[data-verdict=review]{border-left:4px solid #e18b42}
+
+.pattern-format { white-space: pre-line; overflow-wrap: anywhere; }
+
+.pattern-problem { grid-template-columns: 2fr 2fr auto; }
+@media(max-width:800px){ .pattern-problem { grid-template-columns: minmax(0,1fr) auto; } }

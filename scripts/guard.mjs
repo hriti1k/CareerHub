@@ -6,6 +6,8 @@ import assert from 'node:assert/strict'
 const allowed = [
   'engine.js', 'round-one.html', 'round.js', 'round.css', 'bank.js', 'asha.webp', 'asha-speaking.webp',
   'theme.js',
+  'interview-tree-patterns.js', 'interview-graph-patterns.js', 'interview-array-patterns.js',
+  'interview-structure-patterns.js', 'interview-dynamic-patterns.js',
   'app.css',
   'app.js',
   'app.js.LEGAL.txt',

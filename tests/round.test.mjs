@@ -392,3 +392,50 @@ test('All Round One DSA levels open without affecting timed coding locks or exis
  assert.equal(vm.runInContext('dsaSolved(track(),100).length',ctx),0)
  a.go(3);stage.value='100';a.start();assert.equal(h.session,null)
 })
+
+test('Interview Patterns are a filtered DSA catalogue with separate progress',async()=>{
+ const {a,el,ctx,session:before}=interviewHarness()
+ assert.equal(before,null)
+ const round=fs.readFileSync('public/round.js','utf8')
+ assert.match(round,/Input and constraints/)
+ assert.ok(data.interviewPatterns.length>=40)
+ const ids=new Set()
+ const required=['Trees','Graphs','Linked Lists','Dynamic Programming']
+ for(const x of data.interviewPatterns){
+  assert.ok(!ids.has(x.id)&&x.id>=2000)
+  ids.add(x.id)
+  assert.ok(x.title&&x.task&&x.hint&&x.format)
+  assert.ok(['Easy','Medium','Hard'].includes(x.level))
+  assert.equal(x.cases.length,5)
+  for(const [input,output] of x.cases){
+   const [n,...nums]=input.trim().split(/\s+/).map(Number)
+   assert.equal(nums.length,n)
+   assert.ok(n>=0&&n<=256&&nums.every(Number.isSafeInteger))
+   assert.match(output,/^-?\d+$/)
+  }
+ }
+ for(const topic of required)assert.ok(data.interviewPatterns.some(x=>x.topic===topic),topic)
+ a.go(5)
+ assert.match(el('article').innerHTML,/Start DSA level/)
+ a.dsaMode(1)
+ assert.match(el('article').innerHTML,/Interview Patterns/)
+ assert.doesNotMatch(el('article').innerHTML,/Start DSA level/)
+ el('#query').value=data.interviewPatterns[0].title
+ a.find()
+ assert.match(el('article').innerHTML,/1 matches/)
+ const item=data.interviewPatterns[0],id=item.id
+ a.open(id)
+ assert.match(el('article').innerHTML,/Input and constraints/)
+ assert.match(el('article').innerHTML,/Example 2/)
+ assert.equal(vm.runInContext('patternStarters[3].includes("a[256]")',ctx),true)
+ ctx.evaluateCase=async(_,input)=>({output:item.cases.find(c=>c[0]===input)[1]})
+ await a.run();await a.submit()
+ assert.match(el('article').innerHTML,/1 \/ 1 points/)
+ const saved=JSON.parse(ctx.localStorage.roundOne)
+ assert.equal(saved.patternResults[id],'Solved')
+ assert.deepEqual(saved.paths['5-0'],{cleared:0,solved:[]})
+ a.go(5)
+ assert.match(el('article').innerHTML,/1 \/ \d+ solved independently/)
+ a.dsaMode(0)
+ assert.match(el('article').innerHTML,/Start DSA level/)
+})

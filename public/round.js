@@ -1,4 +1,4 @@
-import {bank,roles,skills,concepts,codingSet} from './bank.js'
+import {bank,roles,skills,concepts,codingSet,interviewPatterns} from './bank.js'
 import {evaluateCase} from './engine.js'
 const $=s=>document.querySelector(s), page=$('article'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technical Quiz','DSA Practice','Interview History','Performance Analytics']
@@ -152,14 +152,39 @@ let rows=state.log.filter(x=>x.type===j&&(j!==2||x.graded)),sum=k=>rows.reduce((
 page.innerHTML+=`<section><b>${names[j]}</b><p>${rows.length} sessions · ${sum('score')} / ${sum('total')} ${j===2?'correct':'independent points'}</p><progress max="${sum('total')||1}" value="${sum('score')}"></progress></section>`
 }
 }
-let topic='All',query='',offset=0
-const topics=['All',...new Set(bank.map(x=>x.topic))]
+let topic='All',query='',offset=0,dsaMode=0,difficulty='All difficulties'
+const drills=bank.slice(1000).concat(bank.slice(0,1000))
+const patternById=new Map(interviewPatterns.map(item=>[item.id,item]))
+const dsaTopics=()=>['All',...new Set((dsaMode?interviewPatterns:drills).map(item=>item.topic))]
+function patternStatus(id){
+  const status=state.patternResults?.[id]
+  return status==='Solved'||status==='Practised with hint'?status:''
+}
 function catalog(){
-let matches=bank.slice(1000).concat(bank.slice(0,1000)).filter(x=>(topic==='All'||x.topic===topic)&&[x.title,x.task,x.level,x.topic].join(' ').toLowerCase().includes(query.toLowerCase()))
-page.innerHTML=`<strong>RoundOne workspace</strong><h1>DSA Practice</h1><p>8 core problems + 1,000 drills · 20 patterns with 50 parameter variations each · 5 languages</p><section>${select('dsaRole','Practice role',roles,role)}<div id="path">${levelPicker()}</div>${button('Start DSA level','start','primary')}</section><section><label>Search by problem, topic or difficulty<input type="search" id="query"></label>${button('Find questions','find','primary')} ${button('Clear','clear')}</section><div class="row chips">${topics.map((t,j)=>button(t,'filter '+j,t===topic?'selected':'')).join('')}</div><section><p>${matches.length} matches · Page ${offset/20+1} of ${Math.ceil(matches.length/20)||1}</p>${matches.slice(offset,offset+20).map(x=>`<div class="problem"><b>${esc(x.title)}</b><small>${x.topic}</small><small>${x.level}</small>${button('Open →','open '+x.id)}</div>`).join('')}${offset?button('Previous','page -20'):''} ${offset+20<matches.length?button('Next','page 20'):''}</section>`
-$('#dsaRole').onchange=e=>{role=e.target.selectedIndex;$('#path').innerHTML=levelPicker()}
-$('#query').value=query
-$('#query').onkeydown=e=>{if(e.key==='Enter')actions.find()}
+  const source=dsaMode?interviewPatterns:drills
+  const matches=source.filter(x=>(topic==='All'||x.topic===topic)&&
+    (!dsaMode||difficulty==='All difficulties'||x.level===difficulty)&&
+    [x.title,x.task,x.level,x.topic].join(' ').toLowerCase().includes(query.toLowerCase()))
+  const shown=matches.slice(offset,offset+20)
+  page.innerHTML=`<strong>RoundOne workspace</strong><h1>DSA Practice</h1>
+    <div class="row" role="group" aria-label="DSA practice mode">
+      <button data-do="dsaMode 0" aria-pressed="${!dsaMode}" class="${!dsaMode?'selected':''}">Practice Levels</button>
+      <button data-do="dsaMode 1" aria-pressed="${!!dsaMode}" class="${dsaMode?'selected':''}">Interview Patterns</button>
+    </div>
+    ${dsaMode?
+      `<section><h2>Interview Patterns</h2><p>${interviewPatterns.length} original problems across common interview topics. Pick any problem and solve it in JavaScript, Python, Java, C or C++. Solved markers stay in this browser.</p><small>${source.filter(x=>patternStatus(x.id)==='Solved').length} / ${source.length} solved independently</small></section>`:
+      `<p>8 core problems + 1,000 drills · 20 patterns with 50 parameter variations each · 5 languages</p><section>${select('dsaRole','Practice role',roles,role)}<div id="path">${levelPicker()}</div>${button('Start DSA level','start','primary')}</section>`}
+    <section><label>Search by problem, topic or difficulty<input type="search" id="query"></label>
+      ${dsaMode?select('dsaDifficulty','Difficulty',['All difficulties','Easy','Medium','Hard'],['All difficulties','Easy','Medium','Hard'].indexOf(difficulty)):''}
+      ${button('Find questions','find','primary')} ${button('Clear','clear')}</section>
+    <div class="row chips">${dsaTopics().map((t,j)=>button(esc(t),'filter '+j,t===topic?'selected':'')).join('')}</div>
+    <section><p>${matches.length} matches · Page ${offset/20+1} of ${Math.ceil(matches.length/20)||1}</p>
+    ${shown.map(x=>`<div class="problem${dsaMode?' pattern-problem':''}"><b>${esc(x.title)}</b>${dsaMode?`<small>${esc(x.topic)} · ${esc(x.level)}${patternStatus(x.id)?' · '+patternStatus(x.id):''}</small>`:`<small>${esc(x.topic)}</small><small>${esc(x.level)}</small>`}${button('Open →','open '+x.id)}</div>`).join('')||'<p>No matching questions. Try another topic or clear the filters.</p>'}
+    ${offset?button('Previous','page -20'):''} ${offset+20<matches.length?button('Next','page 20'):''}</section>`
+  if(!dsaMode)$('#dsaRole').onchange=e=>{role=e.target.selectedIndex;$('#path').innerHTML=levelPicker()}
+  else $('#dsaDifficulty').onchange=e=>{difficulty=e.target.value;actions.find()}
+  $('#query').value=query
+  $('#query').onkeydown=e=>{if(e.key==='Enter')actions.find()}
 }
 function begin(items,minutes){
 session={items,index:0,score:0,details:[],end:minutes?Date.now()+minutes*60000:0}
@@ -220,18 +245,23 @@ int main(){
  for(int i=0;i<n;i++) cin>>a[i];
  cout<<0;
 }`]
+const patternStarters=starters.map((source,i)=>i===1?
+  "import sys\nvalues = list(map(int, sys.stdin.buffer.read().split()))\nn, a = values[0], values[1:]\nprint(0)":
+  i===3||i===4?source.replace('a[16]','a[256]'):source)
 let language=0
 function problem(){
   const s=session, i=s.index, x=s.items[i]
   s.attempts??={}
-  const draft=s.attempts[i]??={sources:[...starters],assisted:false,done:false}
+  const draft=s.attempts[i]??={sources:[...(x.format?patternStarters:starters)],assisted:false,done:false}
   s.assisted=draft.assisted
   s.passed=false
   const nav=s.items.length>1?`<section class="picker"><div class="row spread"><b>Questions · ${s.score} / ${s.items.length} solved</b><small>${s.stage?'Level '+s.stage:'Practice'} · ${roles[role]}</small></div>
     <div class="slots">${s.items.map((_,j)=>button((s.attempts[j]?.done?'✓ ':'')+(j+1),'jump '+j,j===i?'selected':'')).join('')}</div></section>`:''
   page.innerHTML=heading()+(s.lastResult?'<p role="status">✓ '+esc(s.lastResult)+'</p>':'')+nav+`<section><small>${x.context?esc(x.context)+' · ':''}${x.topic} · ${x.level}</small>
-    <h2>${x.title}</h2><p>${x.task}</p>Read N (1–16), then N space-separated integers (0–300). Print one integer.
-    <pre>Input\n${x.cases[2][0]}\nOutput\n${x.cases[2][1]}</pre>
+    <h2>${esc(x.title)}</h2><p>${esc(x.task)}</p>
+    ${x.format?`<h3>Input and constraints</h3><p class="pattern-format">${esc(x.format)}</p><p>Print one integer.</p><h3>Examples</h3>`:'Read N (1–16), then N space-separated integers (0–300). Print one integer.'}
+    ${(x.format?x.cases.slice(0,2):[x.cases[2]]).map(([input,output],i)=>
+      `<pre>${x.format?'Example '+(i+1)+'\n':''}Input\n${esc(input)}\nOutput\n${esc(output)}</pre>`).join('')}
     ${select('language','Language',languages,language)}
     <div class="editor"><pre id="lines" aria-hidden="true"></pre><textarea aria-label="Code" rows="11" wrap="off" spellcheck="false" autocapitalize="off" id="code"></textarea></div>
     <small id="runner"></small>
@@ -322,6 +352,10 @@ async function run(submit=false){
     s.score+=Number(!draft.assisted)
     s.details.push(x.title+' · '+languages[l]+(draft.assisted?' · assisted':' · passed'))
     if(s.stage)rememberSolved(s)
+    if(view===5&&patternById.has(x.id)){
+      const results=state.patternResults??={}
+      if(results[x.id]!=='Solved')results[x.id]=draft.assisted?'Practised with hint':'Solved'
+    }
     s.running=false
     const pending=s.items.findIndex((_,j)=>!s.attempts[j]?.done)
     if(pending<0)return finish()
@@ -662,10 +696,16 @@ go,theme(){window.careerTheme.set(window.careerTheme.get()==='dark'?'light':'dar
 save(){if(!$('#goal').reportValidity())return;state.name=$('#name').value.trim()||'there';state.goal=+$('#goal').value||4;role=state.role=$('#target').selectedIndex;save();go(0)},
 role(i){role=i;if(view!==4)$('#path').innerHTML=levelPicker();document.querySelectorAll('.role').forEach((b,j)=>b.classList.toggle('selected',j===i))},
 find(){query=$('#query').value.trim();offset=0;catalog()},
-clear(){query='';topic='All';offset=0;catalog()},
-filter(i){topic=topics[i];actions.find()},
-page(n){offset+=n;catalog();scrollTo(0,0)},
-open(i){begin([bank[i]]);problem();scrollTo(0,0)},
+clear(){query='';topic='All';difficulty='All difficulties';offset=0;catalog()},
+dsaMode(i){if(view!==5||![0,1].includes(i))return;dsaMode=i;actions.clear()},
+filter(i){topic=dsaTopics()[i]??'All';actions.find()},
+page(n){offset=Math.max(0,offset+n);catalog();scrollTo(0,0)},
+open(i){
+  if(view!==5)return
+  const item=dsaMode?patternById.get(i):bank[i]
+  if(!item)return
+  begin([item]);problem();scrollTo(0,0)
+},
 start(){
 if(view===4){begin(shuffle(concepts[role]).slice(0,8),15);quiz()}
 else startCoding()
