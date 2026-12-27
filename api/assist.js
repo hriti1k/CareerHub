@@ -1,3 +1,4 @@
+import { aiFailureCode } from '../server/ai-format.mjs'
 import { concurrency, requestStatus } from '../server/http-guards.mjs'
 import { ask, validBody, limiter } from '../server/service.mjs'
 
@@ -14,8 +15,8 @@ export default async function handler(req, res) {
   if (!release) return res.status(429).end()
   try {
     return res.json(await ask({ ...req.body, freeOnly: true }))
-  } catch {
-    return res.status(503).end()
+  } catch (error) {
+    return res.status(503).json({ code: aiFailureCode(error) })
   } finally {
     release()
   }

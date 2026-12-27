@@ -1,3 +1,4 @@
+import { AiFailure, modelResult, speakingFormat, upstreamFailure } from './ai-format.mjs'
 import { readProviderJson } from './http-guards.mjs'
 
 const trim = (value, max) => (typeof value === 'string' && value.length <= max ? value.trim() : '')
@@ -19,18 +20,8 @@ export function speakingTextInput(body) {
 
 export function speakingTextResult(raw, answer) {
   if (typeof raw !== 'string' || raw.length > 8000) return null
-  let result
-  try {
-    result = JSON.parse(
-      raw
-        .trim()
-        .replace(/^```(?:json)?\s*/i, '')
-        .replace(/\s*```$/, ''),
-    )
-  } catch {
-    return null
-  }
-  if (!result || typeof result !== 'object' || Array.isArray(result)) return null
+  const result = modelResult(raw)
+  if (!result) return null
   const tip = trim(result.tip, 250),
     followup = trim(result.followup, 300)
   if (!tip || !followup) return null
@@ -68,16 +59,18 @@ export async function reviewSpeakingText(input, key, request = fetch) {
     headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       model: 'openrouter/free',
-      max_tokens: 950,
+      max_tokens: 1150,
+      response_format: speakingFormat,
+      provider: { require_parameters: true },
       messages: [
         { role: 'system', content: instruction },
         { role: 'user', content: JSON.stringify({ question: input.question, answer: input.answer }) },
       ],
     }),
   })
-  if (!res.ok) throw Error('Speaking text review unavailable')
+  if (!res.ok) throw upstreamFailure(res.status)
   const data = await readProviderJson(res, 128 * 1024)
   const review = speakingTextResult(data?.choices?.[0]?.message?.content, input.answer)
-  if (!review) throw Error('Speaking text review unavailable')
+  if (!review) throw new AiFailure('model_response_invalid')
   return review
 }
