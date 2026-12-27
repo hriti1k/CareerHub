@@ -174,3 +174,11 @@ Optional AI text feedback uses the same server-side OpenRouter key as Round One.
 The free model router sees the question and submitted typed or dictated text only,
 with explicit opt-in. If unavailable, the site uses browser feedback. No recording,
 video or pronunciation score is sent or provided, and the old clip endpoint is retired.
+
+Hands-free conversation is opt-in in Speaking Learning mode. Asha reads the
+question, then browser dictation listens to one answer, and submits that
+transcript when speech ends. Asha reads one correction or a clarity note before
+the next question. Press Pause anytime. The microphone does not stay open
+during playback or feedback; losing microphone/voice support, silence or leaving
+the visible page pauses the flow. Use manual dictation or typing if the browser
+does not allow automatic mic turns.

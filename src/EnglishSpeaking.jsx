@@ -11,7 +11,7 @@ import {
   Volume2,
 } from 'lucide-react'
 import { Field, Intro, Select } from './ui.jsx'
-import { localReview, topics } from './speakingCoach.mjs'
+import { localReview, spokenReview, topics } from './speakingCoach.mjs'
 import { SpeakingGames } from './SpeakingGames.jsx'
 import { preferredVoice, stopTracks } from './speakingMedia.mjs'
 
@@ -63,6 +63,10 @@ export function EnglishSpeaking() {
   const [cloudAvailable, setCloudAvailable] = useState(false)
   const [cloudConsent, setCloudConsent] = useState(false)
   const [busy, setBusy] = useState(false)
+  const [handsConsent, setHandsConsent] = useState(false)
+  const [askingHandsConsent, setAskingHandsConsent] = useState(false)
+  const [handsPhase, setHandsPhase] = useState('')
+  const handsActive = !!handsPhase
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
   const alive = useRef(false),
     cameraStream = useRef(null),
@@ -70,6 +74,11 @@ export function EnglishSpeaking() {
     cameraTicket = useRef(0)
   const recognizer = useRef(null)
   const reviewRequest = useRef(null)
+  const handsRun = useRef(0)
+  const handsSequence = useRef(0)
+  const handsTimer = useRef(null)
+  const submitLatest = useRef(null)
+  const dictateLatest = useRef(null)
   const reviewPanel = useRef(null)
   const speakingId = useRef(0),
     speakingTimeout = useRef(null)
@@ -102,11 +111,18 @@ export function EnglishSpeaking() {
     reviewRequest.current = null
     if (alive.current) setBusy(false)
   }
-  function closeMedia() {
+  function pauseHandsFree(message = '') {
+    handsRun.current = 0
+    clearTimeout(handsTimer.current)
+    if (alive.current) setHandsPhase('')
     cancelReview()
     clearMic()
-    stopCamera()
     stopVoice()
+    if (message && alive.current) setNotice(message)
+  }
+  function closeMedia() {
+    pauseHandsFree()
+    stopCamera()
   }
   useEffect(() => {
     alive.current = true
@@ -129,6 +145,12 @@ export function EnglishSpeaking() {
       }
     }
     window.addEventListener('storage', onStorage)
+    const onVisibility = () => {
+      if (document.hidden && handsRun.current) {
+        pauseHandsFree('Hands-free paused when you left the page.')
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibility)
     window.addEventListener('pagehide', closeMedia)
     return () => {
       alive.current = false
@@ -136,6 +158,7 @@ export function EnglishSpeaking() {
       closeMedia()
       synth?.removeEventListener('voiceschanged', update)
       window.removeEventListener('storage', onStorage)
+      document.removeEventListener('visibilitychange', onVisibility)
       window.removeEventListener('pagehide', closeMedia)
     }
   }, [])
@@ -145,9 +168,10 @@ export function EnglishSpeaking() {
       video.current.play().catch(() => {})
     }
   }, [camera])
-  const speak = (text, lang = 'en-IN') => {
+  const speak = (text, lang = 'en-IN', onComplete) => {
     if (!text || !window.speechSynthesis || !window.SpeechSynthesisUtterance) {
       setNotice('Voice playback is unavailable in this browser. You can still read Asha’s replies.')
+      onComplete?.(false)
       return
     }
     stopVoice()
@@ -161,6 +185,7 @@ export function EnglishSpeaking() {
       setNotice(
         'No on-device speech voice found. Add a voice in your device settings or read the prompt below.',
       )
+      onComplete?.(false)
       return
     }
     const utterance = new SpeechSynthesisUtterance(text)
@@ -168,24 +193,28 @@ export function EnglishSpeaking() {
     utterance.lang = v.lang
     utterance.voice = v
     utterance.rate = voiceSpeed === 'slow' ? 0.72 : 0.91
-    const done = () => {
-      if (alive.current && speakingId.current === id) {
-        clearTimeout(speakingTimeout.current)
-        setTalking(false)
+    const done = (ok) => {
+      if (!alive.current || speakingId.current !== id) return
+      ++speakingId.current
+      clearTimeout(speakingTimeout.current)
+      setTalking(false)
+      if (!ok) {
+        window.speechSynthesis.cancel()
+        setNotice('Voice playback did not finish. Read the text or tap Listen again.')
       }
+      onComplete?.(ok)
     }
     utterance.onstart = () => {
       if (alive.current && speakingId.current === id) setTalking(true)
     }
-    utterance.onend = done
-    utterance.onerror = () => {
-      if (alive.current && speakingId.current === id) {
-        done()
-        setNotice('Voice playback did not start. Read the text or tap Listen again.')
-      }
+    utterance.onend = () => done(true)
+    utterance.onerror = () => done(false)
+    speakingTimeout.current = setTimeout(() => done(false), 30000)
+    try {
+      window.speechSynthesis.speak(utterance)
+    } catch {
+      done(false)
     }
-    speakingTimeout.current = setTimeout(done, 30000)
-    window.speechSynthesis.speak(utterance)
   }
   async function toggleCamera() {
     if (camera) {
@@ -217,14 +246,17 @@ export function EnglishSpeaking() {
       if (alive.current && ticket === cameraTicket.current) setNotice(errorText(err))
     }
   }
-  function dictate(allow = dictationConsent) {
-    if (reviewRequest.current) return
-    if (mic === 'dictation') {
-      recognizer.current?.stop()
+  function dictate(allow = dictationConsent, run = 0) {
+    if (reviewRequest.current || (run && handsRun.current !== run)) return
+    if (recognizer.current) {
+      if (!run) recognizer.current.stop()
       return
     }
     if (!Speech) {
-      setNotice('Dictation is not supported here. Try your phone keyboard’s mic or type your answer.')
+      const notice =
+        'Dictation is not supported here. Try your phone keyboard’s mic or type your answer.'
+      if (run) pauseHandsFree(notice)
+      else setNotice(notice)
       return
     }
     if (!allow) {
@@ -232,58 +264,66 @@ export function EnglishSpeaking() {
       return
     }
     stopVoice()
-    const r = new Speech()
-    r.lang = 'en-IN'
-    let heard = false
-    r.interimResults = false
-    r.continuous = false
-    r.onresult = (e) => {
-      if (recognizer.current !== r) return
-      const line = Array.from(e.results)
-        .filter((x) => x.isFinal)
-        .map((x) => x[0]?.transcript || '')
-        .join(' ')
-        .trim()
-      if (line) {
-        heard = true
-        setDraft((prev) => (prev ? prev + ' ' + line : line).slice(0, 2000))
-        setNotice('Dictation added. Check or edit the transcript before getting feedback.')
+    let line = '',
+      error = ''
+    let r
+    try {
+      r = new Speech()
+      r.lang = 'en-IN'
+      r.interimResults = false
+      r.continuous = false
+      r.onresult = (event) => {
+        if (recognizer.current !== r || (run && handsRun.current !== run)) return
+        line = Array.from(event.results)
+          .filter((x) => x.isFinal)
+          .map((x) => x[0]?.transcript || '')
+          .join(' ')
+          .trim()
+          .slice(0, 2000)
+        if (!line) return
+        if (run) setDraft(line)
+        else setDraft([draft.trim(), line].filter(Boolean).join(' ').slice(0, 2000))
       }
-    }
-    r.onerror = (e) => {
-      if (recognizer.current === r && e.error !== 'aborted') {
-        heard = true
-        setNotice(
-          e.error === 'no-speech'
-            ? 'No speech detected. Try again or type.'
-            : 'Dictation could not start. Check mic permissions or type.',
-        )
+      r.onerror = (event) => {
+        if (recognizer.current !== r || event.error === 'aborted') return
+        error =
+          event.error === 'no-speech'
+            ? 'No speech detected. Start again, use Dictate answer, or type.'
+            : 'Mic could not start. Check browser permission, or use Dictate answer or typing.'
+        if (run) pauseHandsFree(error)
+        else setNotice(error)
       }
-    }
-    r.onend = () => {
-      if (recognizer.current === r) {
+      r.onend = () => {
+        if (recognizer.current !== r) return
         recognizer.current = null
         setMic('')
-        if (!heard) setNotice('Nothing was transcribed. Try dictation again or type your answer.')
+        if (run && handsRun.current === run) {
+          if (!line)
+            return pauseHandsFree('No answer heard. Hands-free paused; you can start again or type.')
+          submitLatest.current?.(line, run)
+        } else if (!run && !error && line) {
+          setNotice('Dictation added. Check or edit the transcript before getting feedback.')
+        } else if (!run && !error) {
+          setNotice('Nothing was transcribed. Try dictation again or type your answer.')
+        }
       }
-    }
-    try {
       recognizer.current = r
-      r.start()
       setNotice('')
       setMic('dictation')
+      if (run) setHandsPhase('listening')
+      r.start()
     } catch {
-      recognizer.current = null
-      setMic('')
-      setNotice('Could not start dictation. You can type instead.')
+      clearMic()
+      if (run)
+        pauseHandsFree('This browser could not start the mic automatically. Use Dictate answer or type.')
+      else setNotice('Could not start dictation. You can type instead.')
     }
   }
   function newSession(nextTopic = topic, index = startIndex) {
-    cancelReview()
-    clearMic()
-    stopVoice()
+    pauseHandsFree()
     setWarmup(null)
     setShowDictationConsent(false)
+    setAskingHandsConsent(false)
     setTopic(nextTopic)
     setStartIndex(index)
     setPrompt('')
@@ -295,9 +335,8 @@ export function EnglishSpeaking() {
     setNotice('')
   }
   function repeat(text, warmupIndex = null) {
-    cancelReview()
-    clearMic()
-    stopVoice()
+    pauseHandsFree()
+    setAskingHandsConsent(false)
     setDraft('')
     setTab('coach')
     setRecap(false)
@@ -309,6 +348,7 @@ export function EnglishSpeaking() {
   function switchTab(next) {
     closeMedia()
     setTab(next)
+    setAskingHandsConsent(false)
     setShowDictationConsent(false)
     setNotice('')
     setWarmup(null)
@@ -334,10 +374,43 @@ export function EnglishSpeaking() {
     }
   }
   const question = target ? 'Say: ' + target : prompt || opening[startIndex % opening.length]
-  const correctionSpeech = (result) =>
-    [...result.corrections.flatMap((c) => ['Try saying: ' + c.better + '.', c.why]), result.tip]
-      .filter(Boolean)
-      .join(' ')
+  const correctionSpeech = (result) => spokenReview(result, language)
+  function afterVoiceTurn(run, ok, next) {
+    if (handsRun.current !== run) return
+    if (!ok) {
+      pauseHandsFree('Asha’s voice is unavailable. Hands-free paused; use Dictate answer or type.')
+      return
+    }
+    handsTimer.current = setTimeout(() => {
+      if (handsRun.current === run && alive.current) next()
+    }, 220)
+  }
+  function askAloud(text, run) {
+    if (handsRun.current !== run) return
+    setHandsPhase('question')
+    speak(text, 'en-IN', (ok) => afterVoiceTurn(run, ok, () => dictateLatest.current?.(true, run)))
+  }
+  function startHandsFree(allowed = handsConsent) {
+    if (handsRun.current || mode !== 'learn' || mic || busy || draft.trim()) return
+    if (!Speech) {
+      setNotice('Hands-free needs browser dictation. Try Chrome, your keyboard mic, or typing.')
+      return
+    }
+    if (!allowed) {
+      setShowDictationConsent(false)
+      setAskingHandsConsent(true)
+      return
+    }
+    setAskingHandsConsent(false)
+    setDictationConsent(true)
+    setVoiceOn(true)
+    setNotice('')
+    const run = ++handsSequence.current
+    handsRun.current = run
+    const start = latest ? nextPrompt(latest.followup) : question
+    setPrompt(start)
+    askAloud(start, run)
+  }
   function nextPrompt(preferred) {
     const seen = new Set([question, ...history.map((turn) => turn.question)])
     if (preferred && !seen.has(preferred)) return preferred
@@ -347,11 +420,20 @@ export function EnglishSpeaking() {
     }
     return opening[(startIndex + history.length + 1) % opening.length]
   }
-  async function submit() {
-    const text = draft.trim(),
+  async function submit(override, run = 0) {
+    const text = (override ?? draft).trim(),
       isRetry = !!target
-    if (mic || busy || reviewRequest.current || !text || !question) return
+    if (
+      (!run && (mic || handsRun.current)) ||
+      (run && run !== handsRun.current) ||
+      busy ||
+      reviewRequest.current ||
+      !text ||
+      !question
+    )
+      return
     setNotice('')
+    if (run) setHandsPhase('checking')
     stopVoice()
     let review = localReview(text, topic, language)
     let source = 'Browser grammar check'
@@ -383,6 +465,7 @@ export function EnglishSpeaking() {
       reviewRequest.current = null
       setBusy(false)
     }
+    if (run && handsRun.current !== run) return
     const turn = { ...review, text, question, source }
     if (isRetry) {
       const same = normalize(text) === normalize(target)
@@ -400,6 +483,17 @@ export function EnglishSpeaking() {
     setDraft('')
     setLatest(turn)
     if (!isRetry) setHistory((prev) => [...prev, turn].slice(-limit))
+    if (run) {
+      const next = nextPrompt(turn.followup)
+      setHandsPhase('feedback')
+      speak(spokenReview(turn, language, 1), language === 'hi' ? 'hi-IN' : 'en-IN', (ok) =>
+        afterVoiceTurn(run, ok, () => {
+          setPrompt(next)
+          askAloud(next, run)
+        }),
+      )
+      return
+    }
     if (mode === 'interview' && !isRetry) {
       if (history.length + 1 >= limit) {
         setRecap(true)
@@ -429,7 +523,11 @@ export function EnglishSpeaking() {
     if (voiceOn) speak(next)
   }
   useEffect(() => {
-    if ((latest || recap) && tab === 'coach') reviewPanel.current?.focus()
+    submitLatest.current = submit
+    dictateLatest.current = dictate
+  })
+  useEffect(() => {
+    if ((latest || recap) && tab === 'coach' && !handsRun.current) reviewPanel.current?.focus()
   }, [latest, recap, tab])
   const recapLines = [
     ...new Set(
@@ -575,6 +673,7 @@ export function EnglishSpeaking() {
                 <input
                   type="checkbox"
                   checked={voiceOn}
+                  disabled={handsActive}
                   onChange={(e) => {
                     setVoiceOn(e.target.checked)
                     if (!e.target.checked) stopVoice()
@@ -582,7 +681,7 @@ export function EnglishSpeaking() {
                 />{' '}
                 Asha reads replies aloud
               </label>
-              {talking && (
+              {talking && !handsActive && (
                 <button className="btn secondary" onClick={stopVoice}>
                   Stop voice
                 </button>
@@ -676,13 +775,82 @@ export function EnglishSpeaking() {
                 </div>
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={handsActive || busy || !!mic}
                   onClick={() => speak(target || question)}
                 >
                   <Volume2 size={16} />
                   Listen
                 </button>
               </div>
+              {mode === 'learn' && !target && (
+                <div className="speaking-correction">
+                  <strong>Hands-free conversation</strong>
+                  <p className="note">
+                    Asha asks, the mic listens after she stops, and then Asha gives a spoken correction
+                    or tip before the next question.
+                  </p>
+                  <div className="speaking-actions">
+                    {handsActive ? (
+                      <>
+                        <button
+                          className="btn secondary"
+                          onClick={() => pauseHandsFree('Hands-free paused.')}
+                        >
+                          Pause hands-free
+                        </button>
+                        {handsPhase === 'listening' && (
+                          <button className="btn secondary" onClick={() => recognizer.current?.stop()}>
+                            Finish answer
+                          </button>
+                        )}
+                      </>
+                    ) : (
+                      <button
+                        className="btn secondary"
+                        disabled={busy || !!mic || !!draft.trim()}
+                        onClick={() => startHandsFree()}
+                      >
+                        <Mic size={16} /> Start hands-free
+                      </button>
+                    )}
+                  </div>
+                  {askingHandsConsent && !handsActive && (
+                    <>
+                      <p className="note">
+                        The browser may send speech to its recognition service. Hands-free submits when
+                        you stop speaking. If AI text feedback is on, the transcript and question go to
+                        OpenRouter and its model provider. CareerHub never sends the audio or video.
+                      </p>
+                      <div className="speaking-actions">
+                        <button
+                          className="btn"
+                          onClick={() => {
+                            setHandsConsent(true)
+                            startHandsFree(true)
+                          }}
+                        >
+                          Allow mic and start
+                        </button>
+                        <button className="btn secondary" onClick={() => setAskingHandsConsent(false)}>
+                          Keep manual
+                        </button>
+                      </div>
+                    </>
+                  )}
+                  {handsActive && (
+                    <p className="note" role="status">
+                      {
+                        {
+                          question: 'Asha is asking. The mic is off.',
+                          listening: 'Your turn. The mic is listening.',
+                          checking: 'Checking your transcript. The mic is off.',
+                          feedback: 'Asha is giving feedback. The mic is off.',
+                        }[handsPhase]
+                      }
+                    </p>
+                  )}
+                </div>
+              )}
               <Field
                 label="Your answer"
                 area
@@ -691,7 +859,7 @@ export function EnglishSpeaking() {
                 value={draft}
                 placeholder="Use the mic or type in English."
                 onChange={setDraft}
-                disabled={!!mic || busy}
+                disabled={handsActive || !!mic || busy}
               />
               {!target &&
                 (cloudAvailable ? (
@@ -699,12 +867,12 @@ export function EnglishSpeaking() {
                     <input
                       type="checkbox"
                       checked={cloudConsent}
-                      disabled={busy || !!mic}
+                      disabled={handsActive || busy || !!mic}
                       onChange={(e) => setCloudConsent(e.target.checked)}
                     />
-                    Use AI text feedback. Submit sends the question and edited answer to OpenRouter and
-                    its model provider. No mic audio or video is sent by CareerHub. Avoid private
-                    details.
+                    Use AI text feedback. Each submitted answer, including hands-free answers, and its
+                    question go to OpenRouter and its model provider. No mic audio or video is sent by
+                    CareerHub. Avoid private details.
                   </label>
                 ) : (
                   <p className="note">
@@ -712,11 +880,19 @@ export function EnglishSpeaking() {
                   </p>
                 ))}
               <div className="speaking-actions">
-                <button className="btn secondary" disabled={busy} onClick={() => dictate()}>
+                <button
+                  className="btn secondary"
+                  disabled={handsActive || busy}
+                  onClick={() => dictate()}
+                >
                   {mic ? <Square size={15} /> : <Mic size={16} />}
                   {mic ? 'Stop dictation' : 'Dictate answer'}
                 </button>
-                <button className="btn" onClick={submit} disabled={busy || !!mic || !draft.trim()}>
+                <button
+                  className="btn"
+                  onClick={() => submit()}
+                  disabled={handsActive || busy || !!mic || !draft.trim()}
+                >
                   {busy
                     ? 'Checking text…'
                     : mode === 'interview' && !target
@@ -748,7 +924,7 @@ export function EnglishSpeaking() {
                   </div>
                 </div>
               )}
-              {mic && (
+              {mic && !handsActive && (
                 <p className="note" role="status">
                   Listening for dictation…
                 </p>
@@ -756,7 +932,7 @@ export function EnglishSpeaking() {
               {target && (
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={handsActive || busy || !!mic}
                   onClick={() => {
                     setWarmup(null)
                     setTarget('')
@@ -770,7 +946,7 @@ export function EnglishSpeaking() {
               {!target && !latest && mode === 'learn' && (
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={handsActive || busy || !!mic}
                   onClick={() => {
                     newSession(topic, startIndex + 1)
                     if (voiceOn) speak(opening[(startIndex + 1) % opening.length])
@@ -795,7 +971,7 @@ export function EnglishSpeaking() {
                 </div>
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={handsActive || busy || !!mic}
                   onClick={() => speak(correctionSpeech(latest), language === 'hi' ? 'hi-IN' : 'en-IN')}
                 >
                   <Volume2 size={16} />
@@ -822,12 +998,13 @@ export function EnglishSpeaking() {
                   </div>
                 </div>
               ))}
+              {handsActive && <p className="note">For: {latest.question}</p>}
               <p className="note">Feedback is based on your text, not pronunciation.</p>
               <p>{latest.tip}</p>
               <div className="speaking-actions">
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={handsActive || busy || !!mic}
                   onClick={() =>
                     repeat(
                       latest.corrections?.[0]?.better || target || latest.text.slice(0, 180),

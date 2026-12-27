@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { localReview, questionFor, topics } from '../src/speakingCoach.mjs'
+import { localReview, spokenReview, questionFor, topics } from '../src/speakingCoach.mjs'
 
 test('speaking prompts are relevant, distinct, and wrap reliably', () => {
   assert.deepEqual(
@@ -81,4 +81,17 @@ test('local review helps with agreement and articles without changing valid proj
     localReview('I look forward to meet you.', 'intro').corrections[0].better,
     'look forward to meeting',
   )
+})
+
+test('spoken feedback models the correction and never claims to have assessed pronunciation', () => {
+  const review = localReview('I am agree.', 'daily', 'en')
+  const audioLine = spokenReview(review, 'en', 1)
+  assert.match(audioLine, /Here is a correction/)
+  assert.match(audioLine, /You said: I am agree\./)
+  assert.match(audioLine, /Try saying: I agree\./)
+  assert.doesNotMatch(audioLine, /pronunciation|perfect/i)
+  const clear = spokenReview({ corrections: [], tip: 'Add an example.' }, 'en')
+  assert.match(clear, /no clear grammar error in that transcript/i)
+  assert.match(clear, /Add an example/)
+  assert.match(spokenReview(review, 'hi'), /Aise bolo: I agree/)
 })

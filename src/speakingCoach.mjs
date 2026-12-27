@@ -284,3 +284,32 @@ export function localReview(answer, topic, language = 'en') {
           : 'This limited grammar check found no clear issue. ') + tip,
   }
 }
+
+// Say what the transcript check found, without implying a pronunciation or comprehension grade.
+export function spokenReview(result, language = 'en', max = 2) {
+  const hi = language === 'hi'
+  const corrections = Array.isArray(result?.corrections) ? result.corrections.slice(0, max) : []
+  if (!corrections.length) {
+    return [
+      hi
+        ? 'Is transcript mein koi saaf grammar ki galti nahi mili.'
+        : 'I found no clear grammar error in that transcript.',
+      result?.tip,
+    ]
+      .filter(Boolean)
+      .join(' ')
+  }
+  const intro = hi ? 'Ek correction suno.' : 'Here is a correction.'
+  return [
+    intro,
+    ...corrections.map((c) =>
+      [
+        (hi ? 'Tumne bola: ' : 'You said: ') + c.original.replace(/[.!?]+$/, '') + '.',
+        (hi ? 'Aise bolo: ' : 'Try saying: ') + c.better.replace(/[.!?]+$/, '') + '.',
+        c.why,
+      ]
+        .filter(Boolean)
+        .join(' '),
+    ),
+  ].join(' ')
+}
