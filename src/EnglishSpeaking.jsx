@@ -9,6 +9,8 @@ import {
   RotateCcw,
   Square,
   Volume2,
+  Video,
+  VideoOff,
 } from 'lucide-react'
 import { Field, Intro, Select } from './ui.jsx'
 import { localReview, mergeTranscriptReview, spokenReviewSegments, topics } from './speakingCoach.mjs'
@@ -51,6 +53,7 @@ export function EnglishSpeaking() {
   const [recap, setRecap] = useState(false),
     [retry, setRetry] = useState(readList)
   const [camera, setCamera] = useState(false),
+    [showAsha, setShowAsha] = useState(false),
     [talking, setTalking] = useState(false),
     [voiceOn, setVoiceOn] = useState(true)
   const [voiceChoice, setVoiceChoice] = useState(''),
@@ -702,13 +705,27 @@ export function EnglishSpeaking() {
         <div className="speaking-stack talk-conversation">
           <div className="talk-top">
             <div className="talk-avatar">
-              <img src={talking ? '/asha-speaking.webp' : '/asha.webp'} alt="" />
+              <img src="/asha.webp" alt="" width={46} height={46} />
               <div>
                 <strong>Asha</strong>
                 <p className="note">
                   {cloudConsent && cloudAvailable ? 'AI text feedback on' : 'Browser feedback'}
                 </p>
               </div>
+            </div>
+            <div className="speaking-actions talk-video-controls">
+              <button
+                className="btn secondary"
+                aria-expanded={showAsha}
+                onClick={() => setShowAsha((shown) => !shown)}
+              >
+                {showAsha ? <VideoOff size={16} /> : <Video size={16} />}
+                {showAsha ? 'Hide Asha' : 'Show Asha'}
+              </button>
+              <button className="btn secondary" aria-expanded={camera} onClick={toggleCamera}>
+                {camera ? <CameraOff size={16} /> : <Camera size={16} />}
+                {camera ? 'Turn camera off' : 'Turn camera on'}
+              </button>
             </div>
             <details className="speaking-settings talk-settings">
               <summary>Conversation settings</summary>
@@ -804,10 +821,6 @@ export function EnglishSpeaking() {
                 >
                   <Volume2 size={16} /> Preview voice
                 </button>
-                <button className="btn secondary" onClick={toggleCamera}>
-                  {camera ? <CameraOff size={16} /> : <Camera size={16} />}
-                  {camera ? 'Turn camera off' : 'Turn camera on'}
-                </button>
                 {dictationConsent && (
                   <button
                     className="btn secondary"
@@ -826,16 +839,28 @@ export function EnglishSpeaking() {
               </p>
             </details>
           </div>
-          {camera && (
-            <figure className="speaking-tile talk-camera">
-              <video ref={video} muted autoPlay playsInline aria-label="Your camera preview" />
-              <figcaption>
-                Private preview{' '}
-                <button className="btn secondary" onClick={stopCamera}>
-                  Camera off
-                </button>
-              </figcaption>
-            </figure>
+          {(showAsha || camera) && (
+            <div className="talk-video-grid">
+              {showAsha && (
+                <figure className="speaking-tile">
+                  <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcSet="/asha.webp" />
+                    <img src={talking ? '/asha-speaking.webp' : '/asha.webp'} alt="" />
+                  </picture>
+                  <figcaption>
+                    Asha <span>Animated avatar · Not a live feed</span>
+                  </figcaption>
+                </figure>
+              )}
+              {camera && (
+                <figure className="speaking-tile">
+                  <video ref={video} muted autoPlay playsInline aria-label="Your camera preview" />
+                  <figcaption>
+                    You <span>Private camera preview</span>
+                  </figcaption>
+                </figure>
+              )}
+            </div>
           )}
           {recap && !target ? (
             <section ref={reviewPanel} tabIndex={-1} className="panel padded speaking-stack">

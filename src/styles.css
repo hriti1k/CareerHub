@@ -1949,4 +1949,7 @@ main:has(> .inset) .career-chat { --chat-notice:54px; }
 .talk-status,.talk-heard,.talk-verdict{padding:.65rem .8rem;border-radius:10px;background:var(--faint);overflow-wrap:anywhere}
 .talk-status p{margin-top:.35rem}
 .talk-feedback h2{font-size:1.1rem}
-.talk-camera{max-width:320px}
+.talk-video-controls{margin:0}
+.talk-video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:.7rem;max-width:660px}
+.talk-video-grid .speaking-tile{max-width:325px;width:100%;align-self:start}
+.talk-video-grid picture{display:block}
