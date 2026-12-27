@@ -1,3 +1,11 @@
+export {additionalPractice,additionalPracticeSet,DSA_ORIGINAL_LEVELS,DSA_PRACTICE_LEVELS} from './dsa-practice-expansion.js'
+import {treeGraphExtra} from './interview-tree-graph-extra.js'
+import {stringsExtra} from './interview-strings-extra.js'
+import {systemsExtra} from './interview-systems-extra.js'
+import {searchExtra} from './interview-search-extra.js'
+import {matrixExtra} from './interview-matrix-extra.js'
+import {queuesExtra} from './interview-queues-extra.js'
+import {dpExtra} from './interview-dp-extra.js'
 export {technicalQuizBank,technicalQuizTopics,technicalQuizModes,technicalQuizPool,selectTechnicalQuiz} from './technical-quiz.js'
 import {treePatterns} from './interview-tree-patterns.js'
 import {graphPatterns} from './interview-graph-patterns.js'
@@ -5,7 +13,7 @@ import {arrayPatterns} from './interview-array-patterns.js'
 import {structurePatterns} from './interview-structure-patterns.js'
 import {dynamicPatterns} from './interview-dynamic-patterns.js'
 
-export const interviewPatterns=[...treePatterns,...graphPatterns,...arrayPatterns,...structurePatterns,...dynamicPatterns]
+export const interviewPatterns=[...treePatterns,...graphPatterns,...arrayPatterns,...structurePatterns,...dynamicPatterns,...treeGraphExtra,...stringsExtra,...systemsExtra,...searchExtra,...matrixExtra,...queuesExtra,...dpExtra]
 export const roles=['Software Developer','Full Stack Developer','Frontend Developer','Software QA Engineer','Data / ML','IT Support']
 export const skills=['Algorithms · OOP · Problem solving','React · APIs · Databases','JavaScript · UI · Accessibility','Testing · APIs · Test design','Python · SQL · ML fundamentals','Networking · OS · Troubleshooting']
 export const concepts=[

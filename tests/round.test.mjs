@@ -363,10 +363,10 @@ test('All Round One DSA levels open without affecting timed coding locks or exis
  h.ctx.confirm=()=>true
  a.go(5)
  const levelOptions=el('article').innerHTML.split('<select id="stage"')[1].split('</select>')[0]
- assert.equal((levelOptions.match(/<option value="\d+"/g)||[]).length,100)
+ assert.equal((levelOptions.match(/<option value="\d+"/g)||[]).length,200)
  assert.doesNotMatch(el('article').innerHTML,/Locked/)
  const stage=el('#stage')
- for(const bad of ['101','10.5','-1','invalid']){
+ for(const bad of ['201','10.5','-1','invalid']){
   stage.value=bad;a.start();assert.equal(h.session,null)
  }
  vm.runInContext('Object.assign(track(),{cleared:2,solved:[0,1]})',ctx)
@@ -398,7 +398,7 @@ test('Interview Patterns are a filtered DSA catalogue with separate progress',as
  assert.equal(before,null)
  const round=fs.readFileSync('public/round.js','utf8')
  assert.match(round,/Input and constraints/)
- assert.ok(data.interviewPatterns.length>=40)
+ assert.equal(data.interviewPatterns.length,187)
  const ids=new Set()
  const required=['Trees','Graphs','Linked Lists','Dynamic Programming']
  for(const x of data.interviewPatterns){
@@ -501,4 +501,19 @@ test('Next 8 Questions continues the same scope without requiring a perfect scor
  a.quizQuick()
  assert.equal(h.session.items.length,8)
  assert.ok(h.session.items.every(q=>q.topic==='DSA'&&!first.includes(q.id)))
+})
+
+test('DSA Level 200 is available while scored rounds retain their original maximum and locks',()=>{
+ const {a,el,ctx}=interviewHarness()
+ a.go(5)
+ el('#stage').value='200'
+ a.start()
+ assert.equal(vm.runInContext('session.stage',ctx),200)
+ assert.ok(vm.runInContext('session.items.every(q=>q.id>=3000&&q.id<4000)',ctx))
+ assert.match(el('article').innerHTML,/Input and constraints/)
+ ctx.confirm=()=>true
+ a.go(3)
+ el('#stage').value='101'
+ a.start()
+ assert.equal(vm.runInContext('session',ctx),null)
 })

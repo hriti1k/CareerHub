@@ -5,7 +5,10 @@ import { safeURL } from '../src/core.mjs'
 import assert from 'node:assert/strict'
 const allowed = [
   'engine.js', 'round-one.html', 'round.js', 'round.css', 'bank.js', 'asha.webp', 'asha-speaking.webp',
-  'theme.js', 'technical-quiz.js',
+  'theme.js',
+  'dsa-practice-expansion.js', 'dsa-practice-array.js', 'dsa-practice-graph.js', 'dsa-practice-structure.js', 'dsa-practice-dp.js',
+  'interview-tree-graph-extra.js', 'interview-strings-extra.js', 'interview-systems-extra.js',
+  'interview-search-extra.js', 'interview-matrix-extra.js', 'interview-queues-extra.js', 'interview-dp-extra.js', 'technical-quiz.js',
   'quiz-coding-bank.js', 'quiz-web-bank.js', 'quiz-data-bank.js', 'quiz-infra-bank.js',
   'quiz-quality-bank.js', 'quiz-mobile-bank.js',
   'quiz-coding-extra.js', 'quiz-web-extra.js', 'quiz-data-extra.js', 'quiz-infra-extra.js',

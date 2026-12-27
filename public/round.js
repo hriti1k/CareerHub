@@ -1,4 +1,4 @@
-import {bank,roles,skills,concepts,codingSet,interviewPatterns,technicalQuizBank,technicalQuizTopics,technicalQuizModes,technicalQuizPool,selectTechnicalQuiz} from './bank.js'
+import {bank,roles,skills,concepts,codingSet,interviewPatterns,additionalPractice,additionalPracticeSet,DSA_ORIGINAL_LEVELS,DSA_PRACTICE_LEVELS,technicalQuizBank,technicalQuizTopics,technicalQuizModes,technicalQuizPool,selectTechnicalQuiz} from './bank.js'
 import {evaluateCase} from './engine.js'
 const $=s=>document.querySelector(s), page=$('article'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const names=['Dashboard','Your Profile','Mock Interview','Coding Round','Technical Quiz','DSA Practice','Interview History','Performance Analytics']
@@ -35,7 +35,7 @@ function track(){
   const key=view+'-'+role
   return state.paths[key]??={cleared:0,solved:[]}
 }
-const dsaStages=Array.from({length:100},(_,i)=>i+1)
+const dsaStages=Array.from({length:DSA_PRACTICE_LEVELS},(_,i)=>i+1)
 function dsaSolved(path,level){
   // Old DSA progress stored a consecutive cleared count and one partial level.
   if(level<=path.cleared)return Array.from({length:10},(_,i)=>i)
@@ -51,14 +51,14 @@ function dsaPicker(){
   const options=dsaStages.map(level=>{
     const solved=dsaSolved(path,level).length
     const status=solved===10?' · Completed':(level===recommendation?' · Recommended':'')+(solved?' · '+solved+'/10':'')
-    return `<option value="${level}" ${level===(recommendation??100)?'selected':''}>Level ${level}${status}</option>`
+    return `<option value="${level}" ${level===(recommendation??DSA_PRACTICE_LEVELS)?'selected':''}>Level ${level}${status}</option>`
   }).join('')
-  return `<div class="levelbar"><div class="row spread"><b>${roles[role]} · ${completed} / 100 levels cleared</b>
+  return `<div class="levelbar"><div class="row spread"><b>${roles[role]} · ${completed} / ${DSA_PRACTICE_LEVELS} levels cleared</b>
     <select id="stage" aria-label="Level">${options}</select></div>
-    <progress value="${completed}" max="100" aria-label="DSA levels completed"></progress>
-    <p>Pick any level. Each level saves your independent solutions separately for this role.</p></div>`
+    <progress value="${completed}" max="${DSA_PRACTICE_LEVELS}" aria-label="DSA levels completed"></progress>
+    <p>Pick any level. Levels 101–200 are extra practice drills. Progress stays separate for each role and level.</p></div>`
 }
-function nextLevel(){return view===5?(dsaRecommendation(track())??100):Math.min(cap(),track().cleared+1)}
+function nextLevel(){return view===5?(dsaRecommendation(track())??DSA_PRACTICE_LEVELS):Math.min(cap(),track().cleared+1)}
 function levelPicker(){
   if(view===5)return dsaPicker()
   const path=track(), top=nextLevel()
@@ -70,7 +70,7 @@ function levelPicker(){
 function selectedLevel(){
   const value=$('#stage').value
   const n=value===''?nextLevel():Number(value)
-  return Number.isInteger(n)&&n>0&&n<=(view===5?100:nextLevel())?n:0
+  return Number.isInteger(n)&&n>0&&n<=(view===5?DSA_PRACTICE_LEVELS:nextLevel())?n:0
 }
 function rememberSolved(s){
   const path=track()
@@ -88,7 +88,7 @@ function rememberSolved(s){
 function startCoding(practice=false){
   const stage=practice?0:selectedLevel()
   if(!practice&&!stage)return
-  const items=stage?codingSet(role,stage):shuffle(bank.slice(0,1000)).slice(0,+$('#count').value)
+  const items=stage?(view===5&&stage>DSA_ORIGINAL_LEVELS?additionalPracticeSet(role,stage):codingSet(role,stage)):shuffle(bank.slice(0,1000)).slice(0,+$('#count').value)
   begin(items,view===3?+$('#minutes').value:0)
   const s=session
   s.stage=stage
@@ -154,18 +154,35 @@ page.innerHTML+=`<section><b>${names[j]}</b><p>${rows.length} sessions · ${sum(
 }
 }
 let topic='All',query='',offset=0,dsaMode=0,difficulty='All difficulties'
-const drills=bank.slice(1000).concat(bank.slice(0,1000))
+const drills=[...bank.slice(1000),...additionalPractice,...bank.slice(0,1000)]
+const additionalPracticeById=new Map(additionalPractice.map(item=>[item.id,item]))
 const patternById=new Map(interviewPatterns.map(item=>[item.id,item]))
-const dsaTopics=()=>['All',...new Set((dsaMode?interviewPatterns:drills).map(item=>item.topic))]
+const canonicalDsaTopics=new Map([
+  ['grid','Grids & Matrices'],['grids','Grids & Matrices'],['matrices','Grids & Matrices'],
+  ['bst','Trees & BST'],['trees','Trees & BST'],['hash maps','Hash Maps'],
+  ['dp','Dynamic Programming'],['math','Math'],['mathematics','Math'],
+  ['bit manipulation','Bit Manipulation'],['sliding window','Sliding Window'],
+  ['prefix sums','Prefix Sums'],['binary search','Binary Search'],['two pointers','Two Pointers'],
+  ['stacks/queues','Stacks & Queues'],['stacks','Stacks & Queues'],['queues','Stacks & Queues']
+])
+const groupedDsaTopic=item=>canonicalDsaTopics.get(item.topic.toLowerCase())??item.topic
+const dsaTopics=()=>['All',...new Set((dsaMode?interviewPatterns:drills).map(groupedDsaTopic))]
+const dsaDifficulties=['All difficulties','Easy','Medium','Hard']
 function patternStatus(id){
   const status=state.patternResults?.[id]
   return status==='Solved'||status==='Practised with hint'?status:''
 }
 function catalog(){
   const source=dsaMode?interviewPatterns:drills
-  const matches=source.filter(x=>(topic==='All'||x.topic===topic)&&
-    (!dsaMode||difficulty==='All difficulties'||x.level===difficulty)&&
-    [x.title,x.task,x.level,x.topic].join(' ').toLowerCase().includes(query.toLowerCase()))
+  const normalizedQuery=query.toLowerCase()
+  const searched=source.filter(x=>[x.title,x.task,x.level,x.topic,groupedDsaTopic(x)].join(' ').toLowerCase().includes(normalizedQuery))
+  const counts=new Map()
+  for(const x of searched)counts.set(groupedDsaTopic(x),(counts.get(groupedDsaTopic(x))||0)+1)
+  const byTopic=searched.filter(x=>topic==='All'||groupedDsaTopic(x)===topic)
+  const difficultyCounts=Object.fromEntries(dsaDifficulties.map(d=>[d,d==='All difficulties'?byTopic.length:byTopic.filter(x=>x.level===d).length]))
+  if(dsaMode&&difficulty!=='All difficulties'&&!difficultyCounts[difficulty])difficulty='All difficulties'
+  const matches=byTopic.filter(x=>!dsaMode||difficulty==='All difficulties'||x.level===difficulty)
+  offset=Math.min(offset,Math.floor(Math.max(0,matches.length-1)/20)*20)
   const shown=matches.slice(offset,offset+20)
   page.innerHTML=`<strong>RoundOne workspace</strong><h1>DSA Practice</h1>
     <div class="row" role="group" aria-label="DSA practice mode">
@@ -174,11 +191,14 @@ function catalog(){
     </div>
     ${dsaMode?
       `<section><h2>Interview Patterns</h2><p>${interviewPatterns.length} original problems across common interview topics. Pick any problem and solve it in JavaScript, Python, Java, C or C++. Solved markers stay in this browser.</p><small>${source.filter(x=>patternStatus(x.id)==='Solved').length} / ${source.length} solved independently</small></section>`:
-      `<p>8 core problems + 1,000 drills · 20 patterns with 50 parameter variations each · 5 languages</p><section>${select('dsaRole','Practice role',roles,role)}<div id="path">${levelPicker()}</div>${button('Start DSA level','start','primary')}</section>`}
+      `<p>8 core problems + 2,000 practice drills · 200 levels · 5 languages. Drills are labelled variations, separate from the original Interview Patterns bank.</p><section>${select('dsaRole','Practice role',roles,role)}<div id="path">${levelPicker()}</div>${button('Start DSA level','start','primary')}</section>`}
     <section><label>Search by problem, topic or difficulty<input type="search" id="query"></label>
-      ${dsaMode?select('dsaDifficulty','Difficulty',['All difficulties','Easy','Medium','Hard'],['All difficulties','Easy','Medium','Hard'].indexOf(difficulty)):''}
+      ${dsaMode?`<label>Difficulty<select id="dsaDifficulty">${dsaDifficulties.map(d=>`<option value="${d}" ${d===difficulty?'selected':''} ${d!=='All difficulties'&&!difficultyCounts[d]?'disabled':''}>${d} (${difficultyCounts[d]})</option>`).join('')}</select></label>`:''}
       ${button('Find questions','find','primary')} ${button('Clear','clear')}</section>
-    <div class="row chips">${dsaTopics().map((t,j)=>button(esc(t),'filter '+j,t===topic?'selected':'')).join('')}</div>
+    <div class="row chips">${dsaTopics().map((t,j)=>{
+      const count=t==='All'?searched.length:(counts.get(t)||0)
+      return `<button data-do="filter ${j}" class="${t===topic?'selected':''}" ${!count&&t!=='All'?'disabled':''} aria-pressed="${t===topic}">${esc(t)} (${count})</button>`
+    }).join('')}</div>
     <section><p>${matches.length} matches · Page ${offset/20+1} of ${Math.ceil(matches.length/20)||1}</p>
     ${shown.map(x=>`<div class="problem${dsaMode?' pattern-problem':''}"><b>${esc(x.title)}</b>${dsaMode?`<small>${esc(x.topic)} · ${esc(x.level)}${patternStatus(x.id)?' · '+patternStatus(x.id):''}</small>`:`<small>${esc(x.topic)}</small><small>${esc(x.level)}</small>`}${button('Open →','open '+x.id)}</div>`).join('')||'<p>No matching questions. Try another topic or clear the filters.</p>'}
     ${offset?button('Previous','page -20'):''} ${offset+20<matches.length?button('Next','page 20'):''}</section>`
@@ -785,7 +805,7 @@ filter(i){topic=dsaTopics()[i]??'All';actions.find()},
 page(n){offset=Math.max(0,offset+n);catalog();scrollTo(0,0)},
 open(i){
   if(view!==5)return
-  const item=dsaMode?patternById.get(i):bank[i]
+  const item=dsaMode?patternById.get(i):(additionalPracticeById.get(i)||bank[i])
   if(!item)return
   begin([item]);problem();scrollTo(0,0)
 },
