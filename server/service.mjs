@@ -1,5 +1,4 @@
 import { compile, validProgram } from './compiler.mjs'
-import { runSpeaking, speakingRequest } from './speaking.mjs'
 import http from 'node:http'
 import fs from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
@@ -148,14 +147,13 @@ export function createApp() {
         if (!rate(addr)) return fail(429)
         const route = req.url.split('?')[0]
         const info = config()
-        if (route === '/api/speaking' && req.method === 'GET')
-          return send(200, { cloud: !!info.router })
-        if (route === '/api/assist' || route === '/api/compile' || route === '/api/speaking') {
+        if (route === '/api/speaking') return send(410, { code: 'speaking_on_device' })
+        if (route === '/api/assist' || route === '/api/compile') {
           if (req.method !== 'POST') return fail(405)
           if (req.headers.origin !== 'http://' + host || req.headers['x-careerhub'] !== '1')
             return fail(403)
           if (!/^application\/json(?:;|$)/i.test(req.headers['content-type'] || '')) return fail(415)
-          const maxBytes = route === '/api/speaking' ? 860000 : 32768
+          const maxBytes = 32768
           if (Number(req.headers['content-length']) > maxBytes) return fail(413)
           let n = 0
           const parts = []
@@ -169,16 +167,6 @@ export function createApp() {
             b = JSON.parse(Buffer.concat(parts).toString())
           } catch {
             return fail(400)
-          }
-          if (route === '/api/speaking') {
-            const data = speakingRequest(b)
-            if (!data) return fail(400)
-            if (!info.router) return fail(503)
-            if (running >= 3 || !ai(addr) || !budget('server')) return fail(429)
-            running++
-            try { return send(200, await runSpeaking(data, info.router)) }
-            catch { return fail(503) }
-            finally { running-- }
           }
           if (route === '/api/compile') {
             if (!validProgram(b)) return fail(400)

@@ -13,7 +13,7 @@ import {
 import { Field, Intro, Select } from './ui.jsx'
 import { localReview, topics } from './speakingCoach.mjs'
 import { SpeakingGames } from './SpeakingGames.jsx'
-import { clipToWav, preferredVoice, stopTracks } from './speakingMedia.mjs'
+import { preferredVoice, stopTracks } from './speakingMedia.mjs'
 
 const RETRY_KEY = 'careerhub.speaking.retry.v1'
 const limit = 3
@@ -35,17 +35,6 @@ const errorText = (err) =>
   err?.name === 'NotAllowedError'
     ? 'Permission was not granted. You can still type your answer.'
     : 'Device unavailable. Check browser permissions or try the text option.'
-const readCoach = async (payload, signal) => {
-  const response = await fetch('/api/speaking', {
-    method: 'POST',
-    signal,
-    headers: { 'Content-Type': 'application/json', 'x-careerhub': '1' },
-    body: JSON.stringify({ ...payload, consent: true }),
-  })
-  if (!response.ok) throw new Error('Coach unavailable')
-  return response.json()
-}
-
 export function EnglishSpeaking() {
   const [tab, setTab] = useState('coach')
   const [warmup, setWarmup] = useState(null)
@@ -66,21 +55,18 @@ export function EnglishSpeaking() {
     [voiceOn, setVoiceOn] = useState(true)
   const [voiceChoice, setVoiceChoice] = useState(''),
     [voices, setVoices] = useState([])
-  const [cloud, setCloud] = useState(false),
-    [cloudConsent, setCloudConsent] = useState(false),
-    [dictationConsent, setDictationConsent] = useState(false)
-  const [mic, setMic] = useState(''),
-    [busy, setBusy] = useState(false),
-    [audio, setAudio] = useState(''),
-    [notice, setNotice] = useState('')
+  const [dictationConsent, setDictationConsent] = useState(false)
+  const [showDictationConsent, setShowDictationConsent] = useState(false)
+  const [mic, setMic] = useState('')
+  const [voiceSpeed, setVoiceSpeed] = useState('natural')
+  const [notice, setNotice] = useState('')
+  const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
   const alive = useRef(false),
     cameraStream = useRef(null),
     video = useRef(null),
     cameraTicket = useRef(0)
-  const recognizer = useRef(null),
-    recordState = useRef(null),
-    micTicket = useRef(0),
-    coachRequest = useRef(null)
+  const recognizer = useRef(null)
+  const reviewPanel = useRef(null)
   const speakingId = useRef(0),
     speakingTimeout = useRef(null)
   const stopVoice = () => {
@@ -90,7 +76,6 @@ export function EnglishSpeaking() {
     if (alive.current) setTalking(false)
   }
   function clearMic() {
-    ++micTicket.current
     const r = recognizer.current
     if (r) {
       recognizer.current = null
@@ -98,16 +83,6 @@ export function EnglishSpeaking() {
       try {
         r.abort()
       } catch {}
-    }
-    const rec = recordState.current
-    if (rec) {
-      recordState.current = null
-      clearTimeout(rec.timer)
-      rec.recorder.onstop = rec.recorder.ondataavailable = rec.recorder.onerror = null
-      try {
-        if (rec.recorder.state !== 'inactive') rec.recorder.stop()
-      } catch {}
-      stopTracks(rec.stream)
     }
     if (alive.current) setMic('')
   }
@@ -118,27 +93,13 @@ export function EnglishSpeaking() {
     if (video.current) video.current.srcObject = null
     if (alive.current) setCamera(false)
   }
-  function stopRequest() {
-    coachRequest.current?.abort()
-    coachRequest.current = null
-    if (alive.current) setBusy(false)
-  }
   function closeMedia() {
     clearMic()
     stopCamera()
     stopVoice()
-    stopRequest()
-    if (alive.current) setAudio('')
   }
   useEffect(() => {
     alive.current = true
-    const availability = new AbortController()
-    fetch('/api/speaking', { signal: availability.signal })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((x) => {
-        if (alive.current && !availability.signal.aborted) setCloud(x?.cloud === true)
-      })
-      .catch(() => {})
     const synth = window.speechSynthesis
     const update = () =>
       setVoices(synth?.getVoices().filter((v) => v.localService && /^en/i.test(v.lang)) || [])
@@ -147,7 +108,6 @@ export function EnglishSpeaking() {
     window.addEventListener('pagehide', closeMedia)
     return () => {
       alive.current = false
-      availability.abort()
       closeMedia()
       synth?.removeEventListener('voiceschanged', update)
       window.removeEventListener('pagehide', closeMedia)
@@ -181,7 +141,7 @@ export function EnglishSpeaking() {
     const id = ++speakingId.current
     utterance.lang = v.lang
     utterance.voice = v
-    utterance.rate = 0.91
+    utterance.rate = voiceSpeed === 'slow' ? 0.72 : 0.91
     const done = () => {
       if (alive.current && speakingId.current === id) {
         clearTimeout(speakingTimeout.current)
@@ -231,20 +191,23 @@ export function EnglishSpeaking() {
       if (alive.current && ticket === cameraTicket.current) setNotice(errorText(err))
     }
   }
-  function dictate() {
+  function dictate(allow = dictationConsent) {
     if (mic === 'dictation') {
       recognizer.current?.stop()
       return
     }
-    if (!dictationConsent || busy || audio || mic) return
-    const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
     if (!Speech) {
-      setNotice('Browser dictation is unavailable. Try the audio coach if enabled, or type your answer.')
+      setNotice('Dictation is not supported here. Try your phone keyboard’s mic or type your answer.')
+      return
+    }
+    if (!allow) {
+      setShowDictationConsent(true)
       return
     }
     stopVoice()
     const r = new Speech()
     r.lang = 'en-IN'
+    let heard = false
     r.interimResults = false
     r.continuous = false
     r.onresult = (e) => {
@@ -254,20 +217,27 @@ export function EnglishSpeaking() {
         .map((x) => x[0]?.transcript || '')
         .join(' ')
         .trim()
-      if (line) setDraft((prev) => (prev ? prev + ' ' + line : line).slice(0, 2000))
+      if (line) {
+        heard = true
+        setDraft((prev) => (prev ? prev + ' ' + line : line).slice(0, 2000))
+        setNotice('Dictation added. Check or edit the transcript before getting feedback.')
+      }
     }
     r.onerror = (e) => {
-      if (recognizer.current === r && e.error !== 'aborted')
+      if (recognizer.current === r && e.error !== 'aborted') {
+        heard = true
         setNotice(
           e.error === 'no-speech'
             ? 'No speech detected. Try again or type.'
             : 'Dictation could not start. Check mic permissions or type.',
         )
+      }
     }
     r.onend = () => {
       if (recognizer.current === r) {
         recognizer.current = null
         setMic('')
+        if (!heard) setNotice('Nothing was transcribed. Try dictation again or type your answer.')
       }
     }
     try {
@@ -281,92 +251,11 @@ export function EnglishSpeaking() {
       setNotice('Could not start dictation. You can type instead.')
     }
   }
-  async function recordClip() {
-    if (mic === 'record') {
-      const rec = recordState.current
-      if (rec?.recorder.state === 'recording') {
-        rec.recorder.stop()
-        stopTracks(rec.stream)
-      }
-      return
-    }
-    if (
-      mic ||
-      busy ||
-      !cloudConsent ||
-      !cloud ||
-      !navigator.mediaDevices?.getUserMedia ||
-      !window.MediaRecorder
-    )
-      return
-    stopVoice()
-    setNotice('')
-    setAudio('')
-    const ticket = ++micTicket.current
-    setMic('starting')
-    let stream
-    try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        audio: { echoCancellation: true, channelCount: 1 },
-        video: false,
-      })
-      if (!alive.current || micTicket.current !== ticket) {
-        stopTracks(stream)
-        return
-      }
-      const recorder = new MediaRecorder(stream, { audioBitsPerSecond: 64000 })
-      const chunks = []
-      const rec = { recorder, stream, timer: null }
-      recordState.current = rec
-      recorder.ondataavailable = (e) => {
-        if (e.data.size) chunks.push(e.data)
-      }
-      recorder.onerror = () => {
-        if (recordState.current === rec) {
-          clearMic()
-          setNotice('Could not capture audio. Try dictation or type.')
-        }
-      }
-      recorder.onstop = async () => {
-        clearTimeout(rec.timer)
-        stopTracks(stream)
-        if (recordState.current !== rec || !alive.current) return
-        recordState.current = null
-        setMic('processing')
-        try {
-          const clip = await clipToWav(new Blob(chunks, { type: recorder.mimeType }))
-          if (alive.current && micTicket.current === ticket) {
-            setAudio(clip)
-            setNotice('Clip ready. Tap Send audio to let the coach listen, or discard it.')
-          }
-        } catch {
-          if (alive.current && micTicket.current === ticket)
-            setNotice('Could not prepare this clip. Try again or use dictation.')
-        } finally {
-          if (alive.current && micTicket.current === ticket) setMic('')
-        }
-      }
-      recorder.start()
-      setMic('record')
-      rec.timer = setTimeout(() => {
-        if (recorder.state === 'recording') {
-          recorder.stop()
-          stopTracks(stream)
-        }
-      }, 18000)
-    } catch (err) {
-      stopTracks(stream)
-      if (alive.current && ticket === micTicket.current) {
-        clearMic()
-        setNotice(errorText(err))
-      }
-    }
-  }
   function newSession(nextTopic = topic, index = startIndex) {
     clearMic()
-    stopRequest()
     stopVoice()
     setWarmup(null)
+    setShowDictationConsent(false)
     setTopic(nextTopic)
     setStartIndex(index)
     setPrompt('')
@@ -376,13 +265,10 @@ export function EnglishSpeaking() {
     setLatest(null)
     setRecap(false)
     setNotice('')
-    setAudio('')
   }
   function repeat(text, warmupIndex = null) {
     clearMic()
-    stopRequest()
     stopVoice()
-    setAudio('')
     setDraft('')
     setTab('coach')
     setRecap(false)
@@ -394,6 +280,7 @@ export function EnglishSpeaking() {
   function switchTab(next) {
     closeMedia()
     setTab(next)
+    setShowDictationConsent(false)
     setNotice('')
     setWarmup(null)
   }
@@ -419,57 +306,37 @@ export function EnglishSpeaking() {
   }
   const question = target ? 'Say: ' + target : prompt || opening[startIndex % opening.length]
   const correctionSpeech = (result) =>
-    [
-      ...(result.corrections || []).flatMap((c) => ['Try saying: ' + c.better + '.', c.why]),
-      ...(result.pronunciation
-        ? ['Practise ' + result.pronunciation.word + '. ' + result.pronunciation.cue]
-        : []),
-      result.tip,
-    ]
+    [...result.corrections.flatMap((c) => ['Try saying: ' + c.better + '.', c.why]), result.tip]
       .filter(Boolean)
       .join(' ')
-  async function submit() {
-    if (busy || mic || (!draft.trim() && !audio) || !question) return
-    const typed = draft.trim(),
-      clip = audio,
+  function nextPrompt(preferred) {
+    const seen = new Set([question, ...history.map((turn) => turn.question)])
+    if (preferred && !seen.has(preferred)) return preferred
+    for (let offset = 1; offset <= opening.length; offset++) {
+      const candidate = opening[(startIndex + history.length + offset) % opening.length]
+      if (!seen.has(candidate)) return candidate
+    }
+    return opening[(startIndex + history.length + 1) % opening.length]
+  }
+  function submit() {
+    const text = draft.trim(),
       isRetry = !!target
+    if (mic || !text || !question) return
     setNotice('')
     stopVoice()
-    setBusy(true)
-    const controller = new AbortController()
-    coachRequest.current?.abort()
-    coachRequest.current = controller
-    let report = null,
-      source = 'Practice guide'
-    if (cloud && cloudConsent) {
-      try {
-        const payload = { prompt: question, answer: typed, language, target }
-        if (clip) payload.audio = clip
-        report = await readCoach(payload, controller.signal)
-        source = clip ? 'Audio review' : 'AI text review'
-      } catch {}
-    }
-    if (coachRequest.current !== controller || !alive.current || controller.signal.aborted) return
-    coachRequest.current = null
-    setBusy(false)
-    setAudio('')
-    if (!report && !typed) {
-      setNotice(
-        'The audio coach could not review that clip. No score was given. Try a short clip again, or use dictation for text feedback.',
-      )
-      return
-    }
-    if (!report && cloudConsent && cloud)
-      setNotice('AI coach unavailable. Showing local text feedback instead.')
-    const text = report?.transcript || typed
-    report ||= localReview(text, topic, language)
-    const turn = { ...report, source, text, question, clipReviewed: source === 'Audio review' }
+    const turn = { ...localReview(text, topic, language), text, question }
     if (isRetry) {
       const same = normalize(text) === normalize(target)
       turn.tip =
         (same
-          ? 'The text matches the practice line. '
-          : 'Compare these words with the practice line: ' + target + '. ') + (turn.tip || '')
+          ? language === 'hi'
+            ? 'Text practice line se match karta hai. '
+            : 'The text matches the practice line. '
+          : (language === 'hi'
+              ? 'Is practice line se apna text compare karo: '
+              : 'Compare your text with the practice line: ') +
+            target +
+            '. ') + (turn.tip || '')
     }
     setDraft('')
     setLatest(turn)
@@ -480,7 +347,7 @@ export function EnglishSpeaking() {
         if (voiceOn) speak('Practice complete. Let’s review three things to work on.')
         return
       }
-      const next = report.followup || opening[(startIndex + history.length + 1) % opening.length]
+      const next = nextPrompt(turn.followup)
       setPrompt(next)
       setLatest(null)
       if (voiceOn) speak(next)
@@ -495,22 +362,20 @@ export function EnglishSpeaking() {
       )
   }
   function advance() {
-    const next = latest?.followup || opening[(startIndex + history.length) % opening.length]
+    const next = nextPrompt(latest?.followup)
     setLatest(null)
     setTarget('')
     setPrompt(next)
     setDraft('')
-    setAudio('')
     if (voiceOn) speak(next)
   }
+  useEffect(() => {
+    if ((latest || recap) && tab === 'coach') reviewPanel.current?.focus()
+  }, [latest, recap, tab])
   const recapLines = [
     ...new Set(
       history.flatMap((r) =>
-        [
-          ...(r.corrections || []).map((c) => c.better + '. ' + c.why),
-          ...(r.pronunciation ? [r.pronunciation.word + ': ' + r.pronunciation.cue] : []),
-          r.tip,
-        ].filter(Boolean),
+        [...(r.corrections || []).map((c) => c.better + '. ' + c.why), r.tip].filter(Boolean),
       ),
     ),
   ].slice(0, 3)
@@ -518,7 +383,7 @@ export function EnglishSpeaking() {
     <>
       <Intro
         title="English Speaking Practice"
-        sub="Talk with Asha, practise clearer answers, and build confidence one turn at a time."
+        sub="Listen, speak or type, then revise your answer. No account or API key needed."
       />
       <nav className="speaking-tools" aria-label="Speaking tools">
         {[
@@ -678,46 +543,34 @@ export function EnglishSpeaking() {
                   onChange={setVoiceChoice}
                 />
               )}
-              <label className="speaking-check">
-                <input
-                  type="checkbox"
-                  checked={dictationConsent}
-                  onChange={(e) => {
-                    clearMic()
-                    setDictationConsent(e.target.checked)
-                  }}
-                />{' '}
-                Allow browser dictation. Your browser may use its speech service.
-              </label>
-              {cloud ? (
-                <label className="speaking-check">
-                  <input
-                    type="checkbox"
-                    checked={cloudConsent}
-                    onChange={(e) => {
-                      clearMic()
-                      stopRequest()
-                      setAudio('')
-                      setCloudConsent(e.target.checked)
-                    }}
-                  />{' '}
-                  Enable AI feedback. Send only the text or short audio clip you submit to OpenRouter and
-                  its model provider. Don’t share personal information.
-                </label>
-              ) : (
-                <p className="note">
-                  Cloud audio analysis is unavailable here. The practice guide can review typed or
-                  dictated text, not pronunciation.
-                </p>
-              )}
+              <Select
+                label="Playback speed"
+                value={voiceSpeed}
+                options={[
+                  ['natural', 'Normal playback'],
+                  ['slow', 'Slow playback'],
+                ]}
+                onChange={setVoiceSpeed}
+              />
               <p className="note">
-                CareerHub doesn’t save your recording. A pronunciation cue is a suggestion about clarity,
-                not an accent grade.
+                Grammar feedback runs in this browser. Dictation is optional and may use your browser’s
+                speech service. CareerHub does not upload or save your voice or camera.
               </p>
+              {dictationConsent && (
+                <button
+                  className="btn secondary"
+                  onClick={() => {
+                    clearMic()
+                    setDictationConsent(false)
+                  }}
+                >
+                  Turn off dictation
+                </button>
+              )}
             </details>
           </section>
           {recap && !target ? (
-            <section className="panel padded speaking-stack">
+            <section ref={reviewPanel} tabIndex={-1} className="panel padded speaking-stack">
               <h2>Interview recap</h2>
               <p>Three answers complete. Here’s what to practise next:</p>
               <ol>
@@ -737,10 +590,7 @@ export function EnglishSpeaking() {
                 </button>
               </div>
               {history
-                .flatMap((x) => [
-                  ...(x.corrections || []).map((c) => c.better),
-                  ...(x.pronunciation ? [x.pronunciation.word] : []),
-                ])
+                .flatMap((x) => [...(x.corrections || []).map((c) => c.better)])
                 .filter((x, i, a) => a.indexOf(x) === i)
                 .slice(0, 5)
                 .map((x) => (
@@ -767,7 +617,7 @@ export function EnglishSpeaking() {
                 </div>
                 <button
                   className="btn secondary"
-                  disabled={!!mic || busy}
+                  disabled={!!mic}
                   onClick={() => speak(target || question)}
                 >
                   <Volume2 size={16} />
@@ -782,88 +632,54 @@ export function EnglishSpeaking() {
                 value={draft}
                 placeholder="Use the mic or type in English."
                 onChange={setDraft}
-                disabled={busy || !!audio}
+                disabled={!!mic}
               />
               <div className="speaking-actions">
-                {dictationConsent && !audio && (
-                  <button
-                    className="btn secondary"
-                    disabled={busy || (!!mic && mic !== 'dictation')}
-                    onClick={dictate}
-                  >
-                    {mic === 'dictation' ? <Square size={15} /> : <Mic size={16} />}{' '}
-                    {mic === 'dictation' ? 'Stop dictation' : 'Dictate answer'}
-                  </button>
-                )}
-                {cloud && cloudConsent && !audio && (
-                  <button
-                    className="btn secondary"
-                    disabled={busy || (!!mic && mic !== 'record')}
-                    onClick={recordClip}
-                  >
-                    {mic === 'record' ? <Square size={15} /> : <Mic size={16} />}{' '}
-                    {mic === 'record' ? 'Stop recording' : 'Record audio for feedback'}
-                  </button>
-                )}
-                {audio && (
-                  <button
-                    className="btn secondary"
-                    disabled={busy}
-                    onClick={() => {
-                      setAudio('')
-                      setNotice('Clip discarded.')
-                    }}
-                  >
-                    Discard clip
-                  </button>
-                )}
-                <button
-                  className="btn"
-                  onClick={submit}
-                  disabled={busy || !!mic || (!audio && !draft.trim())}
-                >
-                  {busy
-                    ? 'Checking…'
-                    : audio
-                      ? 'Send audio'
-                      : mode === 'interview' && !target
-                        ? 'Submit answer'
-                        : 'Get feedback'}
+                <button className="btn secondary" onClick={() => dictate()}>
+                  {mic ? <Square size={15} /> : <Mic size={16} />}
+                  {mic ? 'Stop dictation' : 'Dictate answer'}
+                </button>
+                <button className="btn" onClick={submit} disabled={!!mic || !draft.trim()}>
+                  {mode === 'interview' && !target ? 'Submit answer' : 'Get feedback'}
                   <ArrowRight size={16} />
                 </button>
-                {!dictationConsent && (
-                  <button
-                    className="btn secondary"
-                    onClick={() => {
-                      const settings = document.querySelector('.speaking-settings')
-                      if (settings) {
-                        settings.open = true
-                        settings.querySelector('summary')?.focus()
-                      }
-                    }}
-                  >
-                    Mic settings
-                  </button>
-                )}
               </div>
+              {showDictationConsent && (
+                <div className="speaking-correction">
+                  <p>
+                    Dictation turns speech into editable text. Your browser may send speech to its
+                    recognition service. CareerHub checks only the final text, not pronunciation.
+                  </p>
+                  <div className="speaking-actions">
+                    <button
+                      className="btn"
+                      onClick={() => {
+                        setDictationConsent(true)
+                        setShowDictationConsent(false)
+                        dictate(true)
+                      }}
+                    >
+                      Allow and start
+                    </button>
+                    <button className="btn secondary" onClick={() => setShowDictationConsent(false)}>
+                      Keep typing
+                    </button>
+                  </div>
+                </div>
+              )}
               {mic && (
                 <p className="note" role="status">
-                  {mic === 'record'
-                    ? 'Recording a short clip…'
-                    : mic === 'dictation'
-                      ? 'Listening for dictation…'
-                      : 'Preparing microphone audio…'}
+                  Listening for dictation…
                 </p>
               )}
               {target && (
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={!!mic}
                   onClick={() => {
                     setWarmup(null)
                     setTarget('')
                     setLatest(null)
-                    setAudio('')
                     setDraft('')
                   }}
                 >
@@ -873,7 +689,7 @@ export function EnglishSpeaking() {
               {!target && !latest && mode === 'learn' && (
                 <button
                   className="btn secondary"
-                  disabled={busy || !!mic}
+                  disabled={!!mic}
                   onClick={() => {
                     newSession(topic, startIndex + 1)
                     if (voiceOn) speak(opening[(startIndex + 1) % opening.length])
@@ -885,15 +701,20 @@ export function EnglishSpeaking() {
             </section>
           )}
           {latest && !recap && (
-            <section className="panel padded speaking-stack" aria-live="polite">
+            <section
+              ref={reviewPanel}
+              tabIndex={-1}
+              className="panel padded speaking-stack"
+              aria-live="polite"
+            >
               <div className="speaking-question">
                 <div>
-                  <small>{latest.source}</small>
+                  <small>Browser grammar check</small>
                   <h2>Asha’s feedback</h2>
                 </div>
                 <button
                   className="btn secondary"
-                  disabled={!!mic || busy}
+                  disabled={!!mic}
                   onClick={() => speak(correctionSpeech(latest), language === 'hi' ? 'hi-IN' : 'en-IN')}
                 >
                   <Volume2 size={16} />
@@ -901,7 +722,7 @@ export function EnglishSpeaking() {
                 </button>
               </div>
               <p className="note">
-                {latest.clipReviewed ? 'Heard: ' : 'Your answer: '}
+                Your answer:
                 {latest.text}
               </p>
               {latest.corrections?.map((c, i) => (
@@ -911,11 +732,7 @@ export function EnglishSpeaking() {
                   </span>
                   <p>{c.why}</p>
                   <div className="speaking-actions">
-                    <button
-                      className="btn secondary"
-                      disabled={!!mic || busy}
-                      onClick={() => speak(c.better)}
-                    >
+                    <button className="btn secondary" disabled={!!mic} onClick={() => speak(c.better)}>
                       Listen
                     </button>
                     <button className="btn secondary" onClick={() => saveRetry(c.better)}>
@@ -924,44 +741,15 @@ export function EnglishSpeaking() {
                   </div>
                 </div>
               ))}
-              {latest.pronunciation ? (
-                <div className="speaking-correction">
-                  <strong>Pronunciation: {latest.pronunciation.word}</strong>
-                  <p>{latest.pronunciation.cue}</p>
-                  <div className="speaking-actions">
-                    <button
-                      className="btn secondary"
-                      disabled={!!mic || busy}
-                      onClick={() => speak(latest.pronunciation.word)}
-                    >
-                      Listen to word
-                    </button>
-                    <button
-                      className="btn secondary"
-                      onClick={() => saveRetry(latest.pronunciation.word)}
-                    >
-                      Save word
-                    </button>
-                  </div>
-                </div>
-              ) : (
-                <p className="note">
-                  {latest.clipReviewed
-                    ? 'No clear pronunciation issue was identified in this clip.'
-                    : 'Text review does not assess pronunciation.'}
-                </p>
-              )}
+              <p className="note">Feedback is based on your text, not pronunciation.</p>
               <p>{latest.tip}</p>
               <div className="speaking-actions">
                 <button
                   className="btn secondary"
-                  disabled={!!mic || busy}
+                  disabled={!!mic}
                   onClick={() =>
                     repeat(
-                      latest.corrections?.[0]?.better ||
-                        latest.pronunciation?.word ||
-                        target ||
-                        latest.text.slice(0, 180),
+                      latest.corrections?.[0]?.better || target || latest.text.slice(0, 180),
                       warmup,
                     )
                   }
@@ -971,7 +759,7 @@ export function EnglishSpeaking() {
                 {warmup !== null && warmup + 1 < retry.length ? (
                   <button
                     className="btn"
-                    disabled={!!mic || busy}
+                    disabled={!!mic}
                     onClick={() => repeat(retry[warmup + 1], warmup + 1)}
                   >
                     Next saved item <ArrowRight size={16} />
@@ -979,7 +767,7 @@ export function EnglishSpeaking() {
                 ) : warmup !== null ? (
                   <button
                     className="btn"
-                    disabled={!!mic || busy}
+                    disabled={!!mic}
                     onClick={() => {
                       switchTab('retry')
                       setTarget('')
@@ -990,7 +778,7 @@ export function EnglishSpeaking() {
                     Finish warm-up
                   </button>
                 ) : (
-                  <button className="btn" disabled={!!mic || busy} onClick={advance}>
+                  <button className="btn" disabled={!!mic} onClick={advance}>
                     Next question <ArrowRight size={16} />
                   </button>
                 )}

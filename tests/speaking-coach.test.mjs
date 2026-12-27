@@ -68,3 +68,17 @@ test('follow-ups adapt to the topic and recognizable words without grading', () 
   )
   assert.equal(localReview('I am agree. '.repeat(1000), 'daily').corrections.length, 1)
 })
+
+test('local review helps with agreement and articles without changing valid project descriptions', () => {
+  assert.deepEqual(
+    localReview('We has built a app. I is learning Java.', 'interview').corrections.map((x) => x.better),
+    ['We have built', 'an app', 'I am learning'],
+  )
+  const valid = 'We have built an app. I am learning Java. He has finished an assignment.'
+  assert.deepEqual(localReview(valid, 'interview').corrections, [])
+  assert.equal(localReview('I am agree.', 'daily', 'hi').corrections[0].better, 'I agree')
+  assert.equal(
+    localReview('I look forward to meet you.', 'intro').corrections[0].better,
+    'look forward to meeting',
+  )
+})

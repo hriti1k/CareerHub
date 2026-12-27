@@ -163,9 +163,9 @@ with hints, spoken examples, and a jump-to-puzzle control.
 Asha's voice uses on-device voices when available. Text practice, the word and
 sentence games, and the browser-local retry list do not need an API key.
 
-If the existing server-side `OPENROUTER_API_KEY` is configured, users can opt
-in to AI reviews of submitted text or short microphone clips. Pronunciation
-feedback requires an actual submitted audio clip, is tentative, and is not an
-accent or proficiency score. The audio route only selects a free audio model
-and does not store clips in CareerHub. If the provider is unavailable, text
-practice still works. Round One and Interview Practice are unchanged.
+Use Dictate answer to create an editable transcript, or type. The on-device
+review gives feedback on common grammar patterns and lets you retry or save a
+correction. Use slow playback to listen and repeat. It doesn't judge your
+pronunciation, and CareerHub doesn't upload or store microphone clips.
+Browser dictation may use a browser speech service. Round One and Interview
+Practice are unchanged.

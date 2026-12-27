@@ -12,6 +12,10 @@ export const topics = [
       'Describe a small problem you faced this week and how you handled it.',
       'Compare studying alone with studying in a group. Which do you prefer?',
       'Imagine a friend is visiting your city. How would you plan the afternoon?',
+      'Explain how to get from your college gate to your favourite spot on campus.',
+      'Ask someone politely to repeat a detail you missed.',
+      'Recommend a book, game, or film without giving away the ending.',
+      'Explain an everyday task to someone trying it for the first time.',
     ],
   },
   {
@@ -26,6 +30,10 @@ export const topics = [
       'Imagine introducing yourself to a new teammate. What would you want them to know?',
       'Give a short introduction for an internship or campus event.',
       'Describe one strength you have been developing. What helped you improve?',
+      'Introduce yourself to a mentor and ask one question about what to learn next.',
+      'Explain what you enjoy about computer science without using technical jargon.',
+      'Introduce yourself before a group presentation. How would you describe your role?',
+      'Tell an internship recruiter about one project that reflects your interests.',
     ],
   },
   {
@@ -40,6 +48,10 @@ export const topics = [
       'Tell me about a disagreement during a group project. How did you handle it?',
       'Describe a mistake you made. What would you do differently next time?',
       'What questions would you ask the interviewer to understand this role better?',
+      'Walk through a bug you fixed. How did you check that your fix worked?',
+      'How would you explain your favourite project to a nontechnical teammate?',
+      'Tell me about a time you needed to ask for help. What did you try first?',
+      'If you joined a team with an unfamiliar codebase, what would you do in your first week?',
     ],
   },
 ]
@@ -89,6 +101,44 @@ const pastBase = {
 const replaceMatch = (m, fixed) =>
   /^\p{Lu}/u.test(m[0]) ? fixed.charAt(0).toUpperCase() + fixed.slice(1) : fixed
 const rules = [
+  {
+    pattern:
+      /\b(I|you|we|they)\s+has\s+(been|finished|completed|worked|built|studied|learned|learnt)\b/giu,
+    better: (m) => m[1] + ' have ' + m[2],
+    en: 'Use “have” with I, you, we, and they.',
+    hi: 'I, you, we aur they ke saath “have” use karo.',
+  },
+  {
+    pattern: /\b(he|she|it)\s+have\s+(been|finished|completed|worked|built|studied|learned|learnt)\b/giu,
+    better: (m) => m[1] + ' has ' + m[2],
+    en: 'Use “has” with he, she, and it.',
+    hi: 'He, she aur it ke saath “has” use karo.',
+  },
+  {
+    pattern: /\b(I)\s+(is|are)\s+(a|an|not|currently|learning|studying|working)\b/giu,
+    better: (m) => 'I am ' + m[3],
+    en: 'Use “am” with “I”.',
+    hi: '“I” ke saath “am” use karo.',
+  },
+  {
+    pattern: /\b(we|they)\s+is\s+(not|currently|learning|studying|working)\b/giu,
+    better: (m) => m[1] + ' are ' + m[2],
+    en: 'Use “are” with we and they.',
+    hi: 'We aur they ke saath “are” use karo.',
+  },
+  {
+    pattern: /\b(a)\s+(internship|assignment|example|interview|idea|app)\b/giu,
+    better: (m) => replaceMatch(m, 'an ' + m[2]),
+    en: 'Use “an” before a vowel sound.',
+    hi: 'Vowel sound se pehle “an” use karo.',
+  },
+  {
+    pattern: /\b(look(?:s|ed|ing)?\s+forward\s+to)\s+(meet|hear|learn|work|talk|join)\b/giu,
+    better: (m) => m[1] + ' ' + m[2].toLowerCase() + 'ing',
+    en: 'After “look forward to”, use the -ing form.',
+    hi: '“Look forward to” ke baad verb ka -ing form use karo.',
+  },
+
   {
     pattern: /\bI\s+am\s+(not\s+)?agree\b/giu,
     better: (m) => (m[1] ? 'I do not agree' : 'I agree'),
