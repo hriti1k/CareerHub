@@ -8,7 +8,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'"
+          "value": "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://ce.judge0.com; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'"
         },
         {
           "key": "X-Frame-Options",
@@ -24,7 +24,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), geolocation=(), payment=(), microphone=(self)"
+          "value": "camera=(self), geolocation=(), payment=(), microphone=(self)"
         },
         {
           "key": "Cross-Origin-Opener-Policy",

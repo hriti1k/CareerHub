@@ -436,6 +436,9 @@ export function Home() {
         </div>
       </section>
       <section className="block-section">
+        <a className="textlink" href="/round-one.html">Round One Dashboard · Interviews, coding and quizzes <ArrowRight size={17} /></a>
+      </section>
+      <section className="block-section">
         <div className="between sec-head">
           <h2>Career tools</h2>
           <Link to="tools" className="textlink">

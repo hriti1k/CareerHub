@@ -4,13 +4,13 @@ import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 export const root = fileURLToPath(new URL('../dist/', import.meta.url))
 export const policy =
-  "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'"
+  "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://ce.judge0.com; worker-src 'self' blob:; media-src 'self' blob:; manifest-src 'self'"
 export const headers = {
   'Content-Security-Policy': policy,
   'X-Frame-Options': 'DENY',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
-  'Permissions-Policy': 'camera=(), geolocation=(), payment=(), microphone=(self)',
+  'Permissions-Policy': 'camera=(self), geolocation=(), payment=(), microphone=(self)',
   'Cross-Origin-Opener-Policy': 'same-origin',
   'Cross-Origin-Resource-Policy': 'same-origin',
   'Cache-Control': 'no-store',
