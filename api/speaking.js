@@ -1,5 +1,5 @@
 import { limiter } from '../server/service.mjs'
-import { runSpeaking, speakingRequest } from '../server/speaking.mjs'
+import { runSpeaking, speakingFailureCode, speakingRequest } from '../server/speaking.mjs'
 const perMinute = limiter(15, 60000),
   daily = limiter(100, 86400000)
 export default async function handler(req, res) {
@@ -20,7 +20,7 @@ export default async function handler(req, res) {
   if (!perMinute('coach') || !daily('coach')) return res.status(429).end()
   try {
     return res.json(await runSpeaking(data, key))
-  } catch {
-    return res.status(503).end()
+  } catch (error) {
+    return res.status(503).json({ code: speakingFailureCode(error) })
   }
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { runSpeaking, speakingRequest, speakingResult } from '../server/speaking.mjs'
+import { runSpeaking, speakingFailureCode, speakingRequest, speakingResult } from '../server/speaking.mjs'
 
 function sample() {
   const wav = Buffer.alloc(3244)
@@ -66,4 +66,27 @@ test('audio is sent to the audio-capable free model and not to the text path', a
     )
     assert.equal(response.transcript, audio ? 'A test' : '')
   }
+})
+
+test('failures expose only fixed codes, never provider messages or submitted content', async () => {
+  const data = { prompt: 'Practice prompt', answer: 'Private sample', audio: '', language: 'en' }
+  const privateMessage = 'placeholder key and private practice data'
+  const cases = [
+    [async () => new Response(privateMessage, { status: 401 }), 'provider_http_401'],
+    [async () => new Response(privateMessage, { status: 429 }), 'provider_http_429'],
+    [async () => Response.json({ error: { code: 402, message: privateMessage } }), 'provider_http_402'],
+    [async () => Response.json({ error: { code: privateMessage } }), 'provider_error'],
+    [async () => new Response(privateMessage), 'provider_invalid_response'],
+    [async () => Response.json({ choices: [{ message: { content: privateMessage } }] }), 'coach_response_unclear'],
+    [async () => { throw new DOMException(privateMessage, 'TimeoutError') }, 'provider_timeout'],
+    [async () => { throw new Error(privateMessage) }, 'provider_network'],
+  ]
+  for (const [request, code] of cases) {
+    await assert.rejects(runSpeaking(data, 'not-a-secret', request), (error) => {
+      assert.equal(speakingFailureCode(error), code)
+      assert.equal(error.message, 'Coach unavailable')
+      return true
+    })
+  }
+  assert.equal(speakingFailureCode({ code: privateMessage }), 'coach_unavailable')
 })

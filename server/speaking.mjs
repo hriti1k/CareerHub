@@ -84,6 +84,22 @@ export function speakingResult(raw, hasAudio) {
     tip,
   }
 }
+class SpeakingFailure extends Error {
+  constructor(code) {
+    super('Coach unavailable')
+    this.code = code
+  }
+}
+
+export function speakingFailureCode(error) {
+  return error instanceof SpeakingFailure ? error.code : 'coach_unavailable'
+}
+
+function providerCode(status) {
+  if (Number.isInteger(status) && status >= 400 && status <= 599) return 'provider_http_' + status
+  return 'provider_error'
+}
+
 export async function runSpeaking(data, key, request = fetch) {
   const { audio, language, prompt, answer, target } = data
   const instruction =
@@ -111,9 +127,16 @@ export async function runSpeaking(data, key, request = fetch) {
         { role: 'user', content: user },
       ],
     }),
+  }).catch((error) => {
+    throw new SpeakingFailure(error?.name === 'TimeoutError' ? 'provider_timeout' : 'provider_network')
   })
-  if (!res.ok) throw Error('Coach unavailable')
-  const review = speakingResult((await res.json()).choices?.[0]?.message?.content, !!audio)
-  if (!review) throw Error('Coach response unclear')
+  if (!res.ok) throw new SpeakingFailure(providerCode(res.status))
+  const body = await res.json().catch(() => {
+    throw new SpeakingFailure('provider_invalid_response')
+  })
+  const upstreamError = body?.error || body?.choices?.[0]?.error
+  if (upstreamError) throw new SpeakingFailure(providerCode(upstreamError.code))
+  const review = speakingResult(body?.choices?.[0]?.message?.content, !!audio)
+  if (!review) throw new SpeakingFailure('coach_response_unclear')
   return review
 }
