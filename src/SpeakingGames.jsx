@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import {
+  ArrowLeft,
   ArrowRight,
   AudioLines,
   ChevronDown,
@@ -13,6 +14,7 @@ import {
 import {
   correctArrangement,
   gameChallenges,
+  gameModeTotal,
   gameTiles,
   resolvedGameAnswer,
   speakingGameLevels,
@@ -29,11 +31,12 @@ export function SpeakingGames({ speak, onRepeat }) {
   const [mode, setMode] = useState('word')
   const [level, setLevel] = useState('beginner')
   const [index, setIndex] = useState(0)
-  const [shuffle, setShuffle] = useState(0)
+  const [jump, setJump] = useState('')
+  const [jumpError, setJumpError] = useState('')
   const [round, setRound] = useState(EMPTY)
   const challenges = gameChallenges(mode, level)
   const challenge = challenges[index]
-  const tiles = gameTiles(mode, challenge, shuffle)
+  const tiles = gameTiles(mode, challenge)
   const selected = round.selected.map((id) => tiles.find((tile) => tile.id === id)?.text)
   const isWord = mode === 'word'
   const unit = isWord ? 'letter' : 'word'
@@ -55,20 +58,37 @@ export function SpeakingGames({ speak, onRepeat }) {
     if (mode === next) return
     setMode(next)
     setIndex(0)
-    setShuffle(0)
+    setJump('')
+    setJumpError('')
     setRound(EMPTY)
   }
   const changeLevel = (next) => {
     setLevel(next)
     setIndex(0)
-    setShuffle(0)
+    setJump('')
+    setJumpError('')
     setRound(EMPTY)
   }
-  const next = () => {
-    setIndex((index + 1) % challenges.length)
-    setShuffle((value) => (index + 1 === challenges.length ? value + 1 : value))
+  const goTo = (position) => {
+    if (position === index) {
+      setJump('')
+      setJumpError('')
+      return
+    }
+    setIndex(position)
+    setJump('')
+    setJumpError('')
     setRound(EMPTY)
     requestAnimationFrame(() => promptRef.current?.focus())
+  }
+  const submitJump = (event) => {
+    event.preventDefault()
+    const value = Number(jump)
+    if (!/^\d+$/.test(jump.trim()) || value < 1 || value > challenges.length) {
+      setJumpError('Enter a puzzle number from 1 to ' + challenges.length + '.')
+      return
+    }
+    goTo(value - 1)
   }
   const add = (tile, event) => {
     if (finished || round.selected.includes(tile.id)) return
@@ -105,6 +125,10 @@ export function SpeakingGames({ speak, onRepeat }) {
         <div>
           <h2 id={uid + '-title'}>Speaking games</h2>
           <p>Build the answer, hear it, then say it yourself.</p>
+          <p className="note">
+            {gameModeTotal('word') + gameModeTotal('sentence')} puzzles total · {gameModeTotal(mode)} in{' '}
+            {isWord ? 'Word Builder' : 'Sentence Builder'}
+          </p>
         </div>
       </div>
       <div className="speaking-game-controls">
@@ -129,7 +153,7 @@ export function SpeakingGames({ speak, onRepeat }) {
           >
             {speakingGameLevels.map(([value, label]) => (
               <option key={value} value={value}>
-                {label}
+                {label} ({gameChallenges(mode, value).length})
               </option>
             ))}
           </select>
@@ -137,6 +161,31 @@ export function SpeakingGames({ speak, onRepeat }) {
         </div>
       </div>
 
+      <form className="speaking-game-jump" onSubmit={submitJump}>
+        <label htmlFor={uid + '-jump'}>Jump to puzzle</label>
+        <input
+          id={uid + '-jump'}
+          inputMode="numeric"
+          pattern="[0-9]*"
+          maxLength={4}
+          value={jump}
+          onChange={(e) => {
+            setJump(e.target.value)
+            setJumpError('')
+          }}
+          aria-describedby={jumpError ? uid + '-error' : undefined}
+          aria-invalid={!!jumpError}
+          placeholder={'1–' + challenges.length}
+        />
+        <button className="btn secondary" type="submit">
+          Go
+        </button>
+        {jumpError && (
+          <small id={uid + '-error'} role="status">
+            {jumpError}
+          </small>
+        )}
+      </form>
       <div className="speaking-game-board">
         <div className="speaking-game-prompt">
           <span className="speaking-game-eyebrow">
@@ -216,8 +265,21 @@ export function SpeakingGames({ speak, onRepeat }) {
               Show answer
             </button>
           )}
-          <button className="btn secondary" type="button" onClick={next}>
-            Next {isWord ? 'word' : 'sentence'} <ArrowRight size={15} aria-hidden="true" />
+          <button
+            className="btn secondary"
+            type="button"
+            disabled={index === 0}
+            onClick={() => goTo(index - 1)}
+          >
+            <ArrowLeft size={15} aria-hidden="true" /> Previous
+          </button>
+          <button
+            className="btn secondary"
+            type="button"
+            onClick={() => goTo((index + 1) % challenges.length)}
+          >
+            {index + 1 === challenges.length ? 'Back to first' : isWord ? 'Next word' : 'Next sentence'}{' '}
+            <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>
         <div className="speaking-game-feedback" role="status" aria-atomic="true">

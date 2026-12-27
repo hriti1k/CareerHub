@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   correctArrangement,
   gameChallenges,
+  gameModeTotal,
   gameTiles,
   resolvedGameAnswer,
   sentenceTokens,
@@ -10,21 +11,47 @@ import {
   speakingGameModes,
 } from '../src/speakingGames.mjs'
 
-test('both games have three complete difficulty banks and required starter answers', () => {
+test('800 puzzles have unique answers, valid hints, and correct per-level counts', () => {
   const ids = new Set()
+  const answers = new Set()
   for (const [mode] of speakingGameModes) {
     for (const [level] of speakingGameLevels) {
       const bank = gameChallenges(mode, level)
-      assert.equal(bank.length, 6)
+      assert.equal(bank.length, level === 'beginner' ? 134 : 133)
       for (const item of bank) {
         assert.ok(!ids.has(item.id))
         ids.add(item.id)
+        const answer = item.answer
+          .toLowerCase()
+          .replace(/[.,!?;:]/g, '')
+          .trim()
+        assert.ok(!answers.has(answer), 'Duplicate answer: ' + answer)
+        answers.add(answer)
+        if (mode === 'word') assert.match(item.answer, /^[a-z]{3,20}$/i)
+        else {
+          assert.ok(sentenceTokens(item.answer).length <= 28, item.id)
+          assert.match(item.answer, /[.?!]$/)
+          for (const alternate of item.also || []) {
+            assert.deepEqual(
+              sentenceTokens(alternate)
+                .map((x) => x.toLowerCase())
+                .sort(),
+              sentenceTokens(item.answer)
+                .map((x) => x.toLowerCase())
+                .sort(),
+              item.id,
+            )
+            assert.ok(correctArrangement(mode, item, sentenceTokens(alternate)), item.id)
+          }
+        }
         assert.ok(item.answer.length > 2 && item.clue.length > 10 && item.hint.length > 10)
         assert.ok(item.rhythm.length > 2)
       }
     }
   }
-  assert.equal(ids.size, 36)
+  assert.equal(ids.size, 800)
+  assert.equal(gameModeTotal('word'), 400)
+  assert.equal(gameModeTotal('sentence'), 400)
   assert.ok(gameChallenges('word', 'beginner').some((q) => q.answer.toUpperCase() === 'INTERVIEW'))
   assert.ok(gameChallenges('sentence', 'beginner').some((q) => q.answer === 'I am learning Java.'))
 })

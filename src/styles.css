@@ -1933,3 +1933,7 @@ main:has(> .inset) .career-chat { --chat-notice:54px; }
 .speaking-game-eyebrow{font-size:.75rem;letter-spacing:.07em;text-transform:uppercase;font-weight:650}
 .speaking-game-answer{border:1px dashed var(--border,#7778);border-radius:10px;padding:.8rem;min-height:4.5rem}
 .speaking-game-attempt{font-size:1.2rem;font-weight:700}
+
+.speaking-game-jump{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.85rem}
+.speaking-game-jump input{width:5.5rem;min-height:2.5rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:.5rem;color:var(--fg);background:var(--bg);font:inherit}
+.speaking-game-jump small{flex-basis:100%}

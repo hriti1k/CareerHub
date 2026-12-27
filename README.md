@@ -158,6 +158,8 @@ Open **English Speaking Practice** from the dashboard or All Career Tools.
 Use Learning mode for feedback after a turn or Interview mode for a three-turn recap.
 The optional camera is a local preview only. Read prompts without a microphone,
 or opt into browser dictation (which may use the browser's speech service).
+The two puzzle builders offer 400 words and 400 sentences across three levels,
+with hints, spoken examples, and a jump-to-puzzle control.
 Asha's voice uses on-device voices when available. Text practice, the word and
 sentence games, and the browser-local retry list do not need an API key.
 
