@@ -357,3 +357,38 @@ test('Java starter and pasted public Main support both runner filenames without 
   assert.equal(sent,starter)
  }finally{global.fetch=original}
 })
+
+test('All Round One DSA levels open without affecting timed coding locks or existing progress',async()=>{
+ const h=interviewHarness(),{a,el,ctx}=h
+ h.ctx.confirm=()=>true
+ a.go(5)
+ const levelOptions=el('article').innerHTML.split('<select id="stage"')[1].split('</select>')[0]
+ assert.equal((levelOptions.match(/<option value="\d+"/g)||[]).length,100)
+ assert.doesNotMatch(el('article').innerHTML,/Locked/)
+ const stage=el('#stage')
+ for(const bad of ['101','10.5','-1','invalid']){
+  stage.value=bad;a.start();assert.equal(h.session,null)
+ }
+ vm.runInContext('Object.assign(track(),{cleared:2,solved:[0,1]})',ctx)
+ stage.value='3';a.start()
+ assert.equal(h.session.score,2);assert.equal(h.session.index,2)
+ a.finish()
+ a.go(5)
+ assert.match(el('article').innerHTML,/Level 2 · Completed/);assert.match(el('article').innerHTML,/Level 3 · Recommended · 2\/10/)
+ stage.value='100';a.start()
+ assert.equal(h.session.stage,100);assert.equal(h.session.score,0);assert.equal(h.session.end,0)
+ ctx.evaluateCase=async(_,input)=>({output:h.session.items[h.session.index].cases.find(c=>c[0]===input)[1]})
+ await a.run();await a.submit()
+ a.finish();a.go(5)
+ assert.match(el('article').innerHTML,/Level 100 · 1\/10/)
+ a.start();assert.equal(h.session.score,1);assert.equal(h.session.index,1)
+ for(let i=1;i<10;i++){await a.run();await a.submit()}
+ assert.match(el('article').innerHTML,/Level 100 · Completed/)
+ const saved=JSON.parse(ctx.localStorage.roundOne)
+ assert.deepEqual(saved.paths['5-0'].practiceLevels[100],Array.from({length:10},(_,i)=>i))
+ a.go(5);a.start();assert.equal(h.session.score,0);assert.equal(h.session.index,0)
+ a.go(5)
+ vm.runInContext('role=1',ctx)
+ assert.equal(vm.runInContext('dsaSolved(track(),100).length',ctx),0)
+ a.go(3);stage.value='100';a.start();assert.equal(h.session,null)
+})

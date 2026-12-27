@@ -35,8 +35,32 @@ function track(){
   const key=view+'-'+role
   return state.paths[key]??={cleared:0,solved:[]}
 }
-function nextLevel(){return Math.min(cap(),track().cleared+1)}
+const dsaStages=Array.from({length:100},(_,i)=>i+1)
+function dsaSolved(path,level){
+  // Old DSA progress stored a consecutive cleared count and one partial level.
+  if(level<=path.cleared)return Array.from({length:10},(_,i)=>i)
+  const saved=path.practiceLevels?.[level]??(level===path.cleared+1?path.solved:[])
+  return Array.isArray(saved)?[...new Set(saved.filter(i=>Number.isInteger(i)&&i>=0&&i<10))]:[]
+}
+function dsaRecommendation(path){
+  return dsaStages.find(level=>dsaSolved(path,level).length<10)
+}
+function dsaPicker(){
+  const path=track(),recommendation=dsaRecommendation(path)
+  const completed=dsaStages.filter(level=>dsaSolved(path,level).length===10).length
+  const options=dsaStages.map(level=>{
+    const solved=dsaSolved(path,level).length
+    const status=solved===10?' · Completed':(level===recommendation?' · Recommended':'')+(solved?' · '+solved+'/10':'')
+    return `<option value="${level}" ${level===(recommendation??100)?'selected':''}>Level ${level}${status}</option>`
+  }).join('')
+  return `<div class="levelbar"><div class="row spread"><b>${roles[role]} · ${completed} / 100 levels cleared</b>
+    <select id="stage" aria-label="Level">${options}</select></div>
+    <progress value="${completed}" max="100" aria-label="DSA levels completed"></progress>
+    <p>Pick any level. Each level saves your independent solutions separately for this role.</p></div>`
+}
+function nextLevel(){return view===5?(dsaRecommendation(track())??100):Math.min(cap(),track().cleared+1)}
 function levelPicker(){
+  if(view===5)return dsaPicker()
   const path=track(), top=nextLevel()
   return `<div class="levelbar"><div class="row spread"><b>${roles[role]} · ${path.cleared} / ${cap()} levels cleared</b>
     <select id="stage" aria-label="Level">${Array.from({length:cap()},(_,i)=>`<option value="${i+1}" ${i+1===top?'selected':''} ${i>=top?'disabled':''}>Level ${i+1}${i<path.cleared?' ✓':i>=top?' · Locked':''}</option>`).join('')}</select></div>
@@ -44,11 +68,19 @@ function levelPicker(){
     <p>${view===2?'Answer all 10. Get at least 7 correct to unlock the next level. Local checks estimate key concepts. Enable AI for detailed review.':'Solve all 10 independently to unlock the next level. '+path.solved.length+' / 10 saved in the current level.'}</p></div>`
 }
 function selectedLevel(){
-  const n=Number($('#stage').value)||nextLevel()
-  return Number.isInteger(n)&&n>0&&n<=nextLevel()?n:0
+  const value=$('#stage').value
+  const n=value===''?nextLevel():Number(value)
+  return Number.isInteger(n)&&n>0&&n<=(view===5?100:nextLevel())?n:0
 }
 function rememberSolved(s){
   const path=track()
+  if(view===5){
+    const solved=dsaSolved(path,s.stage)
+    if(solved.includes(s.index))return
+    ;(path.practiceLevels??={})[s.stage]=[...solved,s.index]
+    save()
+    return
+  }
   if(s.stage!==path.cleared+1)return
   if(!path.solved.includes(s.index))path.solved.push(s.index)
   save()
@@ -61,9 +93,12 @@ function startCoding(practice=false){
   const s=session
   s.stage=stage
   s.attempts={}
-  if(stage===track().cleared+1){
-    for(const j of track().solved)s.attempts[j]={done:true,assisted:false,sources:[...starters]}
-    s.score=track().solved.length
+  const path=track()
+  const saved=stage?(view===5?dsaSolved(path,stage):stage===path.cleared+1?path.solved:[]):[]
+  // DSA replays start from question 1 without dropping already-earned completion.
+  if(saved.length && (view!==5||saved.length<10)){
+    for(const j of saved)s.attempts[j]={done:true,assisted:false,sources:[...starters]}
+    s.score=saved.length
     if(s.score===10)return finish()
     s.index=items.findIndex((_,i)=>!s.attempts[i])
   }
@@ -73,6 +108,13 @@ function startCoding(practice=false){
 function levelSummary(s){
   if(!s.stage)return ''
   const path=track()
+  if(view===5){
+    const count=dsaSolved(path,s.stage).length
+    const next=dsaRecommendation(path)
+    const message=count===10?(next?'Completed · Recommended next: Level '+next:'All levels completed!'):
+      count+' / 10 saved · Resume anytime'
+    return `<h2>Level ${s.stage} · ${message}</h2>`
+  }
   const pass=view===2?s.details.length===10&&s.score>=7:s.score===10
   let message=pass?'Level passed.':view===2?'Try again. Finish all 10 with at least 7 correct.':'Finish the remaining questions to advance.'
   if(pass&&path.cleared+1===s.stage){
@@ -127,7 +169,7 @@ if(left<=0)return finish()
 if($('#clock'))$('#clock').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')
 },250)
 }
-function heading(){return `<div class="row spread"><b>${names[view]} · ${session.index+1} / ${session.items.length}</b><b id="clock"></b>${button('Finish','finish')}</div>`}
+function heading(){return `<div class="row spread"><b>${names[view]}${view===5&&session.stage?' · Level '+session.stage:''} · ${session.index+1} / ${session.items.length}</b><b id="clock"></b>${button('Finish','finish')}</div>`}
 function finish(){
 if(!session)return
 let {score,items,details,stage,feedback,lang}=session
