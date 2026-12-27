@@ -1,6 +1,8 @@
 import { extraWords } from './speakingWordsExtra.mjs'
 import { extraSentences } from './speakingSentencesExtra.mjs'
 import { advancedSentences } from './speakingSentencesAdvanced.mjs'
+import { moreWords } from './speakingWordsMore.mjs'
+import { moreSentences } from './speakingSentencesMore.mjs'
 
 // Original, local practice bank. Each item defines a spelling or one sentence
 // and a meaning-first hint. Punctuation is supplied after the sentence is built.
@@ -305,8 +307,11 @@ const bank = {
 }
 
 for (const [level] of speakingGameLevels) {
-  bank.word[level].push(...extraWords[level])
-  bank.sentence[level].push(...(level === 'advanced' ? advancedSentences : extraSentences[level]))
+  bank.word[level].push(...extraWords[level], ...moreWords[level])
+  bank.sentence[level].push(
+    ...(level === 'advanced' ? advancedSentences : extraSentences[level]),
+    ...moreSentences[level],
+  )
 }
 export const gameChallenges = (mode, level) => bank[mode]?.[level] || []
 export const gameModeTotal = (mode) =>

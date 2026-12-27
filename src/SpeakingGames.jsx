@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,6 +21,9 @@ import {
   speakingGameModes,
 } from './speakingGames.mjs'
 
+import { nextUnsolved, readGameProgress, writeGameProgress } from './speakingGameProgress.mjs'
+import { SPEAKING_GAME_KEY } from './workspaceStorage.mjs'
+
 const EMPTY = { selected: [], hinted: false, verdict: '', accepted: '' }
 
 export function SpeakingGames({ speak, onRepeat }) {
@@ -28,14 +31,34 @@ export function SpeakingGames({ speak, onRepeat }) {
   const promptRef = useRef(null)
   const checkRef = useRef(null)
   const tileRefs = useRef(new Map())
-  const [mode, setMode] = useState('word')
-  const [level, setLevel] = useState('beginner')
-  const [index, setIndex] = useState(0)
+  const [initial] = useState(readGameProgress)
+  const [mode, setMode] = useState(initial.mode)
+  const [level, setLevel] = useState(initial.level)
+  const [solved, setSolved] = useState(initial.solved)
+  const [saveFailed, setSaveFailed] = useState(false)
+  const [index, setIndex] = useState(() =>
+    Math.max(0, nextUnsolved(gameChallenges(initial.mode, initial.level), initial.solved)),
+  )
   const [jump, setJump] = useState('')
   const [jumpError, setJumpError] = useState('')
   const [round, setRound] = useState(EMPTY)
+  useEffect(() => {
+    const sync = (event) => {
+      if (
+        event.storageArea === window.localStorage &&
+        (event.key === SPEAKING_GAME_KEY || event.key === null)
+      ) {
+        setSolved(readGameProgress().solved)
+      }
+    }
+    window.addEventListener('storage', sync)
+    return () => window.removeEventListener('storage', sync)
+  }, [])
   const challenges = gameChallenges(mode, level)
   const challenge = challenges[index]
+  const completed = challenges.reduce((count, item) => count + Number(solved.has(item.id)), 0)
+  const nextIndex = nextUnsolved(challenges, solved, index)
+  const allSolved = completed === challenges.length
   const tiles = gameTiles(mode, challenge)
   const selected = round.selected.map((id) => tiles.find((tile) => tile.id === id)?.text)
   const isWord = mode === 'word'
@@ -54,17 +77,25 @@ export function SpeakingGames({ speak, onRepeat }) {
           ? 'Answer shown. Listen and try saying it yourself.'
           : ''
 
-  const changeMode = (next) => {
-    if (mode === next) return
-    setMode(next)
-    setIndex(0)
-    setJump('')
-    setJumpError('')
-    setRound(EMPTY)
+  const saveProgress = (nextMode, nextLevel, solvedId) => {
+    try {
+      const updated = writeGameProgress(window.localStorage, nextMode, nextLevel, solvedId)
+      setSolved(updated)
+      setSaveFailed(false)
+      return updated
+    } catch {
+      const updated = solvedId ? new Set([...solved, solvedId]) : solved
+      setSolved(updated)
+      setSaveFailed(true)
+      return updated
+    }
   }
-  const changeLevel = (next) => {
-    setLevel(next)
-    setIndex(0)
+  const changeSet = (nextMode, nextLevel) => {
+    if (mode === nextMode && level === nextLevel) return
+    const updated = saveProgress(nextMode, nextLevel)
+    setMode(nextMode)
+    setLevel(nextLevel)
+    setIndex(Math.max(0, nextUnsolved(gameChallenges(nextMode, nextLevel), updated)))
     setJump('')
     setJumpError('')
     setRound(EMPTY)
@@ -109,6 +140,7 @@ export function SpeakingGames({ speak, onRepeat }) {
   const check = () => {
     if (!ready) return
     const verified = correctArrangement(mode, challenge, selected)
+    if (verified) saveProgress(mode, level, challenge.id)
     setRound({
       ...round,
       verdict: verified ? 'correct' : 'wrong',
@@ -129,6 +161,11 @@ export function SpeakingGames({ speak, onRepeat }) {
             {gameModeTotal('word') + gameModeTotal('sentence')} puzzles total · {gameModeTotal(mode)} in{' '}
             {isWord ? 'Word Builder' : 'Sentence Builder'}
           </p>
+          <p className="note">
+            {completed}/{challenges.length} solved at this difficulty
+            {allSolved && ' · Level complete! You can replay any puzzle.'}
+          </p>
+          {saveFailed && <p className="note">Progress could not be saved in this browser.</p>}
         </div>
       </div>
       <div className="speaking-game-controls">
@@ -139,7 +176,7 @@ export function SpeakingGames({ speak, onRepeat }) {
               key={value}
               type="button"
               aria-pressed={value === mode}
-              onClick={() => changeMode(value)}
+              onClick={() => changeSet(value, level)}
             >
               {label}
             </button>
@@ -149,7 +186,7 @@ export function SpeakingGames({ speak, onRepeat }) {
           <select
             aria-label="Speaking games difficulty"
             value={level}
-            onChange={(event) => changeLevel(event.target.value)}
+            onChange={(event) => changeSet(mode, event.target.value)}
           >
             {speakingGameLevels.map(([value, label]) => (
               <option key={value} value={value}>
@@ -190,6 +227,7 @@ export function SpeakingGames({ speak, onRepeat }) {
         <div className="speaking-game-prompt">
           <span className="speaking-game-eyebrow">
             {isWord ? 'Word' : 'Sentence'} {index + 1} of {challenges.length}
+            {solved.has(challenge.id) && ' · Solved'}
           </span>
           <h3 tabIndex={-1} ref={promptRef}>
             {challenge.clue}
@@ -276,9 +314,10 @@ export function SpeakingGames({ speak, onRepeat }) {
           <button
             className="btn secondary"
             type="button"
-            onClick={() => goTo((index + 1) % challenges.length)}
+            disabled={!allSolved && nextIndex === index}
+            onClick={() => goTo(allSolved ? (index + 1) % challenges.length : nextIndex)}
           >
-            {index + 1 === challenges.length ? 'Back to first' : isWord ? 'Next word' : 'Next sentence'}{' '}
+            {allSolved ? 'Next to review' : isWord ? 'Next unsolved word' : 'Next unsolved sentence'}{' '}
             <ArrowRight size={15} aria-hidden="true" />
           </button>
         </div>
