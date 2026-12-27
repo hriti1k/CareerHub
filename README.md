@@ -65,7 +65,7 @@ On Windows, double-click `START-WINDOWS.bat` or follow the [Hinglish quick start
 | ATS checker | Scan readable text against a complete job description and see missing skills, unsupported mentions and evidenced matches. |
 | Resume builder | Use five guided steps with helpers for education, projects, experience, certifications and optional spoken languages. Preview or review line edits, then download a selectable A4 PDF or text. Use system printing for other scripts. |
 | Career roadmap | Choose one of eight roles and follow its four-week placement plan. Save completed milestones locally and download the checklist. |
-| Placement prep | Practice 50 levels of 30 explained questions per track, including DSA, DBMS, Operating Systems and Networking. The mixed track samples from subject banks; banks include deterministic practice variants. Attempts and unlocks are saved locally. |
+| Placement prep | Practice 50 levels of 30 explained questions per track, including DSA, DBMS, Operating Systems and Networking. The mixed track samples from subject banks; banks include deterministic practice variants. All levels are open; recommendations and completion labels use locally saved attempts. |
 | Scholarship finder | Browse Indian government and private scheme directories by education level and sector. Latest requirements belong to the issuing body. |
 | Course finder | Browse learning resources and selected Microsoft Learn paths. Some optional labs or exams can cost money. |
 | Career assistant | Ask for topic-based local tips in English, Hindi or Hinglish. The newest reply appears above the composer. Enter sends a local question, Shift + Enter adds a line. Only the last 10 turns are kept while on this screen. Optional cloud mode handles broader questions. |

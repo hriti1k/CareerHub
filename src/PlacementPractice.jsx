@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, ChevronDown, RotateCcw } from 'lucide-react'
 import { Intro, Link, Select, useApp } from './ui.jsx'
 import {
@@ -9,7 +9,7 @@ import {
   placementLevel,
   placementStats,
   placementAnswerKey,
-  placementUnlocked,
+  placementProgress,
 } from './placementLevels.mjs'
 
 const phase = (n) =>
@@ -19,11 +19,13 @@ const levelNumbers = Array.from({ length: PLACEMENT_LEVELS }, (_, i) => i + 1)
 export function Practice() {
   const { data, patch } = useApp()
   const answers = data.placementAnswers || {}
-  const unlocks = data.placementUnlocks || {}
   const [subject, setSubject] = useState(PLACEMENT_ALL)
   const [selection, setSelection] = useState(null)
-  const unlocked = placementUnlocked(subject, answers, unlocks)
-  const level = Math.min(selection?.level ?? unlocked, unlocked)
+  const { completed, recommended } = useMemo(
+    () => placementProgress(subject, answers),
+    [subject, answers],
+  )
+  const level = selection?.level ?? recommended ?? PLACEMENT_LEVELS
   const questions = placementLevel(subject, level)
   const { attempted, correct, firstPending, complete } = placementStats(questions, subject, answers)
   const n = Math.min(selection?.question ?? Math.max(0, firstPending), questions.length - 1)
@@ -43,19 +45,18 @@ export function Practice() {
     const next = { ...answers, [key]: i }
     // Keep the current question on screen long enough to read its explanation.
     move(n)
-    const nextUnlock = placementUnlocked(subject, next, unlocks)
-    patch({ placementAnswers: next, placementUnlocks: { ...unlocks, [subject]: nextUnlock } })
+    patch({ placementAnswers: next })
   }
   function reset() {
     if (
       !window.confirm(
-        'Clear answers for this level only? Unlocked levels and other subject progress will stay.',
+        'Clear answers for this level only? Other levels and subjects will keep their progress.',
       )
     )
       return
     const next = { ...answers }
     for (const q of questions) delete next[placementAnswerKey(subject, q)]
-    patch({ placementAnswers: next, placementUnlocks: { ...unlocks, [subject]: unlocked } })
+    patch({ placementAnswers: next })
     move(0)
   }
   return (
@@ -65,7 +66,7 @@ export function Practice() {
         sub={
           '50 levels per subject · ' +
           PLACEMENT_SIZE +
-          ' questions per level. Answer all questions to unlock the next level. Progress stays in this browser.'
+          ' questions per level. Start anywhere or follow the recommended level. Progress stays in this browser.'
         }
       >
         <div className="actions">
@@ -85,9 +86,9 @@ export function Practice() {
               onChange={(e) => open(Number(e.target.value))}
             >
               {levelNumbers.map((i) => (
-                <option key={i} value={i} disabled={i > unlocked}>
+                <option key={i} value={i}>
                   Level {i} · {phase(i)}
-                  {i > unlocked ? ' (locked)' : ''}
+                  {completed.includes(i) ? ' (Completed)' : i === recommended ? ' (Recommended)' : ''}
                 </option>
               ))}
             </select>
@@ -105,10 +106,15 @@ export function Practice() {
           </button>
         </div>
         <progress max={questions.length} value={attempted} aria-label="Placement questions answered" />
+        {!complete && recommended !== null && recommended !== level && (
+          <button className="textlink mt-4" onClick={() => open(recommended)}>
+            Recommended next: Level {recommended} <ArrowRight size={16} />
+          </button>
+        )}
         {complete && (
           <div className="panel padded between mt-4" role="status">
             <strong>
-              {level === PLACEMENT_LEVELS ? 'All 50 levels complete' : 'Level ' + level + ' complete'}
+              {recommended === null ? 'All 50 levels complete' : 'Level ' + level + ' complete'}
             </strong>
             <div className="actions">
               {firstMistake >= 0 && (
@@ -116,9 +122,9 @@ export function Practice() {
                   Review first mistake
                 </button>
               )}
-              {level < PLACEMENT_LEVELS && (
-                <button className="btn" onClick={() => open(level + 1)}>
-                  Start level {level + 1} <ArrowRight />
+              {recommended !== null && (
+                <button className="btn" onClick={() => open(recommended)}>
+                  Recommended next: Level {recommended} <ArrowRight />
                 </button>
               )}
             </div>

@@ -9,7 +9,7 @@ import {
   placementLevel,
   placementStats,
   placementAnswerKey,
-  placementUnlocked,
+  placementProgress,
   normalizePlacementUnlocks,
 } from '../src/placementLevels.mjs'
 
@@ -61,22 +61,26 @@ test('old attempts migrate and stay separate by subject, including in backups', 
   assert.deepEqual(restore.placementAnswers, migrated.placementAnswers)
 })
 
-test('only all attempts unlock the next level, and stored unlocks survive reset', () => {
+test('any set can be completed first, with separate subject recommendations and reset', () => {
   const qs = placementLevel('DSA', 1)
   const answers = Object.fromEntries(
     qs.slice(0, -1).map((q) => [placementAnswerKey('DSA', q), q.answer]),
   )
-  assert.equal(placementUnlocked('DSA', answers), 1)
+  assert.deepEqual(placementProgress('DSA', answers), { completed: [], recommended: 1 })
   assert.deepEqual(placementStats(qs, 'DSA', answers), {
     attempted: 29,
     correct: 29,
     firstPending: 29,
     complete: false,
   })
+  const high = placementLevel('DSA', 50)
+  for (const q of high) answers[placementAnswerKey('DSA', q)] = q.answer
+  assert.deepEqual(placementProgress('DSA', answers), { completed: [50], recommended: 1 })
   const last = qs.at(-1)
   answers[placementAnswerKey('DSA', last)] = (last.answer + 1) % 4
-  assert.equal(placementUnlocked('DSA', answers), 2)
-  assert.equal(placementUnlocked('Java', answers), 1)
-  assert.equal(placementUnlocked('DSA', {}, { DSA: 2 }), 2)
+  assert.deepEqual(placementProgress('DSA', answers), { completed: [1, 50], recommended: 2 })
+  assert.deepEqual(placementProgress('Java', answers), { completed: [], recommended: 1 })
+  delete answers[placementAnswerKey('DSA', last)]
+  assert.deepEqual(placementProgress('DSA', answers), { completed: [50], recommended: 1 })
   assert.deepEqual(normalizePlacementUnlocks({ DSA: 999, Java: 2, Unknown: 5 }), { Java: 2 })
 })

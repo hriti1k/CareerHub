@@ -104,12 +104,21 @@ export function placementStats(questions, subject, answers = {}) {
     complete: questions.length > 0 && attempted === questions.length,
   }
 }
-export function placementUnlocked(subject, answers, saved = {}) {
-  let level = normalizePlacementUnlocks(saved)[subject] || 1
-  while (
-    level < PLACEMENT_LEVELS &&
-    placementStats(placementLevel(subject, level), subject, answers).complete
-  )
-    level++
-  return level
+export function placementProgress(subject, answers = {}) {
+  if (!placementSubjects.includes(subject)) return { completed: [], recommended: null }
+  const prefix = placementSubjects.indexOf(subject) + ':'
+  // Avoid generating the entire subject bank for a new or barely started track.
+  let attempts = 0
+  for (const key of Object.keys(answers)) {
+    if (key.startsWith(prefix)) attempts++
+    if (attempts >= PLACEMENT_SIZE) break
+  }
+  if (attempts < PLACEMENT_SIZE) return { completed: [], recommended: 1 }
+  const completed = []
+  let recommended = null
+  for (let level = 1; level <= PLACEMENT_LEVELS; level++) {
+    if (placementStats(placementLevel(subject, level), subject, answers).complete) completed.push(level)
+    else if (recommended === null) recommended = level
+  }
+  return { completed, recommended }
 }
