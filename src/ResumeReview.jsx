@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowRight, CheckCircle2, FileText, FileUp, Minus, ScanLine, Trash2 } from 'lucide-react'
-import { AI, Empty, Field, Intro, Link, useApp } from './ui.jsx'
+import { Empty, Field, Intro, Link, useApp } from './ui.jsx'
 import { analyse, inspectResume } from './core.mjs'
+import { ResumeFeedback } from './ResumeFeedback.jsx'
 
 import { formatResume, resumeAsText } from './resume-draft.mjs'
 
@@ -26,6 +27,7 @@ export function Review({ ats }) {
   const [busy, setBusy] = useState(false)
   const [scan, setScan] = useState(null)
   const request = useRef(0)
+  const scanId = useRef(0)
   const reading = useRef(false)
   useEffect(
     () => () => {
@@ -90,7 +92,7 @@ export function Review({ ats }) {
   }
   const runScan = () => {
     if (reading.current || uploadError) return
-    setScan({ resume, jd, ats, result: analyse(resume, ats ? jd : '') })
+    setScan({ id: ++scanId.current, resume, jd, ats, result: analyse(resume, ats ? jd : '') })
   }
   return (
     <>
@@ -287,11 +289,7 @@ export function Review({ ats }) {
                 </div>
               ))}
             </div>
-            <AI
-              task="review"
-              label="Request optional AI feedback"
-              text={resume.slice(0, 6100) + (ats ? '\nJob description:\n' + jd.slice(0, 1800) : '')}
-            />
+            <ResumeFeedback key={scan.id} />
           </section>
         )}
       </div>

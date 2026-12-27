@@ -1,4 +1,6 @@
 import { AiFailure, interviewFormat, interviewResult, upstreamFailure } from './ai-format.mjs'
+import { requestResumeFeedback } from './resume-feedback.mjs'
+import { resumeFeedbackInput } from '../src/resumeFeedbackInput.mjs'
 import { reviewSpeakingText, speakingTextInput } from './speaking-text.mjs'
 import { isJsonType, readProviderJson } from './http-guards.mjs'
 import { compile, validProgram } from './compiler.mjs'
@@ -158,13 +160,14 @@ export function createApp() {
         const info = config()
         if (route === '/api/speaking') return send(410, { code: 'speaking_on_device' })
         const isSpeakingText = route === '/api/speaking-text'
-        if (isSpeakingText && req.method === 'GET') return send(200, { available: !!info.router })
-        if (route === '/api/assist' || route === '/api/compile' || isSpeakingText) {
+        const isResumeFeedback = route === '/api/resume-feedback'
+        if ((isSpeakingText || isResumeFeedback) && req.method === 'GET') return send(200, { available: !!info.router })
+        if (route === '/api/assist' || route === '/api/compile' || isSpeakingText || isResumeFeedback) {
           if (req.method !== 'POST') return fail(405)
           if (req.headers.origin !== 'http://' + host || req.headers['x-careerhub'] !== '1')
             return fail(403)
           if (!isJsonType(req.headers['content-type'])) return fail(415)
-          const maxBytes = isSpeakingText ? 16384 : 32768
+          const maxBytes = isResumeFeedback ? 8192 : isSpeakingText ? 16384 : 32768
           if (Number(req.headers['content-length']) > maxBytes) return fail(413)
           let n = 0
           const parts = []
@@ -187,13 +190,16 @@ export function createApp() {
             catch { return fail(503) }
             finally { running-- }
           }
-          if (isSpeakingText) {
-            const input = speakingTextInput(b)
+          if (isSpeakingText || isResumeFeedback) {
+            const input = isResumeFeedback ? resumeFeedbackInput(b) : speakingTextInput(b)
             if (!input) return fail(400)
             if (!info.router) return fail(503)
             if (running >= 3 || !ai(addr) || !budget('server')) return fail(429)
             running++
-            try { return send(200, await reviewSpeakingText(input, info.router)) }
+            try {
+              const review = isResumeFeedback ? requestResumeFeedback : reviewSpeakingText
+              return send(200, await review(input, info.router))
+            }
             catch { return fail(503) }
             finally { running-- }
           }

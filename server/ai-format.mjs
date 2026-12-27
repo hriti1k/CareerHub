@@ -19,6 +19,11 @@ export const speakingFormat = format(
   }),
 )
 
+export const resumeFormat = format(
+  'resume_feedback',
+  object({ strength: text, improve: text, rewrite: text, verify: text }),
+)
+
 export function modelResult(raw) {
   if (typeof raw !== 'string' || raw.length > 8000) return null
   let s = raw.trim()
