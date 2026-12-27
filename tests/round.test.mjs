@@ -341,3 +341,19 @@ test('Coding drafts, errors, assistance, resume, ten submissions and independent
  a.go(5)
  assert.equal(vm.runInContext('nextLevel()',h.ctx),1)
 })
+
+test('Java starter and pasted public Main support both runner filenames without shifting line numbers',async()=>{
+ const h=interviewHarness()
+ const starter=vm.runInContext('starters[2]',h.ctx)
+ assert.match(starter,/\nclass Main \{/)
+ const original=global.fetch
+ try{
+  let sent
+  global.fetch=async(_,opts)=>{
+   sent=JSON.parse(opts.body).source_code
+   return {ok:true,json:async()=>({status:{id:3},stdout:'0'})}
+  }
+  await compile({language:2,input:'1\n1',code:starter.replace('class Main','public class Main')})
+  assert.equal(sent,starter)
+ }finally{global.fetch=original}
+})

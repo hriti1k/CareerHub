@@ -33,6 +33,8 @@ async function wandbox({language,code,input}){
 }
 export async function compile(program){
   if(!validProgram(program))throw Error('Invalid request')
+  // Runners use different Java filenames. A package-private Main works on both.
+  if(program.language===2)program={...program,code:program.code.replace(/^(\s*)public[ \t]+class[ \t]+Main\b/m,'$1class Main')}
   try{return {...await judge(program),service:'Judge0'}}
   catch{return {...await wandbox(program),service:'Wandbox'}}
 }
