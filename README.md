@@ -169,3 +169,8 @@ correction. Use slow playback to listen and repeat. It doesn't judge your
 pronunciation, and CareerHub doesn't upload or store microphone clips.
 Browser dictation may use a browser speech service. Round One and Interview
 Practice are unchanged.
+
+Optional AI text feedback uses the same server-side OpenRouter key as Round One.
+The free model router sees the question and submitted typed or dictated text only,
+with explicit opt-in. If unavailable, the site uses browser feedback. No recording,
+video or pronunciation score is sent or provided, and the old clip endpoint is retired.

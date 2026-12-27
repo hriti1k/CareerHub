@@ -60,12 +60,16 @@ export function EnglishSpeaking() {
   const [mic, setMic] = useState('')
   const [voiceSpeed, setVoiceSpeed] = useState('natural')
   const [notice, setNotice] = useState('')
+  const [cloudAvailable, setCloudAvailable] = useState(false)
+  const [cloudConsent, setCloudConsent] = useState(false)
+  const [busy, setBusy] = useState(false)
   const Speech = window.SpeechRecognition || window.webkitSpeechRecognition
   const alive = useRef(false),
     cameraStream = useRef(null),
     video = useRef(null),
     cameraTicket = useRef(0)
   const recognizer = useRef(null)
+  const reviewRequest = useRef(null)
   const reviewPanel = useRef(null)
   const speakingId = useRef(0),
     speakingTimeout = useRef(null)
@@ -93,13 +97,26 @@ export function EnglishSpeaking() {
     if (video.current) video.current.srcObject = null
     if (alive.current) setCamera(false)
   }
+  function cancelReview() {
+    reviewRequest.current?.abort()
+    reviewRequest.current = null
+    if (alive.current) setBusy(false)
+  }
   function closeMedia() {
+    cancelReview()
     clearMic()
     stopCamera()
     stopVoice()
   }
   useEffect(() => {
     alive.current = true
+    const availability = new AbortController()
+    fetch('/api/speaking-text', { signal: availability.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (alive.current && !availability.signal.aborted) setCloudAvailable(data?.available === true)
+      })
+      .catch(() => {})
     const synth = window.speechSynthesis
     const update = () =>
       setVoices(synth?.getVoices().filter((v) => v.localService && /^en/i.test(v.lang)) || [])
@@ -115,6 +132,7 @@ export function EnglishSpeaking() {
     window.addEventListener('pagehide', closeMedia)
     return () => {
       alive.current = false
+      availability.abort()
       closeMedia()
       synth?.removeEventListener('voiceschanged', update)
       window.removeEventListener('storage', onStorage)
@@ -200,6 +218,7 @@ export function EnglishSpeaking() {
     }
   }
   function dictate(allow = dictationConsent) {
+    if (reviewRequest.current) return
     if (mic === 'dictation') {
       recognizer.current?.stop()
       return
@@ -260,6 +279,7 @@ export function EnglishSpeaking() {
     }
   }
   function newSession(nextTopic = topic, index = startIndex) {
+    cancelReview()
     clearMic()
     stopVoice()
     setWarmup(null)
@@ -275,6 +295,7 @@ export function EnglishSpeaking() {
     setNotice('')
   }
   function repeat(text, warmupIndex = null) {
+    cancelReview()
     clearMic()
     stopVoice()
     setDraft('')
@@ -326,13 +347,43 @@ export function EnglishSpeaking() {
     }
     return opening[(startIndex + history.length + 1) % opening.length]
   }
-  function submit() {
+  async function submit() {
     const text = draft.trim(),
       isRetry = !!target
-    if (mic || !text || !question) return
+    if (mic || busy || reviewRequest.current || !text || !question) return
     setNotice('')
     stopVoice()
-    const turn = { ...localReview(text, topic, language), text, question }
+    let review = localReview(text, topic, language)
+    let source = 'Browser grammar check'
+    if (!isRetry && cloudAvailable && cloudConsent) {
+      const controller = new AbortController()
+      reviewRequest.current = controller
+      setBusy(true)
+      const timeout = setTimeout(() => controller.abort(), 14500)
+      try {
+        const r = await fetch('/api/speaking-text', {
+          method: 'POST',
+          signal: controller.signal,
+          headers: { 'Content-Type': 'application/json', 'X-CareerHub': '1' },
+          body: JSON.stringify({ consent: true, answer: text, question, language }),
+        })
+        if (!r.ok) throw Error('AI unavailable')
+        const result = await r.json()
+        if (!Array.isArray(result?.corrections) || !result.tip || !result.followup)
+          throw Error('AI unavailable')
+        review = result
+        source = 'AI text feedback'
+      } catch {
+        if (alive.current && reviewRequest.current === controller)
+          setNotice('AI text feedback unavailable. Using browser feedback for this answer.')
+      } finally {
+        clearTimeout(timeout)
+      }
+      if (!alive.current || reviewRequest.current !== controller) return
+      reviewRequest.current = null
+      setBusy(false)
+    }
+    const turn = { ...review, text, question, source }
     if (isRetry) {
       const same = normalize(text) === normalize(target)
       turn.tip =
@@ -561,8 +612,8 @@ export function EnglishSpeaking() {
                 onChange={setVoiceSpeed}
               />
               <p className="note">
-                Grammar feedback runs in this browser. Dictation is optional and may use your browser’s
-                speech service. CareerHub does not upload or save your voice or camera.
+                Basic grammar feedback runs in this browser. Dictation is optional and may use your
+                browser’s speech service. CareerHub does not upload or save your voice or camera.
               </p>
               {dictationConsent && (
                 <button
@@ -625,7 +676,7 @@ export function EnglishSpeaking() {
                 </div>
                 <button
                   className="btn secondary"
-                  disabled={!!mic}
+                  disabled={busy || !!mic}
                   onClick={() => speak(target || question)}
                 >
                   <Volume2 size={16} />
@@ -640,15 +691,37 @@ export function EnglishSpeaking() {
                 value={draft}
                 placeholder="Use the mic or type in English."
                 onChange={setDraft}
-                disabled={!!mic}
+                disabled={!!mic || busy}
               />
+              {!target &&
+                (cloudAvailable ? (
+                  <label className="speaking-check">
+                    <input
+                      type="checkbox"
+                      checked={cloudConsent}
+                      disabled={busy || !!mic}
+                      onChange={(e) => setCloudConsent(e.target.checked)}
+                    />
+                    Use AI text feedback. Submit sends the question and edited answer to OpenRouter and
+                    its model provider. No mic audio or video is sent by CareerHub. Avoid private
+                    details.
+                  </label>
+                ) : (
+                  <p className="note">
+                    AI text feedback is unavailable. Browser feedback still works without a key.
+                  </p>
+                ))}
               <div className="speaking-actions">
-                <button className="btn secondary" onClick={() => dictate()}>
+                <button className="btn secondary" disabled={busy} onClick={() => dictate()}>
                   {mic ? <Square size={15} /> : <Mic size={16} />}
                   {mic ? 'Stop dictation' : 'Dictate answer'}
                 </button>
-                <button className="btn" onClick={submit} disabled={!!mic || !draft.trim()}>
-                  {mode === 'interview' && !target ? 'Submit answer' : 'Get feedback'}
+                <button className="btn" onClick={submit} disabled={busy || !!mic || !draft.trim()}>
+                  {busy
+                    ? 'Checking text…'
+                    : mode === 'interview' && !target
+                      ? 'Submit answer'
+                      : 'Get feedback'}
                   <ArrowRight size={16} />
                 </button>
               </div>
@@ -683,7 +756,7 @@ export function EnglishSpeaking() {
               {target && (
                 <button
                   className="btn secondary"
-                  disabled={!!mic}
+                  disabled={busy || !!mic}
                   onClick={() => {
                     setWarmup(null)
                     setTarget('')
@@ -697,7 +770,7 @@ export function EnglishSpeaking() {
               {!target && !latest && mode === 'learn' && (
                 <button
                   className="btn secondary"
-                  disabled={!!mic}
+                  disabled={busy || !!mic}
                   onClick={() => {
                     newSession(topic, startIndex + 1)
                     if (voiceOn) speak(opening[(startIndex + 1) % opening.length])
@@ -717,12 +790,12 @@ export function EnglishSpeaking() {
             >
               <div className="speaking-question">
                 <div>
-                  <small>Browser grammar check</small>
+                  <small>{latest.source}</small>
                   <h2>Asha’s feedback</h2>
                 </div>
                 <button
                   className="btn secondary"
-                  disabled={!!mic}
+                  disabled={busy || !!mic}
                   onClick={() => speak(correctionSpeech(latest), language === 'hi' ? 'hi-IN' : 'en-IN')}
                 >
                   <Volume2 size={16} />
@@ -754,7 +827,7 @@ export function EnglishSpeaking() {
               <div className="speaking-actions">
                 <button
                   className="btn secondary"
-                  disabled={!!mic}
+                  disabled={busy || !!mic}
                   onClick={() =>
                     repeat(
                       latest.corrections?.[0]?.better || target || latest.text.slice(0, 180),

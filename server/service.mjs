@@ -1,3 +1,4 @@
+import { reviewSpeakingText, speakingTextInput } from './speaking-text.mjs'
 import { isJsonType, readProviderJson } from './http-guards.mjs'
 import { compile, validProgram } from './compiler.mjs'
 import http from 'node:http'
@@ -149,12 +150,14 @@ export function createApp() {
         const route = req.url.split('?')[0]
         const info = config()
         if (route === '/api/speaking') return send(410, { code: 'speaking_on_device' })
-        if (route === '/api/assist' || route === '/api/compile') {
+        const isSpeakingText = route === '/api/speaking-text'
+        if (isSpeakingText && req.method === 'GET') return send(200, { available: !!info.router })
+        if (route === '/api/assist' || route === '/api/compile' || isSpeakingText) {
           if (req.method !== 'POST') return fail(405)
           if (req.headers.origin !== 'http://' + host || req.headers['x-careerhub'] !== '1')
             return fail(403)
           if (!isJsonType(req.headers['content-type'])) return fail(415)
-          const maxBytes = 32768
+          const maxBytes = isSpeakingText ? 16384 : 32768
           if (Number(req.headers['content-length']) > maxBytes) return fail(413)
           let n = 0
           const parts = []
@@ -174,6 +177,16 @@ export function createApp() {
             if (running >= 3) return fail(429)
             running++
             try { return send(200, await compile(b)) }
+            catch { return fail(503) }
+            finally { running-- }
+          }
+          if (isSpeakingText) {
+            const input = speakingTextInput(b)
+            if (!input) return fail(400)
+            if (!info.router) return fail(503)
+            if (running >= 3 || !ai(addr) || !budget('server')) return fail(429)
+            running++
+            try { return send(200, await reviewSpeakingText(input, info.router)) }
             catch { return fail(503) }
             finally { running-- }
           }
