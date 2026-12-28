@@ -4,12 +4,18 @@
 
 CareerHub helps students find internships, tailor a resume to a job description and track applications. The live demo runs in your browser without a sign-up, installation or API key.
 
+## Watch the résumé check in 20 seconds
+
+[![CareerHub demo: upload a sample PDF, see résumé readiness, then compare it with a job description](docs/careerhub-resume-demo.gif)](https://careerhub-azure.vercel.app/#/ats)
+
+**[Try the ATS checker](https://careerhub-azure.vercel.app/#/ats)** · The walkthrough uses a fictional résumé. Readiness checks the résumé on its own; Job Match compares it with a specific job description. Both scores are calculated in the browser and are not employer ATS scores.
+
 ## Try it in two minutes
 
 1. Open [Internships](https://careerhub-azure.vercel.app/#/internships), choose a listing and check the original posting for eligibility and deadlines.
 2. Select **Track** to record a follow-up date. You can download a calendar reminder from the [application tracker](https://careerhub-azure.vercel.app/#/applications).
 3. In **Resume builder**, enter a name and at least one section. Choose Modern or Classic, then select **Download PDF**. For Hindi and other scripts outside Western European text, use **Print / PDF → Save as PDF**.
-4. Choose **Check ATS match** or upload an existing resume. Verify the extracted text, paste the full job description and select **Scan resume**. Changes invalidate the previous result.
+4. Choose **Check ATS match** or upload an existing resume. Review the extracted text and the **Resume readiness** score. For a separate **Job Match** estimate, paste the full job description and select **Scan resume**. Changes invalidate the previous match result.
 
 ### How to read the match score
 
