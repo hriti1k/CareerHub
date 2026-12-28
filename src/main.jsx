@@ -17,6 +17,7 @@ import {
   ArrowRight,
   LoaderCircle,
   House,
+  Star,
 } from 'lucide-react'
 import { Ctx, Meta, iconOf, Mark, Link, Dialog, SearchBox, prep, toolKeys } from './ui.jsx'
 import { backupData, emptyData, kinds, searchable, openFor, matches, safeURL } from './core.mjs'
@@ -297,6 +298,17 @@ function App() {
               <span>Career assistant</span>
               <ArrowUpRight className="ml-auto end" size={16} />
             </Link>
+            <a
+              className="sidebar-star"
+              href="https://github.com/hriti1k/CareerHub"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Star on GitHub (opens in a new tab)"
+              title="Star on GitHub"
+            >
+              <Star size={14} aria-hidden="true" />
+              <span>Star on GitHub</span>
+            </a>
           </div>
         </aside>
         <div className="workspace">

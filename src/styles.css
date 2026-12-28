@@ -306,6 +306,27 @@ main:focus {
   padding: 15px 15px 19px;
   border-top: 1px solid var(--line);
 }
+.sidebar-star {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-top: 3px;
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.25;
+  border-radius: 6px;
+}
+.sidebar-star:hover {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sidebar-star:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 1px;
+}
 .assistantbtn {
   gap: 10px;
   justify-content: center;
