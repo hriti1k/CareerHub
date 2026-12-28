@@ -23,7 +23,7 @@
     "autoprefixer": "10.7.1",
     "esbuild": "0.28.2",
     "fflate": "0.8.4",
-    "lucide-react": "1.95.0",
+    "lucide-react": "1.96.0",
     "pdfjs-dist": "6.5.438",
     "postcss": "8.5.35",
     "prettier": "3.10.3",
