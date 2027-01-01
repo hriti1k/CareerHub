@@ -1,15 +1,30 @@
 {
-  "updated": 1798749308656,
+  "updated": 1798792214954,
   "issues": [
     "CS50 directory unavailable"
   ],
   "items": [
     {
+      "id": "devfolio-electrothon-9",
+      "kind": "hackathons",
+      "source": "devfolio-events",
+      "org": "Devfolio",
+      "at": 1798792214954,
+      "title": "Electrothon 9.0",
+      "url": "https://electrothon-9.devfolio.co/",
+      "deadline": 1800037740000,
+      "tags": [
+        "Hackathon"
+      ],
+      "about": "Registration deadline shown on the organizer’s Devfolio schedule. Check the official event page for format, participation rules and any fees.",
+      "firstSeen": 1798792214954
+    },
+    {
       "kind": "jobs",
       "org": "Databricks",
       "id": "databricks-8874902002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr. Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874902002",
       "place": "Mumbai, India",
@@ -25,7 +40,7 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "SKYVEX'27",
       "url": "https://skyvex.devfolio.co/",
       "deadline": 1799519340000,
@@ -40,7 +55,7 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Winter of Code 6.0",
       "url": "https://woc6.devfolio.co/",
       "deadline": 1799605740000,
@@ -55,25 +70,10 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "PeakHacks 2027",
       "url": "https://peakhacks-2027.devfolio.co/",
       "deadline": 1799605740000,
-      "tags": [
-        "Hackathon"
-      ],
-      "about": "Registration deadline shown on the organizer’s Devfolio schedule. Check the official event page for format, participation rules and any fees.",
-      "firstSeen": 1798749308656
-    },
-    {
-      "id": "devfolio-convergence2027",
-      "kind": "hackathons",
-      "source": "devfolio-events",
-      "org": "Devfolio",
-      "at": 1798749308656,
-      "title": "Convergence-1.0",
-      "url": "https://convergence2027.devfolio.co/",
-      "deadline": 1800037740000,
       "tags": [
         "Hackathon"
       ],
@@ -85,7 +85,7 @@
       "org": "Databricks",
       "id": "databricks-9004186002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager - FDE (Forward Deployed Engineering)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=9004186002",
       "place": "Remote - India",
@@ -102,7 +102,7 @@
       "org": "Stripe",
       "id": "stripe-8236540",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Team Lead (Risk Operations)",
       "url": "https://stripe.com/jobs/search?gh_jid=8236540",
       "place": "Bengaluru, India",
@@ -118,7 +118,7 @@
       "org": "Databricks",
       "id": "databricks-8476064002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr. Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8476064002",
       "place": "Bengaluru, India",
@@ -134,7 +134,7 @@
       "org": "Razorpay",
       "id": "razorpay-4756464005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager, Enterprise Partnership",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4756464005",
       "place": "Gurugram",
@@ -150,7 +150,7 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Makeathon 9.0",
       "url": "https://makeathon-9.devfolio.co/",
       "deadline": 1799173740000,
@@ -165,7 +165,7 @@
       "org": "Databricks",
       "id": "databricks-8637779002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8637779002",
       "place": "Mumbai, India",
@@ -181,10 +181,10 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "UEC BuildFest Hackathon 2027",
       "url": "https://uec-buildfest.devfolio.co/",
-      "deadline": 1799000940000,
+      "deadline": 1800037740000,
       "tags": [
         "Hackathon"
       ],
@@ -196,7 +196,7 @@
       "org": "Razorpay",
       "id": "razorpay-4767351005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Manager II - Rize",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4767351005",
       "place": "Bengaluru",
@@ -212,7 +212,7 @@
       "org": "Codeforces",
       "id": "cf-2308",
       "source": "cf",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Educational Codeforces Round 198 (Rated for Div. 2)",
       "deadline": 1799764500000,
       "mode": "Online",
@@ -229,7 +229,7 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Incursion of Coders -Hackathon (8 Hour)",
       "url": "https://incursion-of-coders-hackathon-hour.devfolio.co/",
       "deadline": 1799000940000,
@@ -244,7 +244,7 @@
       "org": "Razorpay",
       "id": "razorpay-4759101005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Associate, Performance Marketing",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4759101005",
       "place": "Bengaluru",
@@ -260,7 +260,7 @@
       "org": "Razorpay",
       "id": "razorpay-4767143005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Lead Software Development Engineer",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4767143005",
       "place": "Bengaluru",
@@ -276,7 +276,7 @@
       "org": "Razorpay",
       "id": "razorpay-4767128005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager, Cross Border",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4767128005",
       "place": "Bengaluru",
@@ -288,13 +288,13 @@
       "firstSeen": 1798500312200
     },
     {
-      "id": "devfolio-hack-1736",
+      "id": "devfolio-startup-sengal-2026",
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
-      "title": "HACK 6.0",
-      "url": "https://hack-1736.devfolio.co/",
+      "at": 1798792214954,
+      "title": "Startup Sengal 2027",
+      "url": "https://startup-sengal-2026.devfolio.co/",
       "deadline": 1799000940000,
       "tags": [
         "Hackathon"
@@ -303,13 +303,13 @@
       "firstSeen": 1798500312200
     },
     {
-      "id": "devfolio-startup-sengal-2026",
+      "id": "devfolio-hack-1736",
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
-      "title": "Startup Sengal 2027",
-      "url": "https://startup-sengal-2026.devfolio.co/",
+      "at": 1798792214954,
+      "title": "HACK 6.0",
+      "url": "https://hack-1736.devfolio.co/",
       "deadline": 1799000940000,
       "tags": [
         "Hackathon"
@@ -322,7 +322,7 @@
       "org": "Stripe",
       "id": "stripe-8162185",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Engineer, Support Experiences",
       "url": "https://stripe.com/jobs/search?gh_jid=8162185",
       "place": "Bengaluru",
@@ -338,7 +338,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "vivo Mobile India Pvt Ltd",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "vivo For Education Scholarship Program by vivo Gujarat State Distributor (UG 2026-27)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1816/vivo-Mobile-India-Pvt-Ltd",
       "deadline": 1798914599999,
@@ -356,7 +356,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "vivo Mobile India Pvt Ltd",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "vivo For Education Scholarship Program by vivo Gujarat State Distributor (PG 2026-27)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1817/vivo-Mobile-India-Pvt-Ltd",
       "deadline": 1798914599999,
@@ -374,7 +374,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "Protean eGov Technologies",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Protean e-Gov Scholarship Scheme for students pursuing Postgraduate Courses (2026-27)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1820/Protean-eGov-Technologies",
       "deadline": 1799087399999,
@@ -392,7 +392,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "Protean eGov Technologies",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Protean e-Gov Scholarship Scheme for students pursuing Undergraduate Courses (2026-27)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1821/Protean-eGov-Technologies",
       "deadline": 1799087399999,
@@ -410,7 +410,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Fulltime B.E./B.Tech (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1822/JSW--Foundation",
       "deadline": 1800124199999,
@@ -428,7 +428,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Fulltime Diploma (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1823/JSW--Foundation",
       "deadline": 1800124199999,
@@ -446,7 +446,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Fulltime ITI Course (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1824/JSW--Foundation",
       "deadline": 1800124199999,
@@ -462,7 +462,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Medical courses (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1825/JSW--Foundation",
       "deadline": 1800124199999,
@@ -480,7 +480,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Under Graduate Degree courses (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1826/JSW--Foundation",
       "deadline": 1800124199999,
@@ -498,7 +498,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Post Graduate Degree courses (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1827/JSW--Foundation",
       "deadline": 1800124199999,
@@ -516,7 +516,7 @@
       "kind": "scholarships",
       "source": "vidyasaarathi-open",
       "org": "JSW Foundation",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "JSW UDAAN Scholarship for Odisha Students pursuing Professional Degree courses (2026-2027)",
       "url": "https://www.vidyasaarathi.co.in/Vidyasaarathi/registration/1828/JSW--Foundation",
       "deadline": 1800124199999,
@@ -534,7 +534,7 @@
       "kind": "hackathons",
       "source": "devfolio-events",
       "org": "Devfolio",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Innerve 11.0",
       "url": "https://innerve-11.devfolio.co/",
       "deadline": 1798914540000,
@@ -547,7 +547,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Internet of Things",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs50",
       "tags": [
@@ -567,7 +567,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Internet of Things",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs50",
       "tags": [
@@ -588,7 +588,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Cloud Computing",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs59",
       "tags": [
@@ -608,7 +608,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Cloud Computing",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs59",
       "tags": [
@@ -629,7 +629,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Programming In Java",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs49",
       "tags": [
@@ -649,7 +649,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Programming In Java",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs49",
       "tags": [
@@ -670,7 +670,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Python for Data Science",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs85",
       "tags": [
@@ -690,7 +690,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Python for Data Science",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs85",
       "tags": [
@@ -711,7 +711,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "The Joy of Computing using Python",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs73",
       "tags": [
@@ -731,7 +731,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "The Joy of Computing using Python",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs73",
       "tags": [
@@ -752,7 +752,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Industry 4.0 and Industrial Internet of Things",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs51",
       "tags": [
@@ -772,7 +772,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Industry 4.0 and Industrial Internet of Things",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs51",
       "tags": [
@@ -793,7 +793,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Base Management System",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs97",
       "tags": [
@@ -813,7 +813,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Base Management System",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs97",
       "tags": [
@@ -834,7 +834,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Programming, Data Structures And Algorithms Using Python",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs96",
       "tags": [
@@ -854,7 +854,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Programming, Data Structures And Algorithms Using Python",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs96",
       "tags": [
@@ -875,7 +875,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Machine Learning",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs74",
       "tags": [
@@ -895,7 +895,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Machine Learning",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs74",
       "tags": [
@@ -916,7 +916,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Soft Skill Development",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_hs107",
       "tags": [
@@ -936,7 +936,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Soft Skill Development",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_hs107",
       "tags": [
@@ -957,7 +957,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Science for Engineers",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs104",
       "tags": [
@@ -977,7 +977,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Science for Engineers",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs104",
       "tags": [
@@ -998,7 +998,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Large Language Models (LLMs)",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs42",
       "tags": [
@@ -1018,7 +1018,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Introduction to Large Language Models (LLMs)",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs42",
       "tags": [
@@ -1039,7 +1039,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Deep Learning - IIT Ropar",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs70",
       "tags": [
@@ -1059,7 +1059,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Deep Learning - IIT Ropar",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs70",
       "tags": [
@@ -1080,7 +1080,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Design Thinking - A Primer",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_mg64",
       "tags": [
@@ -1100,7 +1100,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Design Thinking - A Primer",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_mg64",
       "tags": [
@@ -1121,7 +1121,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Natural Language Processing",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs53",
       "tags": [
@@ -1141,7 +1141,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Natural Language Processing",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs53",
       "tags": [
@@ -1162,7 +1162,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Understanding Incubation and Entrepreneurship",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_de06",
       "tags": [
@@ -1182,7 +1182,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Understanding Incubation and Entrepreneurship",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_de06",
       "tags": [
@@ -1203,7 +1203,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Programming in Modern C++",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs57",
       "tags": [
@@ -1223,7 +1223,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Programming in Modern C++",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_cs57",
       "tags": [
@@ -1244,7 +1244,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Environmental Science",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_hs56",
       "tags": [
@@ -1264,7 +1264,7 @@
     {
       "org": "NPTEL / SWAYAM",
       "source": "nptel-semester",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Environmental Science",
       "url": "https://onlinecourses.nptel.ac.in/e-learning/preview/noc27_hs56",
       "tags": [
@@ -1288,7 +1288,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-400: Implement CI with Azure Pipelines and GitHub Actions",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "azure",
@@ -1317,7 +1317,7 @@
         "Assessment",
         "JavaScript"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1336,7 +1336,7 @@
         "Assessment",
         "JavaScript"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1354,7 +1354,7 @@
       "tags": [
         "Assessment"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1373,7 +1373,7 @@
         "Assessment",
         "Web development"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1391,7 +1391,7 @@
       "tags": [
         "Assessment"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1409,7 +1409,7 @@
       "tags": [
         "Assessment"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1428,7 +1428,7 @@
         "Assessment",
         "JavaScript"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1447,7 +1447,7 @@
         "Assessment",
         "JavaScript"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1465,7 +1465,7 @@
       "tags": [
         "Assessment"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1483,7 +1483,7 @@
       "tags": [
         "Assessment"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1500,7 +1500,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1519,7 +1519,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1538,7 +1538,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1556,7 +1556,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1574,7 +1574,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1593,7 +1593,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1610,7 +1610,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1627,7 +1627,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1645,7 +1645,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1663,7 +1663,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1681,7 +1681,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1700,7 +1700,7 @@
         "Digital credential",
         "Cybersecurity"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1718,7 +1718,7 @@
         "Digital credential",
         "Data science"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1737,7 +1737,7 @@
         "Digital credential",
         "Data science"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1755,7 +1755,7 @@
         "Digital credential",
         "Data science"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1773,7 +1773,7 @@
         "Digital credential",
         "Data science"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1790,7 +1790,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1807,7 +1807,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1824,7 +1824,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1841,7 +1841,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1858,7 +1858,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1875,7 +1875,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1892,7 +1892,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1910,7 +1910,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1929,7 +1929,7 @@
         "AI",
         "Data science"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1947,7 +1947,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1965,7 +1965,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -1982,7 +1982,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2000,7 +2000,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2018,7 +2018,7 @@
         "Digital credential",
         "Data science"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2036,7 +2036,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2053,7 +2053,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2071,7 +2071,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2089,7 +2089,7 @@
         "Digital credential",
         "AI"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2107,7 +2107,7 @@
       "tags": [
         "Digital credential"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2126,7 +2126,7 @@
         "Digital credential",
         "Web development"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2145,7 +2145,7 @@
         "Python",
         "Web development"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2163,7 +2163,7 @@
         "SWAYAM Plus",
         "Web development"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2181,7 +2181,7 @@
         "SWAYAM Plus",
         "Web development"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2199,7 +2199,7 @@
         "SWAYAM Plus",
         "JavaScript"
       ],
-      "at": 1798749308656,
+      "at": 1798792214954,
       "firstSeen": 1798321559904
     },
     {
@@ -2214,7 +2214,7 @@
       ],
       "url": "https://cs50.harvard.edu/ai/",
       "evidence": "https://cs50.harvard.edu/ai/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2234,7 +2234,7 @@
       ],
       "url": "https://cs50.harvard.edu/ai/",
       "evidence": "https://cs50.harvard.edu/ai/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2254,7 +2254,7 @@
       ],
       "url": "https://cs50.harvard.edu/r/",
       "evidence": "https://cs50.harvard.edu/r/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2274,7 +2274,7 @@
       ],
       "url": "https://cs50.harvard.edu/r/",
       "evidence": "https://cs50.harvard.edu/r/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2294,7 +2294,7 @@
       ],
       "url": "https://cs50.harvard.edu/cybersecurity/",
       "evidence": "https://cs50.harvard.edu/cybersecurity/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2314,7 +2314,7 @@
       ],
       "url": "https://cs50.harvard.edu/cybersecurity/",
       "evidence": "https://cs50.harvard.edu/cybersecurity/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2334,7 +2334,7 @@
       ],
       "url": "https://cs50.harvard.edu/business/",
       "evidence": "https://cs50.harvard.edu/business/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2354,7 +2354,7 @@
       ],
       "url": "https://cs50.harvard.edu/business/",
       "evidence": "https://cs50.harvard.edu/business/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2374,7 +2374,7 @@
       ],
       "url": "https://cs50.harvard.edu/scratch/",
       "evidence": "https://cs50.harvard.edu/scratch/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2394,7 +2394,7 @@
       ],
       "url": "https://cs50.harvard.edu/scratch/",
       "evidence": "https://cs50.harvard.edu/scratch/faqs/",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "rule": "cs50",
       "exam": "Coursework",
       "fee": "Free certificate",
@@ -2408,7 +2408,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Run VMware resources on Azure VMware Solution",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -2426,7 +2426,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Query and modify data with Transact-SQL",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure-sql-database",
@@ -2445,7 +2445,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Optimize query performance in Azure SQL",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-sql-database",
@@ -2459,11 +2459,47 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.monitor-optimize-operational-resources-sql-server",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Monitor and optimize operational resources in Azure SQL",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/monitor-optimize-operational-resources-sql-server/",
+      "minutes": 169,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.automate-tasks-sql-server",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Automate database tasks for Azure SQL",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure",
+        "azure-sql-database",
+        "sql-server"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/automate-tasks-sql-server/",
+      "minutes": 167,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.write-advanced-transact-sql-queries",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Write advanced Transact-SQL queries",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "azure-sql-database",
@@ -2482,7 +2518,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Program with Transact-SQL",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "azure-sql-database",
@@ -2497,47 +2533,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.monitor-optimize-operational-resources-sql-server",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Monitor and optimize operational resources in Azure SQL",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/monitor-optimize-operational-resources-sql-server/",
-      "minutes": 169,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.automate-tasks-sql-server",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Automate database tasks for Azure SQL",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure",
-        "azure-sql-database",
-        "sql-server"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/automate-tasks-sql-server/",
-      "minutes": 167,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.wwl.migrate-sql-workloads-to-azure",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Migrate SQL Server workloads to Azure SQL",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-sql-database",
@@ -2556,7 +2556,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Develop data-driven applications by using Azure SQL Database",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-sql-database",
@@ -2574,7 +2574,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Explore SQL Server 2025 capabilities",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "sql-server"
@@ -2591,7 +2591,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement a data science and machine learning solution for AI in Microsoft Fabric",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "fabric"
@@ -2608,7 +2608,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Migrate Windows Server workloads to Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -2627,7 +2627,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Get started with Python programming: Part 3 - Design quality code with AI",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "vs-code"
@@ -2644,7 +2644,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Operationalize generative AI applications (GenAIOps)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "foundry-tools",
@@ -2663,7 +2663,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Evaluate generative AI applications",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -2682,7 +2682,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement container application hosting on Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-container-registry",
@@ -2700,7 +2700,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Deploy and manage apps on Azure Container Apps",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-container-apps"
@@ -2717,7 +2717,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Secure Azure Key Vault with defense in depth for the cloud and AI workloads",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-key-vault",
@@ -2736,7 +2736,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-305 Microsoft Azure Architect Design Prerequisites",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-storage",
@@ -2754,7 +2754,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to generative AI for trainers",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "foundry-tools",
@@ -2769,28 +2769,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.deploy-monitor-apps-azure-kubernetes-service",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Deploy and monitor applications on Azure Kubernetes Service",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-kubernetes-service"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/deploy-monitor-apps-azure-kubernetes-service/",
-      "minutes": 212,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.wwl.create-machine-learn-models",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Create machine learning models",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-machine-learning"
@@ -2803,11 +2786,28 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.deploy-monitor-apps-azure-kubernetes-service",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Deploy and monitor applications on Azure Kubernetes Service",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-kubernetes-service"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/deploy-monitor-apps-azure-kubernetes-service/",
+      "minutes": 212,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.implement-azure-sql-database-security",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement security for Azure SQL databases",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -2822,11 +2822,28 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.develop-ai-solutions-azure-cosmos-db",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Develop AI solutions with Azure Cosmos DB for NoSQL",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-cosmos-db"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-cosmos-db/",
+      "minutes": 252,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.build-first-machine-operations-workflow",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Operationalize machine learning models (MLOps)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-machine-learning",
@@ -2840,62 +2857,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.develop-ai-solutions-azure-cosmos-db",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Develop AI solutions with Azure Cosmos DB for NoSQL",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-cosmos-db"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-cosmos-db/",
-      "minutes": 252,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.observe-troubleshoot-apps",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Observe and troubleshoot apps on Azure",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-monitor"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/observe-troubleshoot-apps/",
-      "minutes": 161,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.azure-databricks-data-engineer-secure-govern-unity-catalog",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Secure and govern Unity Catalog objects in Azure Databricks",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-databricks"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-secure-govern-unity-catalog/",
-      "minutes": 215,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.wwl.describe-basic-concepts-of-cybersecurity",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Describe the concepts of cybersecurity",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -2909,11 +2875,79 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.azure-databricks-data-engineer-secure-govern-unity-catalog",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Secure and govern Unity Catalog objects in Azure Databricks",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-databricks"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-secure-govern-unity-catalog/",
+      "minutes": 215,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.get-started-data-engineering",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Get started with data engineering on Azure",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-data-lake-storage"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-data-engineering/",
+      "minutes": 56,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.azure-databricks-data-engineer-setup-configure-environment",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Set up and configure an Azure Databricks environment",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-databricks"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-set-up-configure-environment/",
+      "minutes": 359,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.azure-databricks-data-engineer-prepare-process-data",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Prepare and process data with Azure Databricks",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-databricks"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-prepare-process-data/",
+      "minutes": 423,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.security-governance-compliance",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Enforce security governance and regulatory compliance",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -2928,89 +2962,17 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.get-started-data-engineering",
+      "id": "ms-learn.wwl.observe-troubleshoot-apps",
       "org": "Microsoft Learn",
       "source": "learn",
-      "title": "Get started with data engineering on Azure",
-      "at": 1798749308656,
+      "title": "Observe and troubleshoot apps on Azure",
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
-        "azure-data-lake-storage"
+        "azure-monitor"
       ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-data-engineering/",
-      "minutes": 56,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.azure-databricks-data-engineer-prepare-process-data",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Prepare and process data with Azure Databricks",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-databricks"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-prepare-process-data/",
-      "minutes": 423,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.azure-databricks-data-engineer-setup-configure-environment",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Set up and configure an Azure Databricks environment",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-databricks"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-set-up-configure-environment/",
-      "minutes": 359,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.designing-implementing-microsoft-azure-networking-solutions-az-700",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "AZ-700 Design and Implement Microsoft Azure Network Solutions",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-application-gateway",
-        "azure-dns",
-        "azure-expressroute"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
-      "minutes": 389,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.azure-well-architected-framework",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Build great solutions with the Microsoft Azure Well-Architected Framework",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "azure",
-        "azure-storage",
-        "azure-sql-database"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/azure-well-architected-framework/",
-      "minutes": 368,
+      "url": "https://learn.microsoft.com/en-us/training/paths/observe-troubleshoot-apps/",
+      "minutes": 161,
       "fee": "Free learning",
       "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
       "firstSeen": 1798308962149
@@ -3021,7 +2983,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement network security controls in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -3036,11 +2998,49 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.azure-well-architected-framework",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Build great solutions with the Microsoft Azure Well-Architected Framework",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "azure",
+        "azure-storage",
+        "azure-sql-database"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/azure-well-architected-framework/",
+      "minutes": 368,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.designing-implementing-microsoft-azure-networking-solutions-az-700",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "AZ-700 Design and Implement Microsoft Azure Network Solutions",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-application-gateway",
+        "azure-dns",
+        "azure-expressroute"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/design-implement-microsoft-azure-networking-solutions-az-700/",
+      "minutes": 389,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.get-started-with-python-fundamentals",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Get Started with Python Programming: Part 1 - Fundamentals",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "vs-code"
@@ -3053,11 +3053,28 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.github.responsible-ai",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "GitHub responsible AI",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "github"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-responsible-ai/",
+      "minutes": 135,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.enhance-ai-solutions-azure-managed-redis",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Enhance AI solutions with Azure Managed Redis",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-managed-redis"
@@ -3070,28 +3087,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.introduction-cloud-infrastructure-apply-azure-skills-guided-projects",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Introduction to cloud infrastructure: Apply Azure skills in guided projects",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "azure"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/introduction-cloud-infrastructure-apply-azure-skills-guided-projects/",
-      "minutes": 308,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.architect-data-platform",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Architect a data platform in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -3106,62 +3106,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.github.responsible-ai",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "GitHub responsible AI",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "github"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/github-responsible-ai/",
-      "minutes": 135,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.develop-ai-solutions-azure-database-postgresql",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Develop AI solutions with Azure Database for PostgreSQL",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-database-postgresql"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-database-postgresql/",
-      "minutes": 294,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Deploy and maintain data pipelines and workloads with Azure Databricks",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure-databricks"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads/",
-      "minutes": 371,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.github-actions",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Automate your workflow with GitHub Actions Part 1 of 2",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "github"
@@ -3174,18 +3123,33 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.sc-200-mitigate-threats-using-microsoft-copilot-for-security",
+      "id": "ms-learn.wwl.introduction-cloud-infrastructure-apply-azure-skills-guided-projects",
       "org": "Microsoft Learn",
       "source": "learn",
-      "title": "Mitigate threats using Microsoft Security Copilot",
-      "at": 1798749308656,
+      "title": "Introduction to cloud infrastructure: Apply Azure skills in guided projects",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "azure"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/introduction-cloud-infrastructure-apply-azure-skills-guided-projects/",
+      "minutes": 308,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.develop-ai-solutions-azure-database-postgresql",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Develop AI solutions with Azure Database for PostgreSQL",
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
-        "microsoft-sentinel",
-        "defender-endpoint",
-        "microsoft-defender"
+        "azure-database-postgresql"
       ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-microsoft-copilot-for-security/",
+      "url": "https://learn.microsoft.com/en-us/training/paths/develop-ai-solutions-azure-database-postgresql/",
       "minutes": 294,
       "fee": "Free learning",
       "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
@@ -3197,7 +3161,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Architect production-grade multi-agent AI solutions in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "agent-framework",
@@ -3212,11 +3176,47 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Deploy and maintain data pipelines and workloads with Azure Databricks",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure-databricks"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/azure-databricks-data-engineer-deploy-maintain-data-pipelines-workloads/",
+      "minutes": 371,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.wwl.sc-200-mitigate-threats-using-microsoft-copilot-for-security",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Mitigate threats using Microsoft Security Copilot",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "microsoft-sentinel",
+        "defender-endpoint",
+        "microsoft-defender"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/sc-200-mitigate-threats-using-microsoft-copilot-for-security/",
+      "minutes": 294,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.deploy-operate-security-copilot",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Deploy and operate Microsoft Security Copilot",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "security-copilot",
@@ -3235,7 +3235,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement security for AI",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "microsoft-purview",
@@ -3250,30 +3250,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.sc-100-design-solutions-best-practices-priorities",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Design solutions that align with security best practices and priorities",
-      "at": 1798749308656,
-      "level": "Advanced",
-      "tags": [
-        "azure",
-        "defender-for-cloud",
-        "defender-for-cloud-apps"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-solutions-best-practices-priorities/",
-      "minutes": 273,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.security.implement-resource-mgmt-security",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement resource management security in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -3288,37 +3269,19 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.terraform-fundamentals",
+      "id": "ms-learn.wwl.sc-100-design-solutions-best-practices-priorities",
       "org": "Microsoft Learn",
       "source": "learn",
-      "title": "Fundamentals of Terraform on Azure",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "azure",
-        "azure-resource-manager"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/terraform-fundamentals/",
-      "minutes": 28,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.deploy-govern-agentic-ai-solutions-azure",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Deploy and govern enterprise agentic AI solutions on Azure",
-      "at": 1798749308656,
+      "title": "Design solutions that align with security best practices and priorities",
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
-        "agent-framework",
-        "azure-cosmos-db",
-        "azure-managed-redis"
+        "azure",
+        "defender-for-cloud",
+        "defender-for-cloud-apps"
       ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/aaai-3-deploy-govern-agentic-ai-solutions-azure/",
-      "minutes": 194,
+      "url": "https://learn.microsoft.com/en-us/training/paths/sc-100-design-solutions-best-practices-priorities/",
+      "minutes": 273,
       "fee": "Free learning",
       "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
       "firstSeen": 1798308962149
@@ -3329,7 +3292,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Enhance security operations by using Microsoft Security Copilot",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "defender-xdr",
@@ -3344,11 +3307,48 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.deploy-govern-agentic-ai-solutions-azure",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Deploy and govern enterprise agentic AI solutions on Azure",
+      "at": 1798792214954,
+      "level": "Advanced",
+      "tags": [
+        "agent-framework",
+        "azure-cosmos-db",
+        "azure-managed-redis"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/aaai-3-deploy-govern-agentic-ai-solutions-azure/",
+      "minutes": 194,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.terraform-fundamentals",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Fundamentals of Terraform on Azure",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "azure",
+        "azure-resource-manager"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/terraform-fundamentals/",
+      "minutes": 28,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.github-actions-2",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Automate your workflow with GitHub Actions Part 2 of 2",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "github"
@@ -3361,30 +3361,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.secure-application-platform-services",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Secure Azure application platform services for the cloud and AI security engineer",
-      "at": 1798749308656,
-      "level": "Intermediate",
-      "tags": [
-        "azure",
-        "defender-for-cloud",
-        "azure-kubernetes-service"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/secure-application-platform-services/",
-      "minutes": 189,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.wwl.implement-azure-storage-security",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement security for Azure Storage for the cloud and AI security engineer",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -3399,11 +3380,30 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.secure-application-platform-services",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Secure Azure application platform services for the cloud and AI security engineer",
+      "at": 1798792214954,
+      "level": "Intermediate",
+      "tags": [
+        "azure",
+        "defender-for-cloud",
+        "azure-kubernetes-service"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/secure-application-platform-services/",
+      "minutes": 189,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.server-vm-security",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement security for servers and virtual machines",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-virtual-machines",
@@ -3418,11 +3418,28 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.github-github-advanced-security",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "GitHub Advanced Security Part 1 of 2",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "github"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-advanced-security/",
+      "minutes": 123,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.monitor-evaluate-operate-multi-agent-ai-solutions-azure",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Monitor, evaluate, and operate multi-agent AI solutions in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "agent-framework",
@@ -3437,11 +3454,45 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.get-started-with-python-programs",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Get started with Python programming: Part 2 - building programs",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "vs-code"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-with-python-programs/",
+      "minutes": 210,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.build-dotnet-applications-csharp",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Build .NET applications with C#",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "dotnet"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/build-dotnet-applications-csharp/",
+      "minutes": 202,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
+      "firstSeen": 1798308962149
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.data-ai.implement-data-streaming-with-asa",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Implement a Data Streaming Solution with Azure Stream Analytics",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure-stream-analytics",
@@ -3455,62 +3506,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.build-dotnet-applications-csharp",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Build .NET applications with C#",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "dotnet"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/build-dotnet-applications-csharp/",
-      "minutes": 202,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.wwl.get-started-with-python-programs",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Get started with Python programming: Part 2 - building programs",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "vs-code"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-with-python-programs/",
-      "minutes": 210,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.github-github-advanced-security",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "GitHub Advanced Security Part 1 of 2",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "github"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/github-advanced-security/",
-      "minutes": 123,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate.",
-      "firstSeen": 1798308962149
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.wwl.introduction-microsoft-azure-management-tasks",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Microsoft Azure Management tasks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure"
@@ -3527,7 +3527,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Protect network infrastructure in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure-container-instances",
@@ -3546,7 +3546,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Manage security posture by using Microsoft Defender for Cloud",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "azure",
@@ -3564,7 +3564,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Design security operations, identity, and compliance capabilities",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "azure",
@@ -3583,7 +3583,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Design security solutions for infrastructure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Advanced",
       "tags": [
         "azure",
@@ -3601,7 +3601,7 @@
       "org": "Canonical",
       "id": "jobs-8456286",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Graduate Software Engineer, Open Source and Linux, Canonical Ubuntu",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/8456286",
       "place": "Home based - Worldwide",
@@ -3617,7 +3617,7 @@
       "org": "Canonical",
       "id": "jobs-6707669",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Junior Ubuntu Software Engineer",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6707669",
       "place": "Home based - Worldwide",
@@ -3633,7 +3633,7 @@
       "org": "Canonical",
       "id": "jobs-6103331",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Graduate Customer Success Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6103331",
       "place": "Home based - Worldwide",
@@ -3649,7 +3649,7 @@
       "org": "Canonical",
       "id": "jobs-5253092",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Graduate HR Generalist - APAC",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5253092",
       "place": "Home Based - APAC",
@@ -3665,7 +3665,7 @@
       "org": "Canonical",
       "id": "jobs-5915299",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Graduate Sales Development Representative",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5915299",
       "place": "Home based - Worldwide",
@@ -3681,7 +3681,7 @@
       "org": "Canonical",
       "id": "jobs-5370815",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Junior Linux Kernel Engineer - Ubuntu",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5370815",
       "place": "Home based - Worldwide",
@@ -3697,7 +3697,7 @@
       "org": "Canonical",
       "id": "jobs-5861481",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Junior Project Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5861481",
       "place": "Home Based - Americas; Home Based - APAC",
@@ -3713,7 +3713,7 @@
       "org": "Canonical",
       "id": "jobs-5643282",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Ubuntu Sales Engineer (Entry-Level)",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5643282",
       "place": "Home based - Worldwide",
@@ -3729,7 +3729,7 @@
       "org": "Databricks",
       "id": "databricks-8630019002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager/Sr. Manager, AI Forward Deployed Engineering",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8630019002",
       "place": "Bengaluru, India",
@@ -3744,7 +3744,7 @@
       "org": "Databricks",
       "id": "databricks-8619213002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager, Technical Solutions Spark",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8619213002",
       "place": "Bengaluru, India",
@@ -3759,7 +3759,7 @@
       "org": "Databricks",
       "id": "databricks-7495457002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Engineering Manager - Backend",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7495457002",
       "place": "Bengaluru, India",
@@ -3774,7 +3774,7 @@
       "org": "Databricks",
       "id": "databricks-8407895002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Manager - Technical Solutions (Big Data / AI)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8407895002",
       "place": "Bengaluru, India",
@@ -3789,7 +3789,7 @@
       "org": "Databricks",
       "id": "databricks-7845325002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior ML & AI Technical Solutions Engineer",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7845325002",
       "place": "Bengaluru, India",
@@ -3804,7 +3804,7 @@
       "org": "Databricks",
       "id": "databricks-8421894002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Staff Software Engineer - Backend",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8421894002",
       "place": "Bengaluru, India",
@@ -3819,7 +3819,7 @@
       "org": "Databricks",
       "id": "databricks-7651345002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Staff Software Engineer (Backend)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7651345002",
       "place": "Bengaluru, India",
@@ -3834,7 +3834,7 @@
       "org": "Databricks",
       "id": "databricks-8433583002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Staff Software Engineer- Networking",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8433583002",
       "place": "Bengaluru, India",
@@ -3849,7 +3849,7 @@
       "org": "Databricks",
       "id": "databricks-8041698002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Technical Solutions Engineer (Platform)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8041698002",
       "place": "Bengaluru, India",
@@ -3864,7 +3864,7 @@
       "org": "Databricks",
       "id": "databricks-8741936002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr Manager - FDE (Forward Deployed Engineering)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8741936002",
       "place": "Remote - India",
@@ -3880,7 +3880,7 @@
       "org": "Databricks",
       "id": "databricks-8587088002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr. Recruiter, GTM – Field Engineering (Contract)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8587088002",
       "place": "Bengaluru, India",
@@ -3895,7 +3895,7 @@
       "org": "Databricks",
       "id": "databricks-8679982002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr Software Engineer - Agentic Applications (Full Stack)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8679982002",
       "place": "Bengaluru, India",
@@ -3910,7 +3910,7 @@
       "org": "Databricks",
       "id": "databricks-8462811002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr.Staff Software Engineer- Network Platform",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8462811002",
       "place": "Bengaluru, India",
@@ -3925,7 +3925,7 @@
       "org": "Databricks",
       "id": "databricks-8926498002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Software Engineer- Databricks AI",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8926498002",
       "place": "Bengaluru, India",
@@ -3940,7 +3940,7 @@
       "org": "Databricks",
       "id": "databricks-8200692002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Software Engineer - Ingestion",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8200692002",
       "place": "Bengaluru, India",
@@ -3955,7 +3955,7 @@
       "org": "Databricks",
       "id": "databricks-7648669002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Software Engineer- Networking",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7648669002",
       "place": "Bengaluru, India",
@@ -3970,7 +3970,7 @@
       "org": "Databricks",
       "id": "databricks-7845334002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Technical Solutions Engineer (Platform)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7845334002",
       "place": "Bengaluru, India",
@@ -3985,7 +3985,7 @@
       "org": "Databricks",
       "id": "databricks-8998855002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Workday Integration Developer",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8998855002",
       "place": "Bengaluru, India",
@@ -4000,7 +4000,7 @@
       "org": "GitLab",
       "id": "gitlab-8478405002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager, SSCS: Supply Chain",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8478405002",
       "place": "Bangalore, India; Remote, India; Remote, Israel; Remote, Poland; Remote, United Kingdom",
@@ -4016,7 +4016,7 @@
       "org": "GitLab",
       "id": "gitlab-8940982002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Enterprise Applications Developer, Enterprise AI",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8940982002",
       "place": "Bangalore, India",
@@ -4031,7 +4031,7 @@
       "org": "GitLab",
       "id": "gitlab-8916232002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Delivery : Release",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8916232002",
       "place": "Bangalore, India",
@@ -4046,7 +4046,7 @@
       "org": "GitLab",
       "id": "gitlab-8988161002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Software Engineer, AI Engineering: Agent Foundations",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988161002",
       "place": "Bangalore, India",
@@ -4061,7 +4061,7 @@
       "org": "GitLab",
       "id": "gitlab-8632446002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Software Engineer, Security Foundations",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8632446002",
       "place": "Bangalore, India",
@@ -4076,7 +4076,7 @@
       "org": "GitLab",
       "id": "gitlab-8930224002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Software Engineer, Security Platform: Authentication",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8930224002",
       "place": "Bangalore, India",
@@ -4091,7 +4091,7 @@
       "org": "Canonical",
       "id": "jobs-4676649",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Cloud Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4676649",
       "place": "Home based - Worldwide",
@@ -4105,7 +4105,7 @@
       "org": "Canonical",
       "id": "jobs-7410479",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Cloud Field Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/7410479",
       "place": "Home based - Worldwide",
@@ -4119,7 +4119,7 @@
       "org": "Canonical",
       "id": "jobs-4439935",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "C++/Rust Graphics and Windowing System Software Engineer - Mir",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4439935",
       "place": "Home Based - APAC; Home based - EMEA",
@@ -4133,7 +4133,7 @@
       "org": "Canonical",
       "id": "jobs-5143011",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Developer Relations Engineer",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5143011",
       "place": "Home Based - APAC; Home based - EMEA",
@@ -4147,7 +4147,7 @@
       "org": "Canonical",
       "id": "jobs-3756791",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Devices & IOT Field Engineering Manager (Americas)",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3756791",
       "place": "Home based - Worldwide",
@@ -4161,7 +4161,7 @@
       "org": "Canonical",
       "id": "jobs-7911753",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Embedded Devices Software Solution Sales Account Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/7911753",
       "place": "Home based - Worldwide",
@@ -4175,7 +4175,7 @@
       "org": "Canonical",
       "id": "jobs-5823852",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Embedded Devices Software Solution Sales - All Roles",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5823852",
       "place": "Home based - Worldwide",
@@ -4189,7 +4189,7 @@
       "org": "Canonical",
       "id": "jobs-7911756",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Embedded Devices Software Solution Sales Director (Japan)",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/7911756",
       "place": "Home Based - APAC",
@@ -4203,7 +4203,7 @@
       "org": "Canonical",
       "id": "jobs-7911757",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Embedded Devices Software Solution Sales Manager (APAC)",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/7911757",
       "place": "Home Based - APAC",
@@ -4217,7 +4217,7 @@
       "org": "Canonical",
       "id": "jobs-6189337",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Embedded Linux Senior Software Engineer - Optimisation",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6189337",
       "place": "Home based - Worldwide",
@@ -4231,7 +4231,7 @@
       "org": "Canonical",
       "id": "jobs-5188002",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5188002",
       "place": "Home based - Worldwide",
@@ -4245,7 +4245,7 @@
       "org": "Canonical",
       "id": "jobs-6215502",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - AppArmor",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6215502",
       "place": "Home based - Worldwide",
@@ -4259,7 +4259,7 @@
       "org": "Canonical",
       "id": "jobs-5127399",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - App Stores",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5127399",
       "place": "Home based - Worldwide",
@@ -4273,7 +4273,7 @@
       "org": "Canonical",
       "id": "jobs-5667860",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Data Platform",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5667860",
       "place": "Home based - Worldwide",
@@ -4287,7 +4287,7 @@
       "org": "Canonical",
       "id": "jobs-3666345",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Linux Hardware Enablement",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3666345",
       "place": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
@@ -4301,7 +4301,7 @@
       "org": "Canonical",
       "id": "jobs-4676823",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager, Managed Services",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4676823",
       "place": "Home based - Worldwide",
@@ -4315,7 +4315,7 @@
       "org": "Canonical",
       "id": "jobs-4810491",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - MLOps & Analytics",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4810491",
       "place": "Home based - Worldwide",
@@ -4329,7 +4329,7 @@
       "org": "Canonical",
       "id": "jobs-3740499",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Python and K8s",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3740499",
       "place": "Home Based - APAC; Home based - EMEA",
@@ -4343,7 +4343,7 @@
       "org": "Canonical",
       "id": "jobs-6215514",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Security Standards and Hardening",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6215514",
       "place": "Home based - Worldwide",
@@ -4357,7 +4357,7 @@
       "org": "Canonical",
       "id": "jobs-3313558",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Solutions Engineering",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3313558",
       "place": "Home based - Worldwide",
@@ -4371,7 +4371,7 @@
       "org": "Canonical",
       "id": "jobs-3542384",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Ubuntu Linux Kernel",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3542384",
       "place": "Home based - Worldwide",
@@ -4385,7 +4385,7 @@
       "org": "Canonical",
       "id": "jobs-4192903",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Ubuntu Security",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4192903",
       "place": "Home based - Worldwide",
@@ -4399,7 +4399,7 @@
       "org": "Canonical",
       "id": "jobs-4754075",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Web",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4754075",
       "place": "Home based - Worldwide",
@@ -4413,7 +4413,7 @@
       "org": "Canonical",
       "id": "jobs-5894889",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "GitOps Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5894889",
       "place": "Home Based - APAC; Home based - EMEA",
@@ -4427,7 +4427,7 @@
       "org": "Canonical",
       "id": "jobs-4857458",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Go (Golang) Software Engineer, Developer Tooling and Containers",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4857458",
       "place": "Home Based - APAC",
@@ -4441,7 +4441,7 @@
       "org": "Canonical",
       "id": "jobs-5140562",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Linux Devices Software Engineer",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5140562",
       "place": "Home based - Worldwide; Office Based - Taipei, Taiwan",
@@ -4455,7 +4455,7 @@
       "org": "Canonical",
       "id": "jobs-7432750",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Linux Software Engineer - Ubuntu for Next-Gen Silicon (multiple roles and seniority levels)",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/7432750",
       "place": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
@@ -4469,7 +4469,7 @@
       "org": "Canonical",
       "id": "jobs-5660661",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Open Source Networking Software Engineer - ToR Switch / SmartNIC / DPU",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5660661",
       "place": "Home Based - Americas; Home Based - APAC; Office Based - Beijing, China; Office Based - Taipei, Taiwan",
@@ -4483,7 +4483,7 @@
       "org": "Canonical",
       "id": "jobs-4676858",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "OpenStack Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4676858",
       "place": "Home based - Worldwide",
@@ -4497,7 +4497,7 @@
       "org": "Canonical",
       "id": "jobs-5703396",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Python and Kubernetes Software Engineer - Data, Workflows, AI/ML & Analytics",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5703396",
       "place": "Home based - Worldwide",
@@ -4511,7 +4511,7 @@
       "org": "Canonical",
       "id": "jobs-5833620",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Rust Engineering Lead - Linux and Open Source",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5833620",
       "place": "Home based - Worldwide",
@@ -4525,7 +4525,7 @@
       "org": "Canonical",
       "id": "jobs-5146620",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Security Software Engineer",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5146620",
       "place": "Home based - Worldwide",
@@ -4539,7 +4539,7 @@
       "org": "Canonical",
       "id": "jobs-5535122",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Site Reliability Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5535122",
       "place": "Home Based - APAC; Home based - EMEA",
@@ -4553,7 +4553,7 @@
       "org": "Canonical",
       "id": "jobs-3159992",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer - App Stores",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3159992",
       "place": "Home based - Worldwide",
@@ -4567,7 +4567,7 @@
       "org": "Canonical",
       "id": "jobs-3062022",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Cloud - Sustaining Engineering",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3062022",
       "place": "Home based - Worldwide",
@@ -4581,7 +4581,7 @@
       "org": "Canonical",
       "id": "jobs-5211861",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineering Director",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/5211861",
       "place": "Home based - Worldwide",
@@ -4595,7 +4595,7 @@
       "org": "Canonical",
       "id": "jobs-6635671",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer - L3 Support",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6635671",
       "place": "Home based - Worldwide",
@@ -4609,7 +4609,7 @@
       "org": "Canonical",
       "id": "jobs-3752633",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer - Python and K8s",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3752633",
       "place": "Home based - Worldwide",
@@ -4623,7 +4623,7 @@
       "org": "Canonical",
       "id": "jobs-6222476",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer - Python - Container Images",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6222476",
       "place": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
@@ -4637,7 +4637,7 @@
       "org": "Canonical",
       "id": "jobs-8130859",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer - Secure Container Images",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/8130859",
       "place": "Home Based - Americas; Home Based - APAC; Home based - EMEA",
@@ -4651,7 +4651,7 @@
       "org": "Canonical",
       "id": "jobs-3290946",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer - Solutions Engineering",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3290946",
       "place": "Home based - Worldwide",
@@ -4665,7 +4665,7 @@
       "org": "Canonical",
       "id": "jobs-3326693",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Sustaining Engineering",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3326693",
       "place": "Home based - Worldwide",
@@ -4679,7 +4679,7 @@
       "org": "Canonical",
       "id": "jobs-6635681",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Maintenance Engineer",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6635681",
       "place": "Home based - Worldwide",
@@ -4693,7 +4693,7 @@
       "org": "Canonical",
       "id": "jobs-6635593",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Support Engineer",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6635593",
       "place": "Home based - Worldwide",
@@ -4707,7 +4707,7 @@
       "org": "Canonical",
       "id": "jobs-6854119",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Support Engineering Manager",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/6854119",
       "place": "Home based - Worldwide",
@@ -4721,7 +4721,7 @@
       "org": "Canonical",
       "id": "jobs-3798310",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Technical Author (multiple roles and seniority levels)",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/3798310",
       "place": "Home based - Worldwide",
@@ -4735,7 +4735,7 @@
       "org": "Canonical",
       "id": "jobs-4541445",
       "source": "jobs",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Technical Manager - Automotive and Industrial",
       "url": "https://job-boards.greenhouse.io/canonical/jobs/4541445",
       "place": "Home based - Worldwide",
@@ -4749,7 +4749,7 @@
       "org": "Stripe",
       "id": "stripe-8352145",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Insights Specialist",
       "url": "https://stripe.com/jobs/search?gh_jid=8352145",
       "place": "Bangalore ",
@@ -4764,7 +4764,7 @@
       "org": "Stripe",
       "id": "stripe-7923653",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Science Manager, Risk",
       "url": "https://stripe.com/jobs/search?gh_jid=7923653",
       "place": "Bengaluru",
@@ -4779,7 +4779,7 @@
       "org": "Stripe",
       "id": "stripe-8234252",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager, Accounting Products",
       "url": "https://stripe.com/jobs/search?gh_jid=8234252",
       "place": "Bengaluru, India",
@@ -4794,7 +4794,7 @@
       "org": "Stripe",
       "id": "stripe-8386610",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager, Core Infrastructure",
       "url": "https://stripe.com/jobs/search?gh_jid=8386610",
       "place": "Bengaluru",
@@ -4809,7 +4809,7 @@
       "org": "Stripe",
       "id": "stripe-8352150",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Engineering Manager - Internal Systems Automations Platform",
       "url": "https://stripe.com/jobs/search?gh_jid=8352150",
       "place": "Bengaluru ",
@@ -4824,7 +4824,7 @@
       "org": "Stripe",
       "id": "stripe-8364868",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Finance and Strategy Data Analyst",
       "url": "https://stripe.com/jobs/search?gh_jid=8364868",
       "place": "Bengaluru",
@@ -4839,7 +4839,7 @@
       "org": "Stripe",
       "id": "stripe-7543868",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Financial Business Insights",
       "url": "https://stripe.com/jobs/search?gh_jid=7543868",
       "place": "Bengaluru, India",
@@ -4854,7 +4854,7 @@
       "org": "Stripe",
       "id": "stripe-8185012",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Payin",
       "url": "https://stripe.com/jobs/search?gh_jid=8185012",
       "place": "Bengaluru",
@@ -4869,7 +4869,7 @@
       "org": "Databricks",
       "id": "databricks-6918763002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Account Executive",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6918763002",
       "place": "Bengaluru, India; Mumbai, India",
@@ -4884,7 +4884,7 @@
       "org": "Databricks",
       "id": "databricks-8756138002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Credit and Collections Manager",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8756138002",
       "place": "Bengaluru, India",
@@ -4899,7 +4899,7 @@
       "org": "Databricks",
       "id": "databricks-8735814002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Delivery Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8735814002",
       "place": "Mumbai, India",
@@ -4912,9 +4912,24 @@
     {
       "kind": "jobs",
       "org": "Databricks",
+      "id": "databricks-8630011002",
+      "source": "databricks",
+      "at": 1798792214954,
+      "title": "Deployment Strategist",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8630011002",
+      "place": "India",
+      "priority": 4,
+      "tags": [
+        "India"
+      ],
+      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
+    },
+    {
+      "kind": "jobs",
+      "org": "Databricks",
       "id": "databricks-8637736002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Deployment Strategist",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8637736002",
       "place": "Remote - India",
@@ -4928,24 +4943,9 @@
     {
       "kind": "jobs",
       "org": "Databricks",
-      "id": "databricks-8630011002",
-      "source": "databricks",
-      "at": 1798749308656,
-      "title": "Deployment Strategist",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8630011002",
-      "place": "India",
-      "priority": 4,
-      "tags": [
-        "India"
-      ],
-      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
-    },
-    {
-      "kind": "jobs",
-      "org": "Databricks",
       "id": "databricks-8688851002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Finance Systems Functional SME",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8688851002",
       "place": "Bengaluru, India",
@@ -4960,7 +4960,7 @@
       "org": "Databricks",
       "id": "databricks-8876613002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Forward Deployed Engineer (FDE)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876613002",
       "place": "Remote - India",
@@ -4976,7 +4976,7 @@
       "org": "Databricks",
       "id": "databricks-8688875002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Global SAP Consolidations Manager",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8688875002",
       "place": "Bengaluru, India",
@@ -4991,7 +4991,7 @@
       "org": "Databricks",
       "id": "databricks-8477547002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sales Specialist - Lakebase",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8477547002",
       "place": "Bengaluru, India; Mumbai, India",
@@ -5006,7 +5006,7 @@
       "org": "Databricks",
       "id": "databricks-8876680002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Forward Deployed Engineer (Sr FDE)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8876680002",
       "place": "Remote - India",
@@ -5022,7 +5022,7 @@
       "org": "Databricks",
       "id": "databricks-8930436002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Manager, Real Estate & Workplace Services - India",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8930436002",
       "place": "Bengaluru, India",
@@ -5037,7 +5037,7 @@
       "org": "Databricks",
       "id": "databricks-8652984002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8652984002",
       "place": "Bengaluru, India",
@@ -5050,9 +5050,24 @@
     {
       "kind": "jobs",
       "org": "Databricks",
+      "id": "databricks-8972004002",
+      "source": "databricks",
+      "at": 1798792214954,
+      "title": "Senior Solutions Engineer",
+      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
+      "place": "Delhi, India",
+      "priority": 4,
+      "tags": [
+        "India"
+      ],
+      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
+    },
+    {
+      "kind": "jobs",
+      "org": "Databricks",
       "id": "databricks-8972003002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Solutions Engineer",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972003002",
       "place": "Mumbai, India",
@@ -5067,7 +5082,7 @@
       "org": "Databricks",
       "id": "databricks-8918882002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Solutions Engineer",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8918882002",
       "place": "Bengaluru, India",
@@ -5080,24 +5095,9 @@
     {
       "kind": "jobs",
       "org": "Databricks",
-      "id": "databricks-8972004002",
-      "source": "databricks",
-      "at": 1798749308656,
-      "title": "Senior Solutions Engineer",
-      "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8972004002",
-      "place": "Delhi, India",
-      "priority": 4,
-      "tags": [
-        "India"
-      ],
-      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
-    },
-    {
-      "kind": "jobs",
-      "org": "Databricks",
       "id": "databricks-8928346002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Strategy & Execution Manager, India GTM",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8928346002",
       "place": "Bengaluru, India; Mumbai, India",
@@ -5112,7 +5112,7 @@
       "org": "Databricks",
       "id": "databricks-8874900002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8874900002",
       "place": "India",
@@ -5127,7 +5127,7 @@
       "org": "Databricks",
       "id": "databricks-8795446002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Solutions Architect",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8795446002",
       "place": "Bengaluru, India",
@@ -5142,7 +5142,7 @@
       "org": "Databricks",
       "id": "databricks-8637781002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Solutions Architect - Core FSI",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8637781002",
       "place": "Mumbai, India",
@@ -5157,7 +5157,7 @@
       "org": "Databricks",
       "id": "databricks-8593505002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Specialist Solutions Architect - AI/ML",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8593505002",
       "place": "Mumbai, India",
@@ -5172,7 +5172,7 @@
       "org": "Databricks",
       "id": "databricks-8585164002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Specialist Solutions Architect - AI/ML",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8585164002",
       "place": "Bengaluru, India",
@@ -5187,7 +5187,7 @@
       "org": "Databricks",
       "id": "databricks-8657488002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Sr. Forward Deployed Engineer (FDE) - Public Sector",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8657488002",
       "place": "Alabama; Chicago, Illinois; Columbus, Ohio; Connecticut; Florida; Indiana; Maryland; New Jersey; Remote - Arizona; Remote - California; Remote - Colorado; Remote - Georgia; Remote - Illinois; Remote - Massachusetts; Remote - Missouri; Remote - New York; Remote - North Carolina; Remote - Ohio; Remote - Pennsylvania; Remote - Texas; Remote - Virginia; Remote - Washington D.C.; San Diego, California; South Carolina",
@@ -5203,7 +5203,7 @@
       "org": "GitLab",
       "id": "gitlab-8928325002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager, SOX PMO - Business Process",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8928325002",
       "place": "Remote, Canada; Remote, India; Remote, United States",
@@ -5219,7 +5219,7 @@
       "org": "GitLab",
       "id": "gitlab-8970804002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Quality Assurance Engineer",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8970804002",
       "place": "Bangalore, India",
@@ -5234,7 +5234,7 @@
       "org": "GitLab",
       "id": "gitlab-8956660002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Recruiter, R&D (APJ)",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8956660002",
       "place": "Bangalore, India",
@@ -5249,7 +5249,7 @@
       "org": "GitLab",
       "id": "gitlab-8918853002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Assigned Support Engineer-(Designated / Premier Support)",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8918853002",
       "place": "Bangalore, India",
@@ -5264,7 +5264,7 @@
       "org": "GitLab",
       "id": "gitlab-8863314002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Partner Solutions Manager, Strategic Partnerships",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8863314002",
       "place": "Remote, Canada; Remote, India; Remote, United States",
@@ -5280,7 +5280,7 @@
       "org": "GitLab",
       "id": "gitlab-8988380002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior People Operations Specialist",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8988380002",
       "place": "Bangalore, India",
@@ -5295,7 +5295,7 @@
       "org": "GitLab",
       "id": "gitlab-8829837002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Solutions Architect (Mumbai)",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8829837002",
       "place": "Remote, India",
@@ -5311,7 +5311,7 @@
       "org": "GitLab",
       "id": "gitlab-8692874002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Support Engineer",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8692874002",
       "place": "Bangalore, India",
@@ -5326,7 +5326,7 @@
       "org": "GitLab",
       "id": "gitlab-8982507002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Product Manager - Continuous Deployment",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8982507002",
       "place": "Bangalore, India",
@@ -5341,7 +5341,7 @@
       "org": "GitLab",
       "id": "gitlab-8887401002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Strategic Account Executive - India",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8887401002",
       "place": "Remote, India",
@@ -5357,7 +5357,7 @@
       "org": "GitLab",
       "id": "gitlab-8867649002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Threat Research Engineer",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8867649002",
       "place": "Bangalore, India",
@@ -5372,7 +5372,7 @@
       "org": "Razorpay",
       "id": "razorpay-4730552005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "DevOps Enginer",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4730552005",
       "place": "Malaysia",
@@ -5387,7 +5387,7 @@
       "org": "Razorpay",
       "id": "razorpay-4744101005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Lead Database Administrator",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4744101005",
       "place": "Bengaluru",
@@ -5402,7 +5402,7 @@
       "org": "Razorpay",
       "id": "razorpay-4751749005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager, Banking Alliances",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4751749005",
       "place": "Mumbai",
@@ -5417,7 +5417,7 @@
       "org": "Razorpay",
       "id": "razorpay-4749790005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager, Events Marketing",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749790005",
       "place": "Malaysia",
@@ -5432,7 +5432,7 @@
       "org": "Razorpay",
       "id": "razorpay-4749335005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Manager II - Payment Platforms",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749335005",
       "place": "Bengaluru",
@@ -5447,7 +5447,7 @@
       "org": "Razorpay",
       "id": "razorpay-4749803005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Marketing Manager ll",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749803005",
       "place": "Bengaluru",
@@ -5462,7 +5462,7 @@
       "org": "Razorpay",
       "id": "razorpay-4725604005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Associate - Corporate Strategy",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4725604005",
       "place": "Bengaluru",
@@ -5475,24 +5475,9 @@
     {
       "kind": "jobs",
       "org": "Razorpay",
-      "id": "razorpay-4694507005",
-      "source": "razorpay",
-      "at": 1798749308656,
-      "title": "Senior Product Manager",
-      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4694507005",
-      "place": "Bengaluru",
-      "priority": 4,
-      "tags": [
-        "India"
-      ],
-      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
-    },
-    {
-      "kind": "jobs",
-      "org": "Razorpay",
       "id": "razorpay-4749341005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Product Manager",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749341005",
       "place": "Bengaluru",
@@ -5507,7 +5492,7 @@
       "org": "Razorpay",
       "id": "razorpay-4749337005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Product Manager",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4749337005",
       "place": "Bengaluru",
@@ -5520,9 +5505,24 @@
     {
       "kind": "jobs",
       "org": "Razorpay",
+      "id": "razorpay-4694507005",
+      "source": "razorpay",
+      "at": 1798792214954,
+      "title": "Senior Product Manager",
+      "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4694507005",
+      "place": "Bengaluru",
+      "priority": 4,
+      "tags": [
+        "India"
+      ],
+      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
+    },
+    {
+      "kind": "jobs",
+      "org": "Razorpay",
       "id": "razorpay-4762418005",
       "source": "razorpay",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Senior Product Marketing Manager",
       "url": "https://job-boards.greenhouse.io/razorpaysoftwareprivatelimited/jobs/4762418005",
       "place": "Bengaluru",
@@ -5537,7 +5537,7 @@
       "org": "Stripe",
       "id": "stripe-8352489",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Account Executive, Commercial & SMB (India)",
       "url": "https://stripe.com/jobs/search?gh_jid=8352489",
       "place": "Bangalore",
@@ -5552,7 +5552,7 @@
       "org": "Stripe",
       "id": "stripe-8358823",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Account Executive, Platforms Large Users (India)",
       "url": "https://stripe.com/jobs/search?gh_jid=8358823",
       "place": "Bengaluru",
@@ -5567,7 +5567,7 @@
       "org": "Stripe",
       "id": "stripe-8352487",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Account Executive - Startups, Grower (India)",
       "url": "https://stripe.com/jobs/search?gh_jid=8352487",
       "place": "Bangalore",
@@ -5582,7 +5582,7 @@
       "org": "Stripe",
       "id": "stripe-8401662",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Accounting Analyst",
       "url": "https://stripe.com/jobs/search?gh_jid=8401662",
       "place": "Bengaluru",
@@ -5597,7 +5597,7 @@
       "org": "Stripe",
       "id": "stripe-8262032",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Bridge Product Accountant",
       "url": "https://stripe.com/jobs/search?gh_jid=8262032",
       "place": "Bengaluru",
@@ -5612,7 +5612,7 @@
       "org": "Stripe",
       "id": "stripe-8273713",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Corporate Accounting Analyst (Bangalore)",
       "url": "https://stripe.com/jobs/search?gh_jid=8273713",
       "place": "Bengaluru",
@@ -5627,7 +5627,7 @@
       "org": "Stripe",
       "id": "stripe-8104748",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Credit Risk Operations Associate",
       "url": "https://stripe.com/jobs/search?gh_jid=8104748",
       "place": "Bangalore ",
@@ -5642,7 +5642,7 @@
       "org": "Stripe",
       "id": "stripe-8444693",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Employee Relations Partner (Fixed Term Contract)",
       "url": "https://stripe.com/jobs/search?gh_jid=8444693",
       "place": "Bengaluru",
@@ -5657,7 +5657,7 @@
       "org": "Stripe",
       "id": "stripe-8076652",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Fraud Operations Associate (Mandarin Speaking)",
       "url": "https://stripe.com/jobs/search?gh_jid=8076652",
       "place": "Bengaluru",
@@ -5672,7 +5672,7 @@
       "org": "Stripe",
       "id": "stripe-8131132",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "F&S COE Manager",
       "url": "https://stripe.com/jobs/search?gh_jid=8131132",
       "place": "Bengaluru",
@@ -5687,7 +5687,7 @@
       "org": "Stripe",
       "id": "stripe-7553098",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Global People Support - People Ops Manager",
       "url": "https://stripe.com/jobs/search?gh_jid=7553098",
       "place": "Bengaluru",
@@ -5702,7 +5702,7 @@
       "org": "Stripe",
       "id": "stripe-6209187",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Legal Entity Controller",
       "url": "https://stripe.com/jobs/search?gh_jid=6209187",
       "place": "Bangalore",
@@ -5717,7 +5717,7 @@
       "org": "Stripe",
       "id": "stripe-8364864",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Legal Entity Controller",
       "url": "https://stripe.com/jobs/search?gh_jid=8364864",
       "place": "Bangalore",
@@ -5732,7 +5732,7 @@
       "org": "Stripe",
       "id": "stripe-7703750",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Manager - Legal Entity Controller",
       "url": "https://stripe.com/jobs/search?gh_jid=7703750",
       "place": "Bengaluru",
@@ -5747,7 +5747,7 @@
       "org": "Stripe",
       "id": "stripe-8247120",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Monetization Operations Analyst",
       "url": "https://stripe.com/jobs/search?gh_jid=8247120",
       "place": "Bengaluru",
@@ -5762,7 +5762,7 @@
       "org": "Stripe",
       "id": "stripe-8102597",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Operations Associate, Financial Crimes EDD/PEP",
       "url": "https://stripe.com/jobs/search?gh_jid=8102597",
       "place": "Bangalore ",
@@ -5777,7 +5777,7 @@
       "org": "Stripe",
       "id": "stripe-8336296",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Operations Manager (FinCrime)",
       "url": "https://stripe.com/jobs/search?gh_jid=8336296",
       "place": "Bengaluru",
@@ -5792,7 +5792,7 @@
       "org": "Stripe",
       "id": "stripe-8053011",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Operations Manager, Stripe Delivery Centre",
       "url": "https://stripe.com/jobs/search?gh_jid=8053011",
       "place": "Bengaluru",
@@ -5807,7 +5807,7 @@
       "org": "Stripe",
       "id": "stripe-8175820",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Operations Team Lead (Night Shift)",
       "url": "https://stripe.com/jobs/search?gh_jid=8175820",
       "place": "Bengaluru",
@@ -5822,7 +5822,7 @@
       "org": "Stripe",
       "id": "stripe-8230294",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Operations Team Lead (SDC | Legal Ops)",
       "url": "https://stripe.com/jobs/search?gh_jid=8230294",
       "place": "Bengaluru",
@@ -5837,7 +5837,7 @@
       "org": "Stripe",
       "id": "stripe-8447255",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "People Support Associate (Core Ops)",
       "url": "https://stripe.com/jobs/search?gh_jid=8447255",
       "place": "Bangalore",
@@ -5852,7 +5852,7 @@
       "org": "Stripe",
       "id": "stripe-8447243",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "People Support Associate (Recruitment Coordination)",
       "url": "https://stripe.com/jobs/search?gh_jid=8447243",
       "place": "Bengaluru",
@@ -5867,7 +5867,7 @@
       "org": "Stripe",
       "id": "stripe-8447237",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "People Support Associate (Talent Mobility)",
       "url": "https://stripe.com/jobs/search?gh_jid=8447237",
       "place": "Bengaluru",
@@ -5882,7 +5882,7 @@
       "org": "Stripe",
       "id": "stripe-7975698",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Support Operations Associate, Weekend Shift",
       "url": "https://stripe.com/jobs/search?gh_jid=7975698",
       "place": "Bengaluru",
@@ -5897,7 +5897,7 @@
       "org": "Stripe",
       "id": "stripe-8248096",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Risk Operations Manager",
       "url": "https://stripe.com/jobs/search?gh_jid=8248096",
       "place": "Bangalore",
@@ -5910,24 +5910,9 @@
     {
       "kind": "jobs",
       "org": "Stripe",
-      "id": "stripe-8288879",
-      "source": "stripe",
-      "at": 1798749308656,
-      "title": "SDC Recruiter",
-      "url": "https://stripe.com/jobs/search?gh_jid=8288879",
-      "place": "Bangalore",
-      "priority": 4,
-      "tags": [
-        "India"
-      ],
-      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
-    },
-    {
-      "kind": "jobs",
-      "org": "Stripe",
       "id": "stripe-8237526",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "SDC Recruiter",
       "url": "https://stripe.com/jobs/search?gh_jid=8237526",
       "place": "Bengaluru",
@@ -5940,9 +5925,24 @@
     {
       "kind": "jobs",
       "org": "Stripe",
+      "id": "stripe-8288879",
+      "source": "stripe",
+      "at": 1798792214954,
+      "title": "SDC Recruiter",
+      "url": "https://stripe.com/jobs/search?gh_jid=8288879",
+      "place": "Bangalore",
+      "priority": 4,
+      "tags": [
+        "India"
+      ],
+      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
+    },
+    {
+      "kind": "jobs",
+      "org": "Stripe",
       "id": "stripe-8042913",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Solutions Architect (India)",
       "url": "https://stripe.com/jobs/search?gh_jid=8042913",
       "place": "Bengaluru",
@@ -5957,7 +5957,7 @@
       "org": "Stripe",
       "id": "stripe-8070949",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Engineer, Core Infrastructure",
       "url": "https://stripe.com/jobs/search?gh_jid=8070949",
       "place": "Bengaluru, India",
@@ -5972,7 +5972,7 @@
       "org": "Stripe",
       "id": "stripe-8222459",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Staff Engineer, Revenue Experiences",
       "url": "https://stripe.com/jobs/search?gh_jid=8222459",
       "place": "Bengaluru",
@@ -5987,7 +5987,7 @@
       "org": "GitLab",
       "id": "gitlab-8950794002",
       "source": "gitlab",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Junior Talent Operations Specialist",
       "url": "https://job-boards.greenhouse.io/gitlab/jobs/8950794002",
       "place": "Remote, United States",
@@ -6003,7 +6003,7 @@
       "org": "Databricks",
       "id": "databricks-6866538002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Data Science Intern (2027 Start)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6866538002",
       "place": "Mountain View, California; San Francisco, California",
@@ -6016,7 +6016,7 @@
       "org": "Databricks",
       "id": "databricks-6865687002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineering Intern (2027)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6865687002",
       "place": "Bellevue, Washington; Mountain View, California; San Francisco, California; Vancouver, Canada",
@@ -6029,7 +6029,7 @@
       "org": "Databricks",
       "id": "databricks-8133710002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineering Intern (2027 Start) - Aarhus",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8133710002",
       "place": "Aarhus, Denmark",
@@ -6042,7 +6042,7 @@
       "org": "Databricks",
       "id": "databricks-7640764002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineering Intern (2027 Start) - Belgrade",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7640764002",
       "place": "Belgrade, Serbia",
@@ -6055,7 +6055,7 @@
       "org": "Databricks",
       "id": "databricks-6866531002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineering Intern (2027 Start) - Berlin",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=6866531002",
       "place": "Berlin, Germany",
@@ -6068,7 +6068,7 @@
       "org": "Databricks",
       "id": "databricks-8847738002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineering Intern (2027 Start) - London",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8847738002",
       "place": "London, United Kingdom",
@@ -6081,7 +6081,7 @@
       "org": "Stripe",
       "id": "stripe-8186442",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Financial Data Analyst Intern, Technical Operations",
       "url": "https://stripe.com/jobs/search?gh_jid=8186442",
       "place": "Singapore",
@@ -6094,7 +6094,7 @@
       "org": "Stripe",
       "id": "stripe-8241260",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "High School Internship, Software Engineering (Summer 2027)",
       "url": "https://stripe.com/jobs/search?gh_jid=8241260",
       "place": "Seattle, San Francisco",
@@ -6107,7 +6107,7 @@
       "org": "Stripe",
       "id": "stripe-8130883",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8130883",
       "place": "Singapore",
@@ -6120,7 +6120,7 @@
       "org": "Stripe",
       "id": "stripe-8130867",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8130867",
       "place": "London",
@@ -6133,7 +6133,7 @@
       "org": "Stripe",
       "id": "stripe-8130807",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8130807",
       "place": "Bucharest",
@@ -6146,7 +6146,7 @@
       "org": "Stripe",
       "id": "stripe-8130805",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Intern (Summer)",
       "url": "https://stripe.com/jobs/search?gh_jid=8130805",
       "place": "Toronto",
@@ -6159,7 +6159,7 @@
       "org": "Stripe",
       "id": "stripe-8128745",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Intern (Summer)",
       "url": "https://stripe.com/jobs/search?gh_jid=8128745",
       "place": "San Francisco, Seattle, New York City",
@@ -6172,7 +6172,7 @@
       "org": "Stripe",
       "id": "stripe-8097801",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Software Engineer, Intern (Summer or Winter)",
       "url": "https://stripe.com/jobs/search?gh_jid=8097801",
       "place": "Dublin",
@@ -6201,7 +6201,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6225,7 +6225,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6249,7 +6249,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6273,7 +6273,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6298,7 +6298,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6323,7 +6323,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6348,7 +6348,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6373,7 +6373,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6398,7 +6398,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free certificate"
     },
     {
@@ -6461,7 +6461,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Paid certificate"
     },
     {
@@ -6599,7 +6599,7 @@
         "at": 1797939422072,
         "state": "reached"
       },
-      "at": 1798749308656,
+      "at": 1798792214954,
       "fee": "Free learning"
     },
     {
@@ -7182,7 +7182,7 @@
       "org": "Codeforces",
       "id": "cf-2307",
       "source": "cf",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Codeforces Round 1145 (Div. 2)",
       "deadline": 1799332500000,
       "mode": "Online",
@@ -7198,7 +7198,7 @@
       "org": "Codeforces",
       "id": "cf-2306",
       "source": "cf",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Hello 2027",
       "deadline": 1799159700000,
       "mode": "Online",
@@ -7214,7 +7214,7 @@
       "org": "Databricks",
       "id": "databricks-7011263002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "PhD GenAI Research Scientist Intern",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=7011263002",
       "place": "San Francisco, California",
@@ -7227,7 +7227,7 @@
       "org": "Databricks",
       "id": "databricks-8787352002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Design Intern (2027 Start)",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8787352002",
       "place": "San Francisco, California; Seattle, Washington",
@@ -7240,7 +7240,7 @@
       "org": "Databricks",
       "id": "databricks-8133715002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Management Intern (2027) - Amsterdam",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8133715002",
       "place": "Amsterdam, Netherlands",
@@ -7253,7 +7253,7 @@
       "org": "Databricks",
       "id": "databricks-8863328002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Management Intern (2027) - Belgrade",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8863328002",
       "place": "Belgrade, Serbia",
@@ -7266,7 +7266,7 @@
       "org": "Databricks",
       "id": "databricks-8145776002",
       "source": "databricks",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Management Intern (2027) - Berlin",
       "url": "https://databricks.com/company/careers/open-positions/job?gh_jid=8145776002",
       "place": "Berlin, Germany",
@@ -7296,7 +7296,7 @@
       },
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7320,7 +7320,7 @@
       },
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7343,7 +7343,7 @@
       },
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7366,7 +7366,7 @@
       },
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7389,7 +7389,7 @@
       },
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7409,7 +7409,7 @@
       "exam": "Test",
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7430,7 +7430,7 @@
       "exam": "Test",
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7451,7 +7451,7 @@
       "exam": "Test",
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7471,7 +7471,7 @@
       "exam": "Test",
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7492,7 +7492,7 @@
       "exam": "Test",
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "certificates",
@@ -7513,7 +7513,7 @@
       "exam": "Test",
       "source": "hackerrank",
       "evidence": "https://www.hackerrank.com/skills-verification",
-      "at": 1798749308656
+      "at": 1798792214954
     },
     {
       "kind": "courses",
@@ -7521,7 +7521,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Deliver cloud-hosted desktops using Azure Virtual Desktop and Windows 365",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "m365",
@@ -7539,7 +7539,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Develop AI agents on Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "foundry-tools",
@@ -7556,7 +7556,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Develop generative AI apps in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "foundry-tools",
@@ -7573,7 +7573,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Develop natural language solutions in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "foundry-tools",
@@ -7590,7 +7590,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Extract insights from visual data on Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "foundry-tools",
@@ -7608,7 +7608,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Get started with AI applications and agents on Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "microsoft-foundry"
@@ -7624,7 +7624,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-104: Manage identities and governance in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7642,7 +7642,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "GitHub Copilot Fundamentals Part 2 of 2",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "github"
@@ -7654,27 +7654,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.describe-azure-management-governance",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Introduction to Cloud Infrastructure: Describe Azure management and governance",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "azure"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/describe-azure-management-governance/",
-      "minutes": 81,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.github-copilot",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "GitHub Copilot Fundamentals Part 1 of 2",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "github"
@@ -7686,11 +7670,27 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.describe-azure-management-governance",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Introduction to Cloud Infrastructure: Describe Azure management and governance",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "azure"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/describe-azure-management-governance/",
+      "minutes": 81,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.azure-fundamentals-describe-azure-architecture-services",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Cloud Infrastructure: Describe Azure architecture and services",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure"
@@ -7706,7 +7706,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-104: Prerequisites for Azure administrators",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7724,7 +7724,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to security, compliance, and identity concepts",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "entra-id",
@@ -7742,7 +7742,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Microsoft Azure Data core data concepts",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7760,7 +7760,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AI security fundamentals",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure"
@@ -7776,7 +7776,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Microsoft Azure Data relational data in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7793,7 +7793,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Microsoft Azure Data non-relational data in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7807,11 +7807,27 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.wwl.get-started-c-sharp-part-1",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Write your first code using C# (Get started with C#, Part 1)",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "dotnet"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/",
+      "minutes": 159,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.az-104-monitor-backup-resources",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-104: Monitor and back up Azure resources",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7829,7 +7845,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-104: Deploy and manage Azure compute resources",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7843,27 +7859,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.wwl.get-started-c-sharp-part-1",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Write your first code using C# (Get started with C#, Part 1)",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "dotnet"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/get-started-c-sharp-part-1/",
-      "minutes": 159,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.az-104-manage-storage",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-104: Implement and manage storage in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7877,43 +7877,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.intro-to-azure-application-delivery-services",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "Introduction to Azure application delivery services",
-      "at": 1798749308656,
-      "level": "Advanced",
-      "tags": [
-        "azure"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/intro-to-azure-application-delivery-services/",
-      "minutes": 36,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
-    },
-    {
-      "kind": "courses",
-      "id": "ms-learn.github-foundations",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "GitHub Foundations Part 1 of 2",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "github"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/github-foundations/",
-      "minutes": 463,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.az-104-manage-virtual-networks",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "AZ-104: Configure and manage virtual networks for Azure administrators",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7927,11 +7895,43 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.github-foundations",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "GitHub Foundations Part 1 of 2",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "github"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-foundations/",
+      "minutes": 463,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
+    },
+    {
+      "kind": "courses",
+      "id": "ms-learn.intro-to-azure-application-delivery-services",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "Introduction to Azure application delivery services",
+      "at": 1798792214954,
+      "level": "Advanced",
+      "tags": [
+        "azure"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/intro-to-azure-application-delivery-services/",
+      "minutes": 36,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.azure-data-fundamentals-explore-data-warehouse-analytics",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Microsoft Azure Data analytics in Azure",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7949,7 +7949,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Create and run simple C# console applications (Get started with C#, Part 2)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "dotnet",
@@ -7966,7 +7966,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Introduction to Microsoft security solutions",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "azure",
@@ -7983,7 +7983,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Debug C# console applications (Get started with C#, Part 6)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "dotnet",
@@ -7996,11 +7996,27 @@
     },
     {
       "kind": "courses",
+      "id": "ms-learn.github-foundations-2",
+      "org": "Microsoft Learn",
+      "source": "learn",
+      "title": "GitHub Foundations Part 2 of 2",
+      "at": 1798792214954,
+      "level": "Beginner",
+      "tags": [
+        "github"
+      ],
+      "url": "https://learn.microsoft.com/en-us/training/paths/github-foundations-2/",
+      "minutes": 297,
+      "fee": "Free learning",
+      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
+    },
+    {
+      "kind": "courses",
       "id": "ms-learn.wwl.get-started-c-sharp-part-3",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Add logic to C# console applications (Get started with C#, Part 3)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "dotnet",
@@ -8013,27 +8029,11 @@
     },
     {
       "kind": "courses",
-      "id": "ms-learn.github-foundations-2",
-      "org": "Microsoft Learn",
-      "source": "learn",
-      "title": "GitHub Foundations Part 2 of 2",
-      "at": 1798749308656,
-      "level": "Beginner",
-      "tags": [
-        "github"
-      ],
-      "url": "https://learn.microsoft.com/en-us/training/paths/github-foundations-2/",
-      "minutes": 297,
-      "fee": "Free learning",
-      "about": "Self-paced learning path. Some labs may need an Azure subscription. Certification exams are separate."
-    },
-    {
-      "kind": "courses",
       "id": "ms-learn.github.github-administration-products-1",
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "GitHub fundamentals - Administration basics and product features Part 1 of 2",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Intermediate",
       "tags": [
         "github"
@@ -8049,7 +8049,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Work with variable data in C# console applications (Get started with C#, Part 4)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "dotnet",
@@ -8066,7 +8066,7 @@
       "org": "Microsoft Learn",
       "source": "learn",
       "title": "Create methods in C# console applications (Get started with C#, Part 5)",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "level": "Beginner",
       "tags": [
         "dotnet",
@@ -8082,7 +8082,7 @@
       "org": "Stripe",
       "id": "stripe-8496305",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Finance & Strategy Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8496305",
       "place": "San Francisco, New York",
@@ -8095,7 +8095,7 @@
       "org": "Stripe",
       "id": "stripe-8333074",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Master's Machine Learning Engineer, Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8333074",
       "place": "San Francisco, New York City, Seattle",
@@ -8108,7 +8108,7 @@
       "org": "Stripe",
       "id": "stripe-8333122",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Master's Machine Learning Engineer, Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8333122",
       "place": "Toronto",
@@ -8119,22 +8119,9 @@
     {
       "kind": "internships",
       "org": "Stripe",
-      "id": "stripe-8328662",
-      "source": "stripe",
-      "at": 1798749308656,
-      "title": "PhD Machine Learning Engineer, Intern",
-      "url": "https://stripe.com/jobs/search?gh_jid=8328662",
-      "place": "San Francisco, New York City, Seattle",
-      "priority": 0,
-      "tags": [],
-      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
-    },
-    {
-      "kind": "internships",
-      "org": "Stripe",
       "id": "stripe-8328664",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "PhD Machine Learning Engineer, Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8328664",
       "place": "Toronto",
@@ -8145,9 +8132,22 @@
     {
       "kind": "internships",
       "org": "Stripe",
+      "id": "stripe-8328662",
+      "source": "stripe",
+      "at": 1798792214954,
+      "title": "PhD Machine Learning Engineer, Intern",
+      "url": "https://stripe.com/jobs/search?gh_jid=8328662",
+      "place": "San Francisco, New York City, Seattle",
+      "priority": 0,
+      "tags": [],
+      "about": "Listed on the employer’s hiring board. Confirm work authorisation, qualifications, compensation and closing date on the original posting."
+    },
+    {
+      "kind": "internships",
+      "org": "Stripe",
       "id": "stripe-8332681",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Design Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8332681",
       "place": "San Francisco, Seattle, New York City",
@@ -8160,7 +8160,7 @@
       "org": "Stripe",
       "id": "stripe-8332683",
       "source": "stripe",
-      "at": 1798749308656,
+      "at": 1798792214954,
       "title": "Product Design Intern",
       "url": "https://stripe.com/jobs/search?gh_jid=8332683",
       "place": "Toronto",
